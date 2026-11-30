@@ -20,6 +20,9 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     _transactionsSubscription = hiveService.watchTransactions().listen((_) {
       _reload();
     });
+    _environmentsSubscription = hiveService.watchEnvironments().listen((_) {
+      _reload();
+    });
     _userSubscription = HiveService.watchUserModel().listen((_) {
       _reload();
     });
@@ -28,9 +31,11 @@ class TransactionsCubit extends Cubit<TransactionsState> {
   final HiveService hiveService;
   StreamSubscription? _categoriesSubscription;
   StreamSubscription? _transactionsSubscription;
+  StreamSubscription? _environmentsSubscription;
   StreamSubscription? _userSubscription;
 
   void _reload() {
+    if (isClosed) return;
     try {
       final transactions = hiveService.getTransactions();
       emit(TransactionsSuccess(transactions, _buildAllCategories()));
@@ -163,6 +168,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
   Future<void> close() {
     _categoriesSubscription?.cancel();
     _transactionsSubscription?.cancel();
+    _environmentsSubscription?.cancel();
     _userSubscription?.cancel();
     return super.close();
   }

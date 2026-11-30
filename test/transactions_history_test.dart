@@ -17,12 +17,20 @@ class FakeHiveService implements HiveService {
 
   final _transactionsController = StreamController<BoxEvent>.broadcast();
   final _categoriesController = StreamController<BoxEvent>.broadcast();
+  final _environmentsController = StreamController<BoxEvent>.broadcast();
 
   @override
   Stream<BoxEvent> watchTransactions() => _transactionsController.stream;
 
   @override
   Stream<BoxEvent> watchCategories() => _categoriesController.stream;
+
+  @override
+  Stream<BoxEvent> watchEnvironments() => _environmentsController.stream;
+
+  @override
+  bool isTransactionEnvironmentActive(TransactionModel transaction) =>
+      transaction.isEnvironmentLinked;
 
   @override
   List<TransactionModel> getTransactions() => List.from(transactions);
@@ -39,6 +47,7 @@ class FakeHiveService implements HiveService {
   void dispose() {
     _transactionsController.close();
     _categoriesController.close();
+    _environmentsController.close();
   }
 
   @override

@@ -35,8 +35,13 @@ class ResetService {
       await HiveService.instance.clearRecurringTransactions();
     }
 
+    if (selectedTypes.contains(BackupType.environments)) {
+      await HiveService.instance.clearEnvironments();
+    }
+
     if (selectedTypes.contains(BackupType.userProfile)) {
       await HiveService.deleteUserModel();
+      await HiveService.instance.userStorage.setBalanceHidden(false);
     }
   }
 }

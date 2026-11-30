@@ -25,7 +25,7 @@ class BackupService {
 
     final backupPayload = <String, dynamic>{
       'appName': 'Money Flow',
-      'version': 1,
+      'version': 2,
       'exportDate': DateTime.now().toIso8601String(),
       'selectedTypes': selectedTypes.map((e) => e.keyName).toList(),
       'data': <String, dynamic>{},
@@ -57,11 +57,42 @@ class BackupService {
           recurring.map(BackupDataSerializer.recurringToJson).toList();
     }
 
+    if (selectedTypes.contains(BackupType.environments)) {
+      final environments = HiveService.instance.getEnvironments();
+      final environmentExpenses =
+          HiveService.instance.getAllEnvironmentExpenses();
+      dataMap[BackupType.environments.keyName] =
+          environments.map(BackupDataSerializer.environmentToJson).toList();
+      dataMap[BackupDataSerializer.environmentExpensesKey] = environmentExpenses
+          .map(BackupDataSerializer.environmentExpenseToJson)
+          .toList();
+    }
+
     if (selectedTypes.contains(BackupType.userProfile)) {
       final user = HiveService.getUserModel();
       if (user != null) {
+        final isBalanceHidden =
+            HiveService.instance.userStorage.isBalanceHidden;
+        String? imageBase64;
+        String? imageExtension;
+
+        final imagePath = user.imagePath;
+        if (imagePath != null && imagePath.isNotEmpty) {
+          final imageFile = File(imagePath);
+          if (imageFile.existsSync()) {
+            imageBase64 = base64Encode(imageFile.readAsBytesSync());
+            imageExtension =
+                BackupDataSerializer.sanitizeImageExtension(imagePath);
+          }
+        }
+
         dataMap[BackupType.userProfile.keyName] =
-            BackupDataSerializer.userToJson(user);
+            BackupDataSerializer.userToJson(
+          user,
+          isBalanceHidden: isBalanceHidden,
+          imageBase64: imageBase64,
+          imageExtension: imageExtension,
+        );
       }
     }
 

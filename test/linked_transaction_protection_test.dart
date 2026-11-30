@@ -29,6 +29,9 @@ class _FakeHiveService extends Fake implements HiveService {
   Stream<BoxEvent> watchTransactions() => const Stream.empty();
 
   @override
+  Stream<BoxEvent> watchEnvironments() => const Stream.empty();
+
+  @override
   Future<void> deleteTransaction(TransactionModel transaction) async {
     deleteCalled = true;
     transactions.remove(transaction);

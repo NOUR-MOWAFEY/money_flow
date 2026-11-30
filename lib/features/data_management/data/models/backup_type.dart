@@ -5,6 +5,7 @@ enum BackupType {
   categories,
   budgets,
   recurringTransactions,
+  environments,
   userProfile,
 }
 
@@ -19,6 +20,8 @@ extension BackupTypeExtension on BackupType {
         return 'Budgets';
       case BackupType.recurringTransactions:
         return 'Recurring Transactions';
+      case BackupType.environments:
+        return 'Environments';
       case BackupType.userProfile:
         return 'Profile & Settings';
     }
@@ -34,6 +37,8 @@ extension BackupTypeExtension on BackupType {
         return HiveService.instance.getBudgets().length;
       case BackupType.recurringTransactions:
         return HiveService.instance.getRecurringTransactions().length;
+      case BackupType.environments:
+        return HiveService.instance.getEnvironments().length;
       case BackupType.userProfile:
         return HiveService.getUserModel() != null ? 1 : 0;
     }
@@ -49,6 +54,8 @@ extension BackupTypeExtension on BackupType {
         return 'budgets';
       case BackupType.recurringTransactions:
         return 'recurring_transactions';
+      case BackupType.environments:
+        return 'environments';
       case BackupType.userProfile:
         return 'user_profile';
     }

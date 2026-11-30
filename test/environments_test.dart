@@ -10,6 +10,8 @@ import 'package:money_flow/features/environments/data/models/environment_model.d
 import 'package:money_flow/features/environments/view_models/create_environment_cubit/create_environment_cubit.dart';
 import 'package:money_flow/features/environments/view_models/create_environment_cubit/create_environment_state.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_cubit.dart';
+import 'package:money_flow/features/transactions/view_models/transactions_cubit/transactions_cubit.dart';
+import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
 
 void main() {
   late Directory tempDir;
@@ -392,6 +394,72 @@ void main() {
       expect(service.getEnvironment(env.id), isNull);
       expect(service.getTransactions().isEmpty, isTrue);
 
+      await envsCubit.close();
+    });
+
+    test(
+        'deleting a closed environment notifies TransactionsCubit and TransactionsHistoryCubit in real time',
+        () async {
+      final envsCubit = EnvironmentsCubit(service);
+      final txCubit = TransactionsCubit(service);
+      final historyCubit = TransactionsHistoryCubit(service);
+
+      await envsCubit.createEnvironment(
+        name: 'Summer Trip',
+        initialAmount: 1000.0,
+        deductFromMainBalance: true,
+        colorValue: 0xFF123456,
+      );
+
+      final env = service.getEnvironments().first;
+      await envsCubit.settleAndCloseEnvironment(
+        environment: env,
+        returnRemainderToMain: true,
+      );
+
+      await txCubit.getAllTransactions();
+      historyCubit.loadTransactions();
+
+      final initialTxStates = <TransactionsState>[];
+      final initialHistoryStates = <TransactionsHistoryState>[];
+      final txSub = txCubit.stream.listen(initialTxStates.add);
+      final historySub = historyCubit.stream.listen(initialHistoryStates.add);
+
+      // Before deletion, category uses environment color
+      final preDeleteTxState = txCubit.state as TransactionsSuccess;
+      final linkedTx = preDeleteTxState.transactions.first;
+      expect(
+        preDeleteTxState
+            .findCategory(linkedTx.title, linkedTx.isExpense)
+            .color
+            .toARGB32(),
+        0xFF123456,
+      );
+
+      await envsCubit.deleteEnvironment(env);
+      await Future.delayed(const Duration(milliseconds: 50));
+
+      expect(initialTxStates.whereType<TransactionsSuccess>(), isNotEmpty);
+      expect(
+        initialHistoryStates.whereType<TransactionsHistorySuccess>(),
+        isNotEmpty,
+      );
+
+      // After deletion, category falls back instead of keeping deleted environment's color
+      final updatedTxState = txCubit.state as TransactionsSuccess;
+      expect(
+        updatedTxState
+            .findCategory(linkedTx.title, linkedTx.isExpense)
+            .color
+            .toARGB32(),
+        isNot(0xFF123456),
+      );
+      expect(linkedTx.isEnvironmentActive(service), isFalse);
+
+      await txSub.cancel();
+      await historySub.cancel();
+      await historyCubit.close();
+      await txCubit.close();
       await envsCubit.close();
     });
   });

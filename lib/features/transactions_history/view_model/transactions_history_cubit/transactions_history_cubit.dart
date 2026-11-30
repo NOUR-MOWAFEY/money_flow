@@ -23,11 +23,15 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
     _transactionsSubscription = hiveService.watchTransactions().listen((_) {
       _reload();
     });
+    _environmentsSubscription = hiveService.watchEnvironments().listen((_) {
+      _reload();
+    });
   }
 
   final HiveService hiveService;
   StreamSubscription? _categoriesSubscription;
   StreamSubscription? _transactionsSubscription;
+  StreamSubscription? _environmentsSubscription;
   TransactionHistoryFilter _filter = TransactionHistoryFilter.initial;
 
   TransactionHistoryFilter get currentFilter => _filter;
@@ -99,6 +103,7 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
   }
 
   void _reload() {
+    if (isClosed) return;
     try {
       final allTransactions = hiveService.getTransactions();
       final allCategories = _buildAllCategories();
@@ -138,6 +143,7 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
   Future<void> close() {
     _categoriesSubscription?.cancel();
     _transactionsSubscription?.cancel();
+    _environmentsSubscription?.cancel();
     return super.close();
   }
 }

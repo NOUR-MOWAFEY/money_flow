@@ -77,4 +77,7 @@ class UserStorageService {
   Future<void> setBalanceHidden(bool hidden) async {
     await _box.put(_balanceHiddenKey, hidden);
   }
+
+  /// Real-time stream of balance hidden preference changes.
+  Stream<BoxEvent> watchBalanceHidden() => _box.watch(key: _balanceHiddenKey);
 }

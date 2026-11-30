@@ -50,6 +50,35 @@ class EnvironmentStorageService {
     await _envBox.put(environment.id, environment);
   }
 
+  /// Adds multiple environments in bulk, keyed by id.
+  Future<void> addEnvironments(List<EnvironmentModel> environments) async {
+    final entries = {for (final env in environments) env.id: env};
+    await _envBox.putAll(entries);
+  }
+
+  /// Retrieves all recorded environment expenses across all environments.
+  List<EnvironmentExpenseModel> getAllExpenses() {
+    final list = _expenseBox.values.toList();
+    list.sort((a, b) => b.date.compareTo(a.date));
+    return list;
+  }
+
+  /// Adds multiple environment expenses in bulk, keyed by id.
+  Future<void> addEnvironmentExpenses(
+    List<EnvironmentExpenseModel> expenses,
+  ) async {
+    final entries = {for (final exp in expenses) exp.id: exp};
+    await _expenseBox.putAll(entries);
+  }
+
+  /// Clears all environments and their recorded expenses.
+  Future<void> clearEnvironments() async {
+    await Future.wait([
+      _envBox.clear(),
+      _expenseBox.clear(),
+    ]);
+  }
+
   /// Updates an environment.
   Future<void> updateEnvironment(EnvironmentModel environment) async {
     await environment.save();

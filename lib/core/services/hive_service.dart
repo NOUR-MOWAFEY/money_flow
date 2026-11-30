@@ -381,6 +381,17 @@ class HiveService {
   Future<void> addEnvironment(EnvironmentModel environment) =>
       environmentStorage.addEnvironment(environment);
 
+  Future<void> addEnvironments(List<EnvironmentModel> items) =>
+      environmentStorage.addEnvironments(items);
+
+  List<EnvironmentExpenseModel> getAllEnvironmentExpenses() =>
+      environmentStorage.getAllExpenses();
+
+  Future<void> addEnvironmentExpenses(List<EnvironmentExpenseModel> items) =>
+      environmentStorage.addEnvironmentExpenses(items);
+
+  Future<void> clearEnvironments() => environmentStorage.clearEnvironments();
+
   Future<void> updateEnvironment(EnvironmentModel environment) =>
       environmentStorage.updateEnvironment(environment);
 

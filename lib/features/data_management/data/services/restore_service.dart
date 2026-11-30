@@ -1,18 +1,25 @@
 import 'dart:convert';
+import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/features/budget/data/models/budget_model.dart';
+import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
 import 'package:money_flow/features/data_management/data/services/backup_data_serializer.dart';
-import 'package:money_flow/features/budget/data/models/budget_model.dart';
-import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
+import 'package:path_provider/path_provider.dart';
 
 class RestoreService {
-  const RestoreService();
+  final Future<Directory> Function()? documentsDirectoryProvider;
+
+  const RestoreService({this.documentsDirectoryProvider});
 
   Future<PickedBackupFile?> pickBackupFile() async {
     final picked = await FilePicker.pickFile(
@@ -120,12 +127,47 @@ class RestoreService {
       }
     }
 
+    // Parse Environments & Environment Expenses
+    final environmentsList = <EnvironmentModel>[];
+    if (data.containsKey(BackupType.environments.keyName)) {
+      final rawList = data[BackupType.environments.keyName];
+      if (rawList is List) {
+        for (final item in rawList) {
+          if (item is Map<String, dynamic>) {
+            environmentsList.add(BackupDataSerializer.environmentFromJson(item));
+          }
+        }
+        availableTypes.add(BackupType.environments);
+        itemCounts[BackupType.environments] = environmentsList.length;
+      }
+    }
+
+    final environmentExpensesList = <EnvironmentExpenseModel>[];
+    if (data.containsKey(BackupDataSerializer.environmentExpensesKey)) {
+      final rawList = data[BackupDataSerializer.environmentExpensesKey];
+      if (rawList is List) {
+        for (final item in rawList) {
+          if (item is Map<String, dynamic>) {
+            environmentExpensesList.add(
+              BackupDataSerializer.environmentExpenseFromJson(item),
+            );
+          }
+        }
+      }
+    }
+
     // Parse User Profile
     UserModel? userProfile;
+    bool? isBalanceHidden;
+    String? profileImageBase64;
+    String? profileImageExtension;
     if (data.containsKey(BackupType.userProfile.keyName)) {
       final rawUser = data[BackupType.userProfile.keyName];
       if (rawUser is Map<String, dynamic>) {
         userProfile = BackupDataSerializer.userFromJson(rawUser);
+        isBalanceHidden = rawUser['isBalanceHidden'] as bool?;
+        profileImageBase64 = rawUser['imageBase64'] as String?;
+        profileImageExtension = rawUser['imageExtension'] as String?;
         availableTypes.add(BackupType.userProfile);
         itemCounts[BackupType.userProfile] = 1;
       }
@@ -141,7 +183,12 @@ class RestoreService {
       categories: categoriesList,
       budgets: budgetsList,
       recurringTransactions: recurringList,
+      environments: environmentsList,
+      environmentExpenses: environmentExpensesList,
       userProfile: userProfile,
+      isBalanceHidden: isBalanceHidden,
+      profileImageBase64: profileImageBase64,
+      profileImageExtension: profileImageExtension,
       fileName: fileName,
     );
   }
@@ -243,10 +290,96 @@ class RestoreService {
       }
     }
 
-    // 5. User Profile
+    // 5. Environments & Environment Expenses
+    if (selectedTypes.contains(BackupType.environments)) {
+      if (mode == RestoreMode.replace) {
+        await HiveService.instance.clearEnvironments();
+        if (payload.environments.isNotEmpty) {
+          await HiveService.instance.addEnvironments(payload.environments);
+        }
+        if (payload.environmentExpenses.isNotEmpty) {
+          await HiveService.instance.addEnvironmentExpenses(
+            payload.environmentExpenses,
+          );
+        }
+      } else {
+        final existingEnvIds =
+            HiveService.instance.getEnvironments().map((e) => e.id).toSet();
+        final envsToAdd = payload.environments
+            .where((env) => !existingEnvIds.contains(env.id))
+            .toList();
+        if (envsToAdd.isNotEmpty) {
+          await HiveService.instance.addEnvironments(envsToAdd);
+        }
+
+        // Only import expenses belonging to newly added environments so existing balances stay consistent.
+        final addedEnvIds = envsToAdd.map((e) => e.id).toSet();
+        final existingExpenseIds = HiveService.instance
+            .getAllEnvironmentExpenses()
+            .map((e) => e.id)
+            .toSet();
+        final expensesToAdd = payload.environmentExpenses.where((exp) {
+          return addedEnvIds.contains(exp.environmentId) &&
+              !existingExpenseIds.contains(exp.id);
+        }).toList();
+        if (expensesToAdd.isNotEmpty) {
+          await HiveService.instance.addEnvironmentExpenses(expensesToAdd);
+        }
+      }
+    }
+
+    // 6. User Profile & Preferences
     if (selectedTypes.contains(BackupType.userProfile) &&
         payload.userProfile != null) {
-      await HiveService.saveUserModel(payload.userProfile!);
+      final sourceUser = payload.userProfile!;
+      final restoredImagePath = await _restoreProfileImage(
+        imageBase64: payload.profileImageBase64,
+        imageExtension: payload.profileImageExtension,
+        existingPath: sourceUser.imagePath,
+      );
+      final userToSave = UserModel(
+        name: sourceUser.name,
+        imagePath: restoredImagePath,
+        defaultCurrency: sourceUser.defaultCurrency,
+        isFirstTime: false,
+      );
+
+      await HiveService.saveUserModel(userToSave);
+      if (payload.isBalanceHidden != null) {
+        await HiveService.instance.userStorage.setBalanceHidden(
+          payload.isBalanceHidden!,
+        );
+      }
     }
+  }
+
+  Future<String?> _restoreProfileImage({
+    required String? imageBase64,
+    required String? imageExtension,
+    required String? existingPath,
+  }) async {
+    if (imageBase64 != null && imageBase64.isNotEmpty) {
+      try {
+        final bytes = base64Decode(imageBase64);
+        final dir = await (documentsDirectoryProvider ??
+            getApplicationDocumentsDirectory)();
+        final safeExt =
+            BackupDataSerializer.sanitizeImageExtension(imageExtension);
+        final file = File(
+          '${dir.path}/profile_avatar_${DateTime.now().millisecondsSinceEpoch}$safeExt',
+        );
+        await file.writeAsBytes(bytes, flush: true);
+        return file.path;
+      } catch (_) {
+        // Fall through to existing path check if decoding or writing fails.
+      }
+    }
+
+    if (existingPath != null &&
+        existingPath.isNotEmpty &&
+        File(existingPath).existsSync()) {
+      return existingPath;
+    }
+    return null;
   }
 }

@@ -1,6 +1,8 @@
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -27,7 +29,12 @@ class BackupDataPayload {
   final List<CategoryModel> categories;
   final List<BudgetModel> budgets;
   final List<RecurringTransactionModel> recurringTransactions;
+  final List<EnvironmentModel> environments;
+  final List<EnvironmentExpenseModel> environmentExpenses;
   final UserModel? userProfile;
+  final bool? isBalanceHidden;
+  final String? profileImageBase64;
+  final String? profileImageExtension;
   final String? fileName;
 
   const BackupDataPayload({
@@ -40,7 +47,12 @@ class BackupDataPayload {
     this.categories = const [],
     this.budgets = const [],
     this.recurringTransactions = const [],
+    this.environments = const [],
+    this.environmentExpenses = const [],
     this.userProfile,
+    this.isBalanceHidden,
+    this.profileImageBase64,
+    this.profileImageExtension,
     this.fileName,
   });
 
@@ -49,6 +61,7 @@ class BackupDataPayload {
         categories.length +
         budgets.length +
         recurringTransactions.length +
+        environments.length +
         (userProfile != null ? 1 : 0);
   }
 

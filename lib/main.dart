@@ -57,8 +57,5 @@ class MoneyFlowApp extends StatelessWidget {
 Future<void> _initializeHive() async {
   await Hive.initFlutter();
   HiveService.registerAdapters();
-  await Future.wait([
-    AppLockSettingsService.init(),
-    HiveService.openBoxes(),
-  ]);
+  await Future.wait([AppLockSettingsService.init(), HiveService.openBoxes()]);
 }
