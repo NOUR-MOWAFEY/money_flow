@@ -43,16 +43,23 @@ class TransactionsCubit extends Cubit<TransactionsState> {
 
   //get all transactions
   Future<void> getAllTransactions() async {
-    emit(TransactionsLoading());
     try {
-      await RecurringProcessorService.instance
+      // Emit cached in-memory Hive data immediately so the first frame renders without a loading flash.
+      final initialTransactions = hiveService.getTransactions();
+      emit(TransactionsSuccess(initialTransactions, _buildAllCategories()));
+
+      final generatedCount = await RecurringProcessorService.instance
           .processDueRecurringTransactions(hiveService);
-      final transactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
+      if (generatedCount > 0 && !isClosed) {
+        final updatedTransactions = hiveService.getTransactions();
+        emit(TransactionsSuccess(updatedTransactions, _buildAllCategories()));
+      }
     } catch (e) {
-      emit(
-        TransactionsFailure('Failed to load transactions, Please try again'),
-      );
+      if (!isClosed) {
+        emit(
+          TransactionsFailure('Failed to load transactions, Please try again'),
+        );
+      }
     }
   }
 

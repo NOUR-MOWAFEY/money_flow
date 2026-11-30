@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_theme.dart';
 import 'package:money_flow/core/services/hive_service.dart';
-import 'package:money_flow/core/services/recurring_processor_service.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
 import 'package:money_flow/features/onboarding/views/onboarding_view.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
@@ -18,9 +17,6 @@ import 'package:toastification/toastification.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await _initializeHive();
-  await RecurringProcessorService.instance.processDueRecurringTransactions(
-    HiveService.instance,
-  );
   runApp(const MoneyFlowApp());
 }
 
@@ -61,6 +57,8 @@ class MoneyFlowApp extends StatelessWidget {
 Future<void> _initializeHive() async {
   await Hive.initFlutter();
   HiveService.registerAdapters();
-  await AppLockSettingsService.init();
-  await HiveService.openBoxes();
+  await Future.wait([
+    AppLockSettingsService.init(),
+    HiveService.openBoxes(),
+  ]);
 }
