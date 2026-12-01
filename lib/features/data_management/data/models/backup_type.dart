@@ -1,8 +1,10 @@
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 
 enum BackupType {
   transactions,
   categories,
+  pinnedCategories,
   budgets,
   recurringTransactions,
   environments,
@@ -16,6 +18,8 @@ extension BackupTypeExtension on BackupType {
         return 'Transactions';
       case BackupType.categories:
         return 'Categories';
+      case BackupType.pinnedCategories:
+        return 'Pinned Categories';
       case BackupType.budgets:
         return 'Budgets';
       case BackupType.recurringTransactions:
@@ -33,6 +37,14 @@ extension BackupTypeExtension on BackupType {
         return HiveService.instance.getTransactions().length;
       case BackupType.categories:
         return HiveService.instance.getCategories().length;
+      case BackupType.pinnedCategories:
+        final storage = HiveService.instance.pinnedCategoriesStorage;
+        final refsCount = storage.getPinnedRefs().length;
+        if (storage.getMode() == PinnedCategoriesMode.mostUsed &&
+            refsCount == 0) {
+          return 1;
+        }
+        return refsCount;
       case BackupType.budgets:
         return HiveService.instance.getBudgets().length;
       case BackupType.recurringTransactions:
@@ -50,6 +62,8 @@ extension BackupTypeExtension on BackupType {
         return 'transactions';
       case BackupType.categories:
         return 'categories';
+      case BackupType.pinnedCategories:
+        return 'pinned_categories';
       case BackupType.budgets:
         return 'budgets';
       case BackupType.recurringTransactions:

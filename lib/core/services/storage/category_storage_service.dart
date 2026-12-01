@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/services/storage/budget_storage_service.dart';
+import 'package:money_flow/core/services/storage/pinned_categories_storage_service.dart';
 import 'package:money_flow/core/services/storage/recurring_storage_service.dart';
 import 'package:money_flow/core/services/storage/transaction_storage_service.dart';
+import 'package:money_flow/core/services/storage/user_storage_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 
 /// Storage service dedicated to managing categories and cascading updates.
@@ -11,11 +13,13 @@ class CategoryStorageService {
   final TransactionStorageService transactionStorage;
   final RecurringStorageService recurringStorage;
   final BudgetStorageService budgetStorage;
+  final PinnedCategoriesStorageService pinnedCategoriesStorage;
 
   const CategoryStorageService({
     this.transactionStorage = const TransactionStorageService(),
     this.recurringStorage = const RecurringStorageService(),
     this.budgetStorage = const BudgetStorageService(),
+    this.pinnedCategoriesStorage = const PinnedCategoriesStorageService(),
   });
 
   static const String boxName = 'categories';
@@ -57,6 +61,14 @@ class CategoryStorageService {
 
     // Delete budgets for deleted category
     await budgetStorage.deleteBudgetsForCategory(categoryTitle);
+
+    // Unpin deleted category if user box is open
+    if (Hive.isBoxOpen(UserStorageService.boxName)) {
+      await pinnedCategoriesStorage.removeRef(
+        categoryTitle,
+        category.categoryType,
+      );
+    }
   }
 
   /// Returns all custom categories.
@@ -120,6 +132,15 @@ class CategoryStorageService {
 
       if (oldIsExpense && oldTitle != newTitle) {
         await budgetStorage.renameBudgetCategory(oldTitle, newTitle);
+      }
+
+      if (Hive.isBoxOpen(UserStorageService.boxName)) {
+        await pinnedCategoriesStorage.renameRef(
+          oldTitle: oldTitle,
+          oldType: oldIsExpense ? CategoryType.expenses : CategoryType.income,
+          newTitle: newTitle,
+          newType: newIsExpense ? CategoryType.expenses : CategoryType.income,
+        );
       }
     }
   }

@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
 import 'package:money_flow/features/data_management/data/services/backup_service.dart';
@@ -12,6 +13,8 @@ import 'package:money_flow/features/data_management/data/services/restore_servic
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
+import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
+import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 
 void main() {
@@ -275,6 +278,88 @@ void main() {
       expect(restoredUser?.name, 'Old User');
       expect(restoredUser?.imagePath, isNull);
       expect(restoredUser?.isFirstTime, isFalse);
+    });
+  });
+
+  group('Pinned Categories Backup, Restore & Reset', () {
+    test('backs up and restores pinned categories and mode in replace mode',
+        () async {
+      final storage = HiveService.instance.pinnedCategoriesStorage;
+      await storage.setMode(PinnedCategoriesMode.mostUsed);
+      await storage.savePinnedRefs(const [
+        PinnedCategoryRef(title: 'Food', categoryType: CategoryType.expenses),
+        PinnedCategoryRef(title: 'Salary', categoryType: CategoryType.income),
+      ]);
+
+      final jsonStr = backupService.generateBackupJson({
+        BackupType.pinnedCategories,
+      });
+
+      await resetService.resetData({BackupType.pinnedCategories});
+      expect(storage.getMode(), PinnedCategoriesMode.pinned);
+      expect(storage.getPinnedRefs(), isEmpty);
+
+      final payload = restoreService.parseBackupJson(jsonStr);
+      expect(
+        payload.availableTypes.contains(BackupType.pinnedCategories),
+        isTrue,
+      );
+      expect(payload.countFor(BackupType.pinnedCategories), 2);
+
+      await restoreService.restoreData(
+        payload: payload,
+        selectedTypes: {BackupType.pinnedCategories},
+        mode: RestoreMode.replace,
+      );
+
+      expect(storage.getMode(), PinnedCategoriesMode.mostUsed);
+      expect(storage.getPinnedRefs(), const [
+        PinnedCategoryRef(title: 'Food', categoryType: CategoryType.expenses),
+        PinnedCategoryRef(title: 'Salary', categoryType: CategoryType.income),
+      ]);
+    });
+
+    test('merge mode combines pinned categories and caps at 4', () async {
+      final storage = HiveService.instance.pinnedCategoriesStorage;
+      await storage.savePinnedRefs(const [
+        PinnedCategoryRef(title: 'Food', categoryType: CategoryType.expenses),
+        PinnedCategoryRef(
+          title: 'Transport',
+          categoryType: CategoryType.expenses,
+        ),
+      ]);
+
+      final backupJson = jsonEncode({
+        'appName': 'Money Flow',
+        'version': 2,
+        'data': {
+          'pinned_categories': {
+            'mode': 'pinned',
+            'categories': [
+              {'title': 'Food', 'isExpense': true},
+              {'title': 'Salary', 'isExpense': false},
+              {'title': 'Coffee', 'isExpense': true},
+              {'title': 'Rent', 'isExpense': true},
+            ],
+          },
+        },
+      });
+
+      final payload = restoreService.parseBackupJson(backupJson);
+      await restoreService.restoreData(
+        payload: payload,
+        selectedTypes: {BackupType.pinnedCategories},
+        mode: RestoreMode.merge,
+      );
+
+      final merged = storage.getPinnedRefs();
+      expect(merged.length, 4);
+      expect(merged.map((r) => r.title), [
+        'Food',
+        'Transport',
+        'Salary',
+        'Coffee',
+      ]);
     });
   });
 }

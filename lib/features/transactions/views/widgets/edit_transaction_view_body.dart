@@ -70,7 +70,7 @@ class _EditTransactionViewBodyState extends State<EditTransactionViewBody> {
             // all fields
             TransactionFields(addTransactionModel: transactionDataModel),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 28),
 
             // edit button + calculator button
             EditTransactionViewButtons(

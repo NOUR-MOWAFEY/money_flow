@@ -45,6 +45,15 @@ class BackupService {
           categories.map(BackupDataSerializer.categoryToJson).toList();
     }
 
+    if (selectedTypes.contains(BackupType.pinnedCategories)) {
+      final storage = HiveService.instance.pinnedCategoriesStorage;
+      dataMap[BackupType.pinnedCategories.keyName] =
+          BackupDataSerializer.pinnedCategoriesToJson(
+        storage.getMode(),
+        storage.getPinnedRefs(),
+      );
+    }
+
     if (selectedTypes.contains(BackupType.budgets)) {
       final budgets = HiveService.instance.getBudgets();
       dataMap[BackupType.budgets.keyName] =

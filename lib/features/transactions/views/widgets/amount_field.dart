@@ -5,9 +5,14 @@ import 'package:money_flow/core/utils/text_input_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
 class AmountField extends StatelessWidget {
-  const AmountField({super.key, required this.amountController});
+  const AmountField({
+    super.key,
+    required this.amountController,
+    this.autofocus = false,
+  });
 
   final TextEditingController? amountController;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +21,7 @@ class AmountField extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 64),
       child: CustomTextFormFiled(
+        autofocus: autofocus,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         controller: amountController,
         showPrefixIcon: false,

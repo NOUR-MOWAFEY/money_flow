@@ -27,6 +27,7 @@ class CustomTextFormFiled extends StatelessWidget {
     this.textInputAction,
     this.maxLength,
     this.maxLengthEnforcement,
+    this.autofocus = false,
   });
 
   final void Function(String)? onChanged;
@@ -52,6 +53,7 @@ class CustomTextFormFiled extends StatelessWidget {
   final TextInputAction? textInputAction;
   final int? maxLength;
   final MaxLengthEnforcement? maxLengthEnforcement;
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +61,7 @@ class CustomTextFormFiled extends StatelessWidget {
       onTap: onTap,
 
       child: TextFormField(
+        autofocus: autofocus,
         focusNode: focusNode,
         maxLength: maxLength,
 

@@ -1,11 +1,15 @@
 // ignore_for_file: non_const_argument_for_const_parameter
 
 import 'package:flutter/widgets.dart';
+import 'package:money_flow/core/services/storage/pinned_categories_storage_service.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
+import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -198,6 +202,44 @@ class BackupDataSerializer {
 
   static UserModel userFromJson(Map<String, dynamic> json) {
     return UserModel.fromJson(json);
+  }
+
+  static Map<String, dynamic> pinnedCategoriesToJson(
+    PinnedCategoriesMode mode,
+    List<PinnedCategoryRef> refs,
+  ) {
+    return {
+      'mode': mode.name,
+      'categories': refs.map((ref) => ref.toMap()).toList(),
+    };
+  }
+
+  static PinnedCategoriesBackupData pinnedCategoriesFromJson(
+    Map<String, dynamic> json,
+  ) {
+    final modeName = json['mode'] as String?;
+    final mode = PinnedCategoriesMode.values.firstWhere(
+      (m) => m.name == modeName,
+      orElse: () => PinnedCategoriesMode.pinned,
+    );
+
+    final rawCategories = json['categories'];
+    final refs = <PinnedCategoryRef>[];
+    if (rawCategories is List) {
+      for (final item in rawCategories) {
+        if (item is Map) {
+          final ref = PinnedCategoryRef.fromMap(item);
+          if (ref.title.isNotEmpty && !refs.contains(ref)) {
+            refs.add(ref);
+          }
+          if (refs.length >= PinnedCategoriesStorageService.maxPinnedCount) {
+            break;
+          }
+        }
+      }
+    }
+
+    return PinnedCategoriesBackupData(mode: mode, refs: refs);
   }
 
   /// Normalizes an image extension (or file path) to a safe lowercase extension like `.jpg`.

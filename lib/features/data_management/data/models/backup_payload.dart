@@ -1,4 +1,5 @@
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
+import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
@@ -27,6 +28,7 @@ class BackupDataPayload {
   final Map<BackupType, int> itemCounts;
   final List<TransactionModel> transactions;
   final List<CategoryModel> categories;
+  final PinnedCategoriesBackupData? pinnedCategories;
   final List<BudgetModel> budgets;
   final List<RecurringTransactionModel> recurringTransactions;
   final List<EnvironmentModel> environments;
@@ -45,6 +47,7 @@ class BackupDataPayload {
     required this.itemCounts,
     this.transactions = const [],
     this.categories = const [],
+    this.pinnedCategories,
     this.budgets = const [],
     this.recurringTransactions = const [],
     this.environments = const [],
@@ -59,6 +62,7 @@ class BackupDataPayload {
   int get totalItemsCount {
     return transactions.length +
         categories.length +
+        countFor(BackupType.pinnedCategories) +
         budgets.length +
         recurringTransactions.length +
         environments.length +

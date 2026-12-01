@@ -8,8 +8,6 @@ class AddTransactionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
-
       appBar: const CustomAppBar(title: 'Add Transaction'),
 
       body: GestureDetector(

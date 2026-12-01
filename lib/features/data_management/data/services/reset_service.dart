@@ -27,6 +27,10 @@ class ResetService {
       await HiveService.instance.clearCategories();
     }
 
+    if (selectedTypes.contains(BackupType.pinnedCategories)) {
+      await HiveService.instance.pinnedCategoriesStorage.clearAll();
+    }
+
     if (selectedTypes.contains(BackupType.budgets)) {
       await HiveService.instance.clearBudgets();
     }
@@ -42,6 +46,7 @@ class ResetService {
     if (selectedTypes.contains(BackupType.userProfile)) {
       await HiveService.deleteUserModel();
       await HiveService.instance.userStorage.setBalanceHidden(false);
+      await HiveService.instance.pinnedCategoriesStorage.clearAll();
     }
   }
 }

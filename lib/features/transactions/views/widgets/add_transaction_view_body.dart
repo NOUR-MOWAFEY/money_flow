@@ -42,13 +42,18 @@ class _AddTransactionViewBodyState extends State<AddTransactionViewBody> {
             // toggle switch
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 0),
-              child: CustomToggleSwitch<CategoryType>(
-                current: addTransactionModel.transactionType.value,
-                
-                values: CategoryType.values,
-                onChanged: (CategoryType transactionType) {
-                  addTransactionModel.category.value = null;
-                  addTransactionModel.transactionType.value = transactionType;
+              child: ValueListenableBuilder<CategoryType>(
+                valueListenable: addTransactionModel.transactionType,
+                builder: (context, currentType, _) {
+                  return CustomToggleSwitch<CategoryType>(
+                    current: currentType,
+                    values: CategoryType.values,
+                    onChanged: (CategoryType transactionType) {
+                      addTransactionModel.category.value = null;
+                      addTransactionModel.transactionType.value =
+                          transactionType;
+                    },
+                  );
                 },
               ),
             ),
@@ -56,12 +61,18 @@ class _AddTransactionViewBodyState extends State<AddTransactionViewBody> {
             const SizedBox(height: 32),
 
             // all fields
-            TransactionFields(addTransactionModel: addTransactionModel),
+            TransactionFields(
+              addTransactionModel: addTransactionModel,
+              showPinnedCategories: true,
+              autofocusAmount: true,
+            ),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 28),
 
             // add button + calculator button
             AddTransactionViewButtons(addTransactionModel: addTransactionModel),
+
+            const SizedBox(height: AppDimensions.viewBottomSpace),
           ],
         ),
       ),

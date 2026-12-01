@@ -7,10 +7,12 @@ import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
+import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
 import 'package:money_flow/features/data_management/data/services/backup_data_serializer.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -94,6 +96,23 @@ class RestoreService {
         }
         availableTypes.add(BackupType.categories);
         itemCounts[BackupType.categories] = categoriesList.length;
+      }
+    }
+
+    // Parse Pinned Categories
+    PinnedCategoriesBackupData? pinnedCategories;
+    if (data.containsKey(BackupType.pinnedCategories.keyName)) {
+      final rawPinned = data[BackupType.pinnedCategories.keyName];
+      if (rawPinned is Map<String, dynamic>) {
+        pinnedCategories = BackupDataSerializer.pinnedCategoriesFromJson(
+          rawPinned,
+        );
+        availableTypes.add(BackupType.pinnedCategories);
+        itemCounts[BackupType.pinnedCategories] =
+            pinnedCategories.mode == PinnedCategoriesMode.mostUsed &&
+                    pinnedCategories.refs.isEmpty
+                ? 1
+                : pinnedCategories.refs.length;
       }
     }
 
@@ -181,6 +200,7 @@ class RestoreService {
       itemCounts: itemCounts,
       transactions: transactionsList,
       categories: categoriesList,
+      pinnedCategories: pinnedCategories,
       budgets: budgetsList,
       recurringTransactions: recurringList,
       environments: environmentsList,
@@ -350,6 +370,41 @@ class RestoreService {
           payload.isBalanceHidden!,
         );
       }
+    }
+
+    // 7. Pinned Categories
+    if (selectedTypes.contains(BackupType.pinnedCategories) &&
+        payload.pinnedCategories != null) {
+      await _restorePinnedCategories(payload.pinnedCategories!, mode);
+    }
+  }
+
+  Future<void> _restorePinnedCategories(
+    PinnedCategoriesBackupData backup,
+    RestoreMode mode,
+  ) async {
+    final storage = HiveService.instance.pinnedCategoriesStorage;
+    if (mode == RestoreMode.replace) {
+      await storage.setMode(backup.mode);
+      await storage.savePinnedRefs(backup.refs);
+      return;
+    }
+
+    final existingRefs = storage.getPinnedRefs();
+    final mergedRefs = [...existingRefs];
+    for (final ref in backup.refs) {
+      if (!mergedRefs.contains(ref)) {
+        mergedRefs.add(ref);
+      }
+      if (mergedRefs.length >= PinnedCategoriesStorageService.maxPinnedCount) {
+        break;
+      }
+    }
+    await storage.savePinnedRefs(mergedRefs);
+
+    if (existingRefs.isEmpty &&
+        storage.getMode() == PinnedCategoriesMode.pinned) {
+      await storage.setMode(backup.mode);
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/services/storage/budget_storage_service.dart';
 import 'package:money_flow/core/services/storage/category_storage_service.dart';
 import 'package:money_flow/core/services/storage/environment_storage_service.dart';
+import 'package:money_flow/core/services/storage/pinned_categories_storage_service.dart';
 import 'package:money_flow/core/services/storage/recurring_storage_service.dart';
 import 'package:money_flow/core/services/storage/transaction_storage_service.dart';
 import 'package:money_flow/core/services/storage/user_storage_service.dart';
@@ -20,6 +21,7 @@ import 'package:money_flow/features/transactions/data/models/transaction_model.d
 export 'package:money_flow/core/services/storage/budget_storage_service.dart';
 export 'package:money_flow/core/services/storage/category_storage_service.dart';
 export 'package:money_flow/core/services/storage/environment_storage_service.dart';
+export 'package:money_flow/core/services/storage/pinned_categories_storage_service.dart';
 export 'package:money_flow/core/services/storage/recurring_storage_service.dart';
 export 'package:money_flow/core/services/storage/transaction_storage_service.dart';
 export 'package:money_flow/core/services/storage/user_storage_service.dart';
@@ -40,6 +42,7 @@ class HiveService {
   final BudgetStorageService budgetStorage;
   final RecurringStorageService recurringStorage;
   final EnvironmentStorageService environmentStorage;
+  final PinnedCategoriesStorageService pinnedCategoriesStorage;
 
   HiveService._({
     UserStorageService? userStorage,
@@ -48,12 +51,15 @@ class HiveService {
     RecurringStorageService? recurringStorage,
     CategoryStorageService? categoryStorage,
     EnvironmentStorageService? environmentStorage,
+    PinnedCategoriesStorageService? pinnedCategoriesStorage,
   })  : userStorage = userStorage ?? const UserStorageService(),
         transactionStorage =
             transactionStorage ?? const TransactionStorageService(),
         budgetStorage = budgetStorage ?? const BudgetStorageService(),
         recurringStorage =
             recurringStorage ?? const RecurringStorageService(),
+        pinnedCategoriesStorage =
+            pinnedCategoriesStorage ?? const PinnedCategoriesStorageService(),
         environmentStorage = environmentStorage ??
             EnvironmentStorageService(
               transactionStorage:
@@ -66,6 +72,9 @@ class HiveService {
               recurringStorage:
                   recurringStorage ?? const RecurringStorageService(),
               budgetStorage: budgetStorage ?? const BudgetStorageService(),
+              pinnedCategoriesStorage:
+                  pinnedCategoriesStorage ??
+                  const PinnedCategoriesStorageService(),
             );
 
   static final HiveService instance = HiveService._();
