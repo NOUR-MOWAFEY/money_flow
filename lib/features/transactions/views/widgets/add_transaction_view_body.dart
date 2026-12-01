@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/settings/view_model/auto_keyboard_cubit/auto_keyboard_cubit.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_data_model.dart';
 import 'package:money_flow/features/transactions/views/widgets/add_transaction_view_buttons.dart';
 import 'package:money_flow/features/transactions/views/widgets/transaction_fields.dart';
@@ -61,10 +63,17 @@ class _AddTransactionViewBodyState extends State<AddTransactionViewBody> {
             const SizedBox(height: 32),
 
             // all fields
-            TransactionFields(
-              addTransactionModel: addTransactionModel,
-              showPinnedCategories: true,
-              autofocusAmount: true,
+            BlocProvider(
+              create: (_) => AutoKeyboardCubit(),
+              child: BlocBuilder<AutoKeyboardCubit, bool>(
+                builder: (context, autoShowKeyboard) {
+                  return TransactionFields(
+                    addTransactionModel: addTransactionModel,
+                    showPinnedCategories: true,
+                    autofocusAmount: autoShowKeyboard,
+                  );
+                },
+              ),
             ),
 
             const SizedBox(height: 28),

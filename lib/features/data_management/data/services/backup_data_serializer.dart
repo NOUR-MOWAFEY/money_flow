@@ -184,12 +184,16 @@ class BackupDataSerializer {
   static Map<String, dynamic> userToJson(
     UserModel user, {
     bool? isBalanceHidden,
+    bool? isAutoShowKeyboardEnabled,
     String? imageBase64,
     String? imageExtension,
   }) {
     final json = user.toJson();
     if (isBalanceHidden != null) {
       json['isBalanceHidden'] = isBalanceHidden;
+    }
+    if (isAutoShowKeyboardEnabled != null) {
+      json['isAutoShowKeyboardEnabled'] = isAutoShowKeyboardEnabled;
     }
     if (imageBase64 != null) {
       json['imageBase64'] = imageBase64;

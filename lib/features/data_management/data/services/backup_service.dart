@@ -82,6 +82,8 @@ class BackupService {
       if (user != null) {
         final isBalanceHidden =
             HiveService.instance.userStorage.isBalanceHidden;
+        final isAutoShowKeyboardEnabled =
+            HiveService.instance.userStorage.isAutoShowKeyboardEnabled;
         String? imageBase64;
         String? imageExtension;
 
@@ -99,6 +101,7 @@ class BackupService {
             BackupDataSerializer.userToJson(
           user,
           isBalanceHidden: isBalanceHidden,
+          isAutoShowKeyboardEnabled: isAutoShowKeyboardEnabled,
           imageBase64: imageBase64,
           imageExtension: imageExtension,
         );

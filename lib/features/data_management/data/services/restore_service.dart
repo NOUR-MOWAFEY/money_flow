@@ -178,6 +178,7 @@ class RestoreService {
     // Parse User Profile
     UserModel? userProfile;
     bool? isBalanceHidden;
+    bool? isAutoShowKeyboardEnabled;
     String? profileImageBase64;
     String? profileImageExtension;
     if (data.containsKey(BackupType.userProfile.keyName)) {
@@ -185,6 +186,8 @@ class RestoreService {
       if (rawUser is Map<String, dynamic>) {
         userProfile = BackupDataSerializer.userFromJson(rawUser);
         isBalanceHidden = rawUser['isBalanceHidden'] as bool?;
+        isAutoShowKeyboardEnabled =
+            rawUser['isAutoShowKeyboardEnabled'] as bool?;
         profileImageBase64 = rawUser['imageBase64'] as String?;
         profileImageExtension = rawUser['imageExtension'] as String?;
         availableTypes.add(BackupType.userProfile);
@@ -207,6 +210,7 @@ class RestoreService {
       environmentExpenses: environmentExpensesList,
       userProfile: userProfile,
       isBalanceHidden: isBalanceHidden,
+      isAutoShowKeyboardEnabled: isAutoShowKeyboardEnabled,
       profileImageBase64: profileImageBase64,
       profileImageExtension: profileImageExtension,
       fileName: fileName,
@@ -368,6 +372,11 @@ class RestoreService {
       if (payload.isBalanceHidden != null) {
         await HiveService.instance.userStorage.setBalanceHidden(
           payload.isBalanceHidden!,
+        );
+      }
+      if (payload.isAutoShowKeyboardEnabled != null) {
+        await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(
+          payload.isAutoShowKeyboardEnabled!,
         );
       }
     }

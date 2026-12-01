@@ -80,4 +80,19 @@ class UserStorageService {
 
   /// Real-time stream of balance hidden preference changes.
   Stream<BoxEvent> watchBalanceHidden() => _box.watch(key: _balanceHiddenKey);
+
+  static const String _autoShowKeyboardKey = 'autoShowKeyboardInAddTransaction';
+
+  /// Returns true if Add Transaction should automatically focus the amount field.
+  bool get isAutoShowKeyboardEnabled =>
+      (_box.get(_autoShowKeyboardKey) as bool?) ?? true;
+
+  /// Persists the auto-show keyboard preference for Add Transaction.
+  Future<void> setAutoShowKeyboardEnabled(bool enabled) async {
+    await _box.put(_autoShowKeyboardKey, enabled);
+  }
+
+  /// Real-time stream of auto-show keyboard preference changes.
+  Stream<BoxEvent> watchAutoShowKeyboard() =>
+      _box.watch(key: _autoShowKeyboardKey);
 }

@@ -286,8 +286,8 @@ void main() {
         );
         expect(amountEditableBefore.focusNode.hasFocus, isTrue);
 
-        // Tap income pinned category "Salary"
-        await tester.tap(find.text('Salary'));
+        // Tap income pinned category "Salary" (icon: Icons.work)
+        await tester.tap(find.byIcon(AppCategories.incomeCategories[0].icon));
         await tester.pumpAndSettle();
 
         final amountEditableAfter = tester.widget<EditableText>(
@@ -303,7 +303,7 @@ void main() {
           find.byType(CustomToggleSwitch<CategoryType>),
         );
         expect(toggleAfter.current, CategoryType.income);
-        expect(find.text('Salary'), findsNWidgets(2));
+        expect(find.text('Salary'), findsOneWidget);
 
         await transactionsCubit.close();
       },
@@ -360,11 +360,11 @@ void main() {
         // At most 4 chips shown even though 5 distinct categories were used
         expect(find.byType(PinnedCategoryChip), findsNWidgets(4));
         expect(find.text('Most Used Categories'), findsOneWidget);
-        expect(find.text('Food'), findsOneWidget);
-        expect(find.text('Transport'), findsOneWidget);
-        expect(find.text('Coffee'), findsOneWidget);
-        expect(find.text('Salary'), findsOneWidget);
-        expect(find.text('Rent'), findsNothing);
+        expect(find.byIcon(Icons.fastfood), findsOneWidget); // Food
+        expect(find.byIcon(Icons.directions_car), findsOneWidget); // Transport
+        expect(find.byIcon(Icons.local_cafe), findsOneWidget); // Coffee
+        expect(find.byIcon(Icons.work), findsOneWidget); // Salary
+        expect(find.byIcon(Icons.home), findsNothing); // Rent
 
         await transactionsCubit.close();
       },

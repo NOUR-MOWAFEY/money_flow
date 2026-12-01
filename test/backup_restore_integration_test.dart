@@ -217,6 +217,7 @@ void main() {
         ),
       );
       await HiveService.instance.userStorage.setBalanceHidden(true);
+      await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(false);
 
       final jsonStr = backupService.generateBackupJson({BackupType.userProfile});
 
@@ -224,12 +225,14 @@ void main() {
       await originalImage.delete();
       await HiveService.deleteUserModel();
       await HiveService.instance.userStorage.setBalanceHidden(false);
+      await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(true);
 
       final visibilityCubit = BalanceVisibilityCubit();
       expect(visibilityCubit.state, isFalse);
 
       final payload = restoreService.parseBackupJson(jsonStr);
       expect(payload.isBalanceHidden, isTrue);
+      expect(payload.isAutoShowKeyboardEnabled, isFalse);
       expect(payload.profileImageBase64, isNotNull);
 
       await restoreService.restoreData(
@@ -246,6 +249,7 @@ void main() {
       expect(File(restoredUser!.imagePath!).existsSync(), isTrue);
       expect(File(restoredUser.imagePath!).readAsBytesSync(), imageBytes);
       expect(HiveService.instance.userStorage.isBalanceHidden, isTrue);
+      expect(HiveService.instance.userStorage.isAutoShowKeyboardEnabled, isFalse);
 
       await Future<void>.delayed(Duration.zero);
       expect(visibilityCubit.state, isTrue);

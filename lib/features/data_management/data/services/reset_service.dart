@@ -46,6 +46,7 @@ class ResetService {
     if (selectedTypes.contains(BackupType.userProfile)) {
       await HiveService.deleteUserModel();
       await HiveService.instance.userStorage.setBalanceHidden(false);
+      await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(true);
       await HiveService.instance.pinnedCategoriesStorage.clearAll();
     }
   }

@@ -9,11 +9,13 @@ class SettingsSectionItem extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.subtitle,
+    this.trailing,
     this.onTap,
   });
   final FaIconData icon;
   final String title;
   final String subtitle;
+  final Widget? trailing;
   final void Function()? onTap;
 
   @override
@@ -64,9 +66,9 @@ class SettingsSectionItem extends StatelessWidget {
 
           const SizedBox(width: 4),
 
-          const FaIcon(FontAwesomeIcons.chevronRight, size: 16),
+          trailing ?? const FaIcon(FontAwesomeIcons.chevronRight, size: 16),
 
-          const SizedBox(width: 12),
+          if (trailing == null) const SizedBox(width: 12),
         ],
       ),
     );

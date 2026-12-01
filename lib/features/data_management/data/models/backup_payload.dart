@@ -35,6 +35,7 @@ class BackupDataPayload {
   final List<EnvironmentExpenseModel> environmentExpenses;
   final UserModel? userProfile;
   final bool? isBalanceHidden;
+  final bool? isAutoShowKeyboardEnabled;
   final String? profileImageBase64;
   final String? profileImageExtension;
   final String? fileName;
@@ -54,6 +55,7 @@ class BackupDataPayload {
     this.environmentExpenses = const [],
     this.userProfile,
     this.isBalanceHidden,
+    this.isAutoShowKeyboardEnabled,
     this.profileImageBase64,
     this.profileImageExtension,
     this.fileName,
