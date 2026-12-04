@@ -12,11 +12,17 @@ class ReportsSuccess extends ReportsState {
     required this.selectedPeriod,
     required this.barData,
     required this.pieItems,
+    required this.statistics,
+    required this.categoryNets,
+    required this.currency,
   });
 
   final ReportPeriod selectedPeriod;
   final List<IncomeExpenseBarData> barData;
   final List<PieChartItem> pieItems;
+  final ReportsStatistics statistics;
+  final List<CategoryNetItem> categoryNets;
+  final String currency;
 }
 
 class ReportsFailure extends ReportsState {

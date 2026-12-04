@@ -19,36 +19,33 @@ class ReportsDataHelper {
     Color(0xFFFF6B35),
   ];
 
-  static DateTime _dateOnly(DateTime date) =>
+  static DateTime dateOnly(DateTime date) =>
       DateTime(date.year, date.month, date.day);
+
+  static DateTime periodStart(ReportPeriod period, DateTime today) {
+    switch (period) {
+      case ReportPeriod.daily:
+        return today.subtract(const Duration(days: 6));
+      case ReportPeriod.weekly:
+        final currentWeekStart = today.subtract(Duration(days: today.weekday - 1));
+        return currentWeekStart.subtract(const Duration(days: 7 * 5));
+      case ReportPeriod.monthly:
+        return DateTime(today.year, today.month - 5, 1);
+    }
+  }
 
   static List<TransactionModel> filterByPeriod(
     List<TransactionModel> transactions,
-    ReportPeriod period,
-  ) {
-    final today = _dateOnly(DateTime.now());
+    ReportPeriod period, {
+    DateTime? now,
+  }) {
+    final today = dateOnly(now ?? DateTime.now());
+    final start = periodStart(period, today);
 
-    switch (period) {
-      case ReportPeriod.daily:
-        final start = today.subtract(const Duration(days: 6));
-        return transactions.where((transaction) {
-          final date = _dateOnly(transaction.date);
-          return !date.isBefore(start) && !date.isAfter(today);
-        }).toList();
-      case ReportPeriod.weekly:
-        final currentWeekStart = today.subtract(Duration(days: today.weekday - 1));
-        final start = currentWeekStart.subtract(const Duration(days: 7 * 5));
-        return transactions.where((transaction) {
-          final date = _dateOnly(transaction.date);
-          return !date.isBefore(start) && !date.isAfter(today);
-        }).toList();
-      case ReportPeriod.monthly:
-        final start = DateTime(today.year, today.month - 5, 1);
-        return transactions.where((transaction) {
-          final date = _dateOnly(transaction.date);
-          return !date.isBefore(start) && !date.isAfter(today);
-        }).toList();
-    }
+    return transactions.where((transaction) {
+      final date = dateOnly(transaction.date);
+      return !date.isBefore(start) && !date.isAfter(today);
+    }).toList();
   }
 
   static List<IncomeExpenseBarData> buildBarChartData(
@@ -56,14 +53,14 @@ class ReportsDataHelper {
     ReportPeriod period,
   ) {
     final now = DateTime.now();
-    final today = _dateOnly(now);
+    final today = dateOnly(now);
 
     switch (period) {
       case ReportPeriod.daily:
         return List.generate(7, (index) {
           final day = today.subtract(Duration(days: 6 - index));
           final dayTransactions = transactions.where(
-            (transaction) => _dateOnly(transaction.date) == day,
+            (transaction) => dateOnly(transaction.date) == day,
           );
           return IncomeExpenseBarData(
             label: DateFormat('EEE').format(day),
@@ -79,7 +76,7 @@ class ReportsDataHelper {
           );
           final weekEnd = weekStart.add(const Duration(days: 6));
           final weekTransactions = transactions.where((transaction) {
-            final date = _dateOnly(transaction.date);
+            final date = dateOnly(transaction.date);
             return !date.isBefore(weekStart) && !date.isAfter(weekEnd);
           });
           return IncomeExpenseBarData(

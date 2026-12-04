@@ -1,0 +1,82 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/features/reports/view_models/category_nets_cubit/category_nets_cubit.dart';
+import 'package:money_flow/features/reports/views/widgets/category_net_tile.dart';
+import 'package:money_flow/features/reports/views/widgets/category_nets_filter_chips.dart';
+import 'package:money_flow/features/reports/views/widgets/category_nets_summary_bar.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_animated_toggle.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_failure_body.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_loading_body.dart';
+
+class CategoryNetsViewBody extends StatelessWidget {
+  const CategoryNetsViewBody({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<CategoryNetsCubit, CategoryNetsState>(
+      builder: (context, state) {
+        final cubit = context.read<CategoryNetsCubit>();
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppDimensions.viewPadding,
+          ),
+          child: ListView(
+            children: [
+              const SizedBox(height: 12),
+              Center(
+                child: ReportsAnimatedToggle(
+                  selectedPeriod: cubit.selectedPeriod,
+                  onChange: cubit.changePeriod,
+                ),
+              ),
+              const SizedBox(height: 20),
+              if (state is CategoryNetsSuccess) ...[
+                CategoryNetsSummaryBar(
+                  totalNetIncome: state.totalNetIncome,
+                  totalNetExpense: state.totalNetExpense,
+                  currency: state.currency,
+                ),
+                const SizedBox(height: 16),
+                CategoryNetsFilterChips(selectedFilter: state.filter),
+                const SizedBox(height: 16),
+                if (state.items.isEmpty)
+                  const ReportsCard(
+                    child: Center(
+                      child: CustomText(
+                        'No categories found for this filter',
+                        color: Colors.white54,
+                        style: TextStyle(fontSize: 14),
+                      ),
+                    ),
+                  )
+                else
+                  ReportsCard(
+                    child: ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: state.items.length,
+                      separatorBuilder: (_, _) =>
+                          const Divider(height: 22, color: AppColors.divider),
+                      itemBuilder: (_, index) => CategoryNetTile(
+                        item: state.items[index],
+                        currency: state.currency,
+                      ),
+                    ),
+                  ),
+              ] else if (state is CategoryNetsFailure)
+                ReportsFailureBody(message: state.message)
+              else
+                const ReportsLoadingBody(),
+              const SizedBox(height: AppDimensions.viewBottomSpace),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
