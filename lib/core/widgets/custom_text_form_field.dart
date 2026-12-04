@@ -89,7 +89,7 @@ class CustomTextFormFiled extends StatelessWidget {
 
         showCursor: showCursor,
 
-        cursorColor: AppColors.primary,
+        cursorColor: Theme.of(context).primaryColor,
 
         cursorHeight: 20,
 

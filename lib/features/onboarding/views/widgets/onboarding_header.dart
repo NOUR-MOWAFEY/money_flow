@@ -18,13 +18,13 @@ class OnboardingHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       child: Row(
         children: [
-          const CustomText(
+          CustomText(
             'MoneyFlow',
-            style: TextStyle(
+            color: AppColors.primary,
+            style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
               letterSpacing: 0.5,
-              color: AppColors.primary,
             ),
           ),
           const Spacer(),

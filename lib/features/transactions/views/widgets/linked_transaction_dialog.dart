@@ -27,7 +27,7 @@ Future<void> showLinkedTransactionDialog(
               color: AppColors.primary.withAlpha(35),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
+            child: Icon(
               Icons.lock_rounded,
               color: AppColors.primary,
               size: 32,

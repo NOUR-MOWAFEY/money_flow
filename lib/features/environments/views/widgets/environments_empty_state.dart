@@ -20,7 +20,7 @@ class EnvironmentsEmptyState extends StatelessWidget {
                 color: AppColors.primary.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.layers_outlined,
                 size: 42,
                 color: AppColors.primary,

@@ -82,7 +82,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
                   color: AppColors.primary.withAlpha(40),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.save_alt_rounded,
                   color: AppColors.primary,
                   size: 22,
@@ -110,7 +110,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
                   color: AppColors.primary.withAlpha(40),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.share_rounded,
                   color: AppColors.primary,
                   size: 22,

@@ -21,11 +21,11 @@ class ProfileOverviewCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
+          Row(
             children: [
               Icon(Icons.shield_outlined, size: 18, color: AppColors.primary),
-              SizedBox(width: 8),
-              CustomText(
+              const SizedBox(width: 8),
+              const CustomText(
                 'Account & Storage',
                 style: TextStyle(
                   fontSize: 14,

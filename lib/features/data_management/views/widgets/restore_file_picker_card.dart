@@ -43,7 +43,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                           width: 28,
                           height: 28,
                           child: CircularProgressIndicator(
@@ -51,7 +51,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                             color: AppColors.primary,
                           ),
                         )
-                      : const FaIcon(
+                      : FaIcon(
                           FontAwesomeIcons.fileImport,
                           color: AppColors.primary,
                           size: 26,
@@ -86,7 +86,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                   color: AppColors.primary.withAlpha(30),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Row(
+                child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
@@ -94,13 +94,12 @@ class RestoreFilePickerCard extends StatelessWidget {
                       size: 16,
                       color: AppColors.primary,
                     ),
-                    SizedBox(width: 8),
-                    CustomText(
+                    const SizedBox(width: 8),
+                    const CustomText(
                       'Browse Files',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.primary,
                       ),
                     ),
                   ],

@@ -13,7 +13,7 @@ class ReportsBarChart extends StatefulWidget {
   final List<IncomeExpenseBarData>? data;
 
   static const Color incomeColor = Color(0xFF4E9F3D);
-  static const Color expenseColor = AppColors.primary;
+  static Color get expenseColor => AppColors.primary;
 
   @override
   State<ReportsBarChart> createState() => _ReportsBarChartState();
@@ -195,9 +195,9 @@ class _BarChartLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      children: const [
-        _LegendItem(color: ReportsBarChart.incomeColor, label: 'Income'),
-        SizedBox(width: 12),
+      children: [
+        const _LegendItem(color: ReportsBarChart.incomeColor, label: 'Income'),
+        const SizedBox(width: 12),
         _LegendItem(color: ReportsBarChart.expenseColor, label: 'Expense'),
       ],
     );

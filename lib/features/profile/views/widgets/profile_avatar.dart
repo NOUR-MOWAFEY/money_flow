@@ -39,10 +39,10 @@ class ProfileAvatar extends StatelessWidget {
                       name.trim().isNotEmpty
                           ? name.trim()[0].toUpperCase()
                           : '?',
+                      color: AppColors.primary,
                       style: const TextStyle(
                         fontSize: 40,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
                       ),
                     )
                   : null,

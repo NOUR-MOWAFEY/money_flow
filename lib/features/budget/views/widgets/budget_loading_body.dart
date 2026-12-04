@@ -8,7 +8,7 @@ class BudgetLoadingBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox(
       height: MediaQuery.sizeOf(context).height - 280,
-      child: const Center(
+      child: Center(
         child: CircularProgressIndicator(color: AppColors.loadingIndicator),
       ),
     );

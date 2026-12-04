@@ -26,7 +26,7 @@ class AutoKeyboardPreferenceItem extends StatelessWidget {
               height: 28,
               width: 54,
               toggleSize: 22,
-              activeColor: AppColors.primary,
+              activeColor: Theme.of(context).primaryColor,
               inactiveColor: AppColors.black2,
               value: isEnabled,
               onToggle: (value) =>

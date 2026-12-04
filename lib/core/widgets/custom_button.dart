@@ -9,7 +9,7 @@ class CustomButton extends StatelessWidget {
     this.title = '',
     this.height = 52,
     this.width = double.infinity,
-    this.color = AppColors.primary,
+    this.color,
     this.child,
     this.textSize,
     this.textColor,
@@ -18,19 +18,23 @@ class CustomButton extends StatelessWidget {
   final String title;
   final double height;
   final double width;
-  final Color color;
+  final Color? color;
   final Widget? child;
   final double? textSize;
   final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
-    final effectiveTextColor = textColor ??
-        ((color == AppColors.black1 ||
-                color == AppColors.bg ||
-                color == AppColors.black)
-            ? AppColors.text
-            : AppColors.bg);
+    final effectiveColor = color ?? Theme.of(context).primaryColor;
+    final isDarkSurface = effectiveColor == AppColors.black1 ||
+        effectiveColor == AppColors.bg ||
+        effectiveColor == AppColors.black;
+    final defaultTextColor = isDarkSurface
+        ? AppColors.text
+        : (effectiveColor.computeLuminance() > 0.5
+              ? AppColors.bg
+              : Colors.white);
+    final effectiveTextColor = textColor ?? defaultTextColor;
 
     return InkWell(
       borderRadius: BorderRadius.circular(20),
@@ -38,7 +42,7 @@ class CustomButton extends StatelessWidget {
 
       child: Container(
         decoration: BoxDecoration(
-          color: color,
+          color: effectiveColor,
           borderRadius: BorderRadius.circular(20),
         ),
         height: height,
@@ -48,8 +52,8 @@ class CustomButton extends StatelessWidget {
             Center(
               child: CustomText(
                 title,
+                color: effectiveTextColor,
                 style: TextStyle(
-                  color: effectiveTextColor,
                   fontWeight: FontWeight.bold,
                   fontSize: textSize ?? 16,
                 ),

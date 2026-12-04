@@ -42,16 +42,16 @@ class MainBalanceHistoryFooter extends StatelessWidget {
                 ],
               ),
               Row(
-                children: const [
+                children: [
                   CustomText(
                     'View History',
-                    style: TextStyle(
+                    color: AppColors.primary,
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
                     ),
                   ),
-                  SizedBox(width: 4),
+                  const SizedBox(width: 4),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 16,

@@ -14,7 +14,7 @@ class CustomLineChart extends StatefulWidget {
     required this.title,
   });
 
-  static const Color lineColor = AppColors.primary;
+  static Color get lineColor => AppColors.primary;
   static const Color pointColor = AppColors.black1;
   final String title;
 

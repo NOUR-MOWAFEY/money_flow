@@ -2,41 +2,34 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 
 class AppTheme {
-  static ThemeData mainTheme() {
+  static ThemeData mainTheme({Color? primaryColor}) {
+    final effectivePrimary = primaryColor ?? AppColors.defaultPrimary;
+
     return ThemeData(
       fontFamily: 'Poppins',
-
-      iconTheme: IconThemeData(color: AppColors.icon),
-
+      iconTheme: const IconThemeData(color: AppColors.icon),
       colorScheme: ColorScheme.fromSeed(
-        seedColor: AppColors.primary,
+        seedColor: effectivePrimary,
         brightness: Brightness.dark,
+        primary: effectivePrimary,
       ),
-
-      primaryColor: AppColors.primary,
+      primaryColor: effectivePrimary,
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: AppColors.primary),
+        style: TextButton.styleFrom(foregroundColor: effectivePrimary),
       ),
       datePickerTheme: DatePickerThemeData(
-        dayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
-          Set<WidgetState> states,
-        ) {
+        dayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.primary;
+            return effectivePrimary;
           }
-
           return null;
         }),
-        todayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((
-          Set<WidgetState> states,
-        ) {
+        todayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return AppColors.primary;
+            return effectivePrimary;
           }
-
           return null;
         }),
-
         backgroundColor: AppColors.bg,
       ),
       scaffoldBackgroundColor: AppColors.bg,

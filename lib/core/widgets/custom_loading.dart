@@ -5,9 +5,9 @@ class CustomLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: CircularProgressIndicator(
-        color: Color.fromARGB(255, 16, 123, 195),
+        color: Theme.of(context).primaryColor,
       ),
     );
   }

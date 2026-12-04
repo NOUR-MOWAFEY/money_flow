@@ -5,6 +5,7 @@ import 'package:money_flow/features/settings/views/widgets/data_management_secti
 import 'package:money_flow/features/settings/views/widgets/pinned_categories_section.dart';
 import 'package:money_flow/features/settings/views/widgets/preferences_section.dart';
 import 'package:money_flow/features/settings/views/widgets/security_section.dart';
+import 'package:money_flow/features/settings/views/widgets/themes_section.dart';
 import 'package:money_flow/features/settings/views/widgets/user_main_info.dart';
 
 class SettingsViewBody extends StatelessWidget {
@@ -26,6 +27,10 @@ class SettingsViewBody extends StatelessWidget {
           SizedBox(height: AppDimensions.sectionsSpacing),
 
           PreferencesSection(),
+
+          SizedBox(height: AppDimensions.sectionsSpacing),
+
+          ThemesSection(),
 
           SizedBox(height: AppDimensions.sectionsSpacing),
 

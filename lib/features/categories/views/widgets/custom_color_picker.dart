@@ -24,6 +24,7 @@ class CustomColorPicker extends StatelessWidget {
         pickerAreaBorderRadius: BorderRadius.circular(20),
         displayThumbColor: true,
         pickerAreaHeightPercent: 0.8,
+        portraitOnly: true,
         labelTypes: const [],
       ),
     );

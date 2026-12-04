@@ -17,7 +17,7 @@ class CustomBarChart extends StatefulWidget {
 
   static const Duration animDuration = Duration(milliseconds: 250);
 
-  static const Color barColor = AppColors.primary;
+  static Color get barColor => AppColors.primary;
   static const Color touchedBarColor = AppColors.grey;
   static const Color barBackgroundColor =
       AppColors.secondaryColorWithHeightOpacity;

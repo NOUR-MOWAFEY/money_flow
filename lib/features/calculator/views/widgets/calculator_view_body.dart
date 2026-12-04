@@ -23,7 +23,7 @@ class CalculatorViewBody extends StatelessWidget {
             maximumDigits: 8,
             hideSurroundingBorder: true,
 
-            theme: const CalculatorThemeData(
+            theme: CalculatorThemeData(
               borderColor: AppColors.greyTrasparent,
               operatorColor: AppColors.primary,
               equalColor: AppColors.primary,

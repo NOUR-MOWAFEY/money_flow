@@ -16,7 +16,7 @@ class MainBalanceHeader extends StatelessWidget {
             color: AppColors.primary.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(14),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.account_balance_rounded,
             color: AppColors.primary,
             size: 22,

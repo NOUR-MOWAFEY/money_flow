@@ -10,7 +10,7 @@ import 'package:money_flow/features/transactions/data/models/transaction_model.d
 class ReportsDataHelper {
   static const _fallbackColors = [
     Color(0xFF4E9F3D),
-    AppColors.primary,
+    AppColors.defaultPrimary,
     Color(0xFFE5A93C),
     Color(0xFFE84545),
     Color(0xFF4A90D9),

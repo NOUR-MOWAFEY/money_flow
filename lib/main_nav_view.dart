@@ -12,17 +12,15 @@ class MainNavView extends StatelessWidget {
   const MainNavView({super.key});
 
   // ---------- Colors ----------
-  static const Color _activeColor = Colors.blue;
   static const Color _inactiveColor = Colors.white24;
   static final Color _barColor = AppColors.bg;
-  // .withValues(
-  //   alpha: .7,
-  // ); // translucent dark bar
 
   @override
   Widget build(BuildContext context) {
+    final activeColor = Theme.of(context).primaryColor;
+
     return PersistentTabView(
-      tabs: _buildTabs(),
+      tabs: _buildTabs(activeColor),
       navBarOverlap: const NavBarOverlap.full(),
       backgroundColor: Colors.transparent,
       keepNavigatorHistory: false,
@@ -32,59 +30,71 @@ class MainNavView extends StatelessWidget {
   }
 
   // ---------- Tabs ----------
-  List<PersistentTabConfig> _buildTabs() {
+  List<PersistentTabConfig> _buildTabs(Color activeColor) {
     return [
-      _homeTab(),
-      _chartsTab(),
-      _budgetTab(),
-      _transactionsHistoryTab(),
-      _settingsTab(),
+      _homeTab(activeColor),
+      _chartsTab(activeColor),
+      _budgetTab(activeColor),
+      _transactionsHistoryTab(activeColor),
+      _settingsTab(activeColor),
     ];
   }
 
-  PersistentTabConfig _homeTab() {
+  PersistentTabConfig _homeTab(Color activeColor) {
     return PersistentTabConfig(
       screen: const HomeView(),
-      item: _customIconConfig(FontAwesomeIcons.solidHouse, "Home"),
+      item: _customIconConfig(FontAwesomeIcons.solidHouse, "Home", activeColor),
     );
   }
 
-  PersistentTabConfig _chartsTab() {
+  PersistentTabConfig _chartsTab(Color activeColor) {
     return PersistentTabConfig(
       screen: const ReportsView(),
-      item: _customIconConfig(FontAwesomeIcons.chartSimple, "Charts"),
+      item: _customIconConfig(
+        FontAwesomeIcons.chartSimple,
+        "Charts",
+        activeColor,
+      ),
     );
   }
 
-  PersistentTabConfig _budgetTab() {
+  PersistentTabConfig _budgetTab(Color activeColor) {
     return PersistentTabConfig(
       screen: const BudgetView(),
-      item: _customIconConfig(FontAwesomeIcons.wallet, "Budget"),
+      item: _customIconConfig(FontAwesomeIcons.wallet, "Budget", activeColor),
     );
   }
 
-  PersistentTabConfig _transactionsHistoryTab() {
+  PersistentTabConfig _transactionsHistoryTab(Color activeColor) {
     return PersistentTabConfig(
       screen: const TransactionsHistoryView(),
-      item: _customIconConfig(FontAwesomeIcons.clockRotateLeft, "History"),
+      item: _customIconConfig(
+        FontAwesomeIcons.clockRotateLeft,
+        "History",
+        activeColor,
+      ),
     );
   }
 
-  PersistentTabConfig _settingsTab() {
+  PersistentTabConfig _settingsTab(Color activeColor) {
     return PersistentTabConfig(
       screen: const SettingsView(),
-      item: _customIconConfig(FontAwesomeIcons.gear, "Settings"),
+      item: _customIconConfig(FontAwesomeIcons.gear, "Settings", activeColor),
     );
   }
 
   // ---------- Shared Item Config ----------
-  ItemConfig _customIconConfig(FaIconData? activeIcon, String title) {
+  ItemConfig _customIconConfig(
+    FaIconData? activeIcon,
+    String title,
+    Color activeColor,
+  ) {
     return ItemConfig(
       icon: FaIcon(activeIcon),
       iconSize: 22,
       inactiveForegroundColor: _inactiveColor,
-      activeForegroundColor: _activeColor,
-      activeColorSecondary: _activeColor,
+      activeForegroundColor: activeColor,
+      activeColorSecondary: activeColor,
     );
   }
 

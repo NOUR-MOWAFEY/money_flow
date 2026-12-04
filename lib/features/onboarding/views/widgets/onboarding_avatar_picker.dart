@@ -44,7 +44,7 @@ class OnboardingAvatarPicker extends StatelessWidget {
                 backgroundColor: AppColors.primary.withAlpha(40),
                 backgroundImage: hasImage ? FileImage(File(imagePath!)) : null,
                 child: !hasImage
-                    ? const Icon(
+                    ? Icon(
                         Icons.person_add_alt_1_rounded,
                         size: 38,
                         color: AppColors.primary,

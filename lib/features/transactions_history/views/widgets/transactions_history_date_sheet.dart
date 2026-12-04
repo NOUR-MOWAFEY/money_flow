@@ -91,7 +91,7 @@ class TransactionsHistoryDateSheet extends StatelessWidget {
                       )
                     : null,
                 trailing: isSelected
-                    ? const Icon(Icons.check_circle, color: AppColors.primary)
+                    ? Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
                 onTap: () async {
                   if (filter == TransactionDateFilter.custom) {

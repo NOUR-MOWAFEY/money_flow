@@ -95,4 +95,26 @@ class UserStorageService {
   /// Real-time stream of auto-show keyboard preference changes.
   Stream<BoxEvent> watchAutoShowKeyboard() =>
       _box.watch(key: _autoShowKeyboardKey);
+
+  static const String _themePrimaryColorKey = 'themePrimaryColor';
+
+  /// Returns the persisted primary color ARGB value, or null if using default.
+  int? get themePrimaryColorValue {
+    if (!Hive.isBoxOpen(boxName)) return null;
+    return _box.get(_themePrimaryColorKey) as int?;
+  }
+
+  /// Persists the chosen primary color ARGB value.
+  Future<void> setThemePrimaryColorValue(int colorValue) async {
+    await _box.put(_themePrimaryColorKey, colorValue);
+  }
+
+  /// Clears the persisted primary color so the app falls back to default.
+  Future<void> resetThemePrimaryColor() async {
+    await _box.delete(_themePrimaryColorKey);
+  }
+
+  /// Real-time stream of theme primary color changes.
+  Stream<BoxEvent> watchThemePrimaryColor() =>
+      _box.watch(key: _themePrimaryColorKey);
 }

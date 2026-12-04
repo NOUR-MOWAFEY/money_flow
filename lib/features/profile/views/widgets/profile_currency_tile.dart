@@ -77,9 +77,9 @@ class ProfileCurrencyTile extends StatelessWidget {
                 ),
                 CustomText(
                   currency.code,
+                  color: AppColors.primary,
                   style: const TextStyle(
                     fontSize: 14,
-                    color: AppColors.primary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

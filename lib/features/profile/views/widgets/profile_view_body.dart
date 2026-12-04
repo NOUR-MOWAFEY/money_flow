@@ -61,7 +61,7 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
       },
       builder: (context, state) {
         if (state.isLoading) {
-          return const Center(
+          return Center(
             child: CircularProgressIndicator(color: AppColors.primary),
           );
         }

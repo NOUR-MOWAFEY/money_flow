@@ -72,7 +72,7 @@ class TransactionsHistorySortSheet extends StatelessWidget {
                   ),
                 ),
                 trailing: isSelected
-                    ? const Icon(Icons.check_circle, color: AppColors.primary)
+                    ? Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
                 onTap: () {
                   Navigator.pop(context);

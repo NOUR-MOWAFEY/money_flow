@@ -6,8 +6,8 @@ class TransactionsHistoryLoadingBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 40),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 40),
       child: Center(
         child: CircularProgressIndicator(color: AppColors.primary),
       ),

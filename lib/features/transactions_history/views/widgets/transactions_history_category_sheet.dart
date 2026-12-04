@@ -97,7 +97,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                       ),
                     ),
                     trailing: selectedCategory == null
-                        ? const Icon(
+                        ? Icon(
                             Icons.check_circle,
                             color: AppColors.primary,
                           )
@@ -131,7 +131,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                         ),
                       ),
                       trailing: isSelected
-                          ? const Icon(
+                          ? Icon(
                               Icons.check_circle,
                               color: AppColors.primary,
                             )

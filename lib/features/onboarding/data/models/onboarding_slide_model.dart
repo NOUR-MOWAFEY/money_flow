@@ -22,7 +22,7 @@ class OnboardingSlideModel {
       description:
           'Effortlessly log income and daily expenses with categories, notes, and instant real-time balance calculations.',
       icon: Icons.account_balance_wallet_rounded,
-      accentColor: AppColors.primary,
+      accentColor: AppColors.defaultPrimary,
       badge: 'Cash Flow',
     ),
     OnboardingSlideModel(

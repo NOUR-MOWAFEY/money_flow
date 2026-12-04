@@ -20,7 +20,7 @@ class TotalBalanceHeroHeader extends StatelessWidget {
             color: AppColors.primary.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(12),
           ),
-          child: const Icon(
+          child: Icon(
             Icons.account_balance_wallet_rounded,
             size: 20,
             color: AppColors.primary,

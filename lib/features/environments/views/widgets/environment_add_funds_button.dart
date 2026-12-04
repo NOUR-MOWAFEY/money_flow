@@ -28,7 +28,7 @@ class EnvironmentAddFundsButton extends StatelessWidget {
             width: 1,
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
@@ -36,8 +36,8 @@ class EnvironmentAddFundsButton extends StatelessWidget {
               size: 15,
               color: AppColors.primary,
             ),
-            SizedBox(width: 5),
-            CustomText(
+            const SizedBox(width: 5),
+            const CustomText(
               'Add Funds',
               style: TextStyle(
                 fontSize: 12,

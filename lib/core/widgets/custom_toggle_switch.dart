@@ -14,7 +14,7 @@ class CustomToggleSwitch<T> extends StatefulWidget {
     this.indicatorSize,
     this.borderWidth = 4.0,
     this.selectedIconScale = 1.05,
-    this.indicatorColor = AppColors.primary,
+    this.indicatorColor,
     this.backgroundColor = AppColors.black1,
   });
 
@@ -25,7 +25,7 @@ class CustomToggleSwitch<T> extends StatefulWidget {
   final Size? indicatorSize;
   final double borderWidth;
   final double selectedIconScale;
-  final Color indicatorColor;
+  final Color? indicatorColor;
   final Color backgroundColor;
 
   @override
@@ -92,7 +92,8 @@ class _CustomToggleSwitchState<T> extends State<CustomToggleSwitch<T>> {
           style: ToggleStyle(
             borderColor: Colors.transparent,
             borderRadius: BorderRadius.circular(32),
-            indicatorColor: widget.indicatorColor,
+            indicatorColor:
+                widget.indicatorColor ?? Theme.of(context).primaryColor,
             backgroundColor: widget.backgroundColor,
             boxShadow: const [],
           ),

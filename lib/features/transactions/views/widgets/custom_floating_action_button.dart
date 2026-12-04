@@ -1,6 +1,5 @@
 import 'package:animations/animations.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 
 class CustomFloatingActionButton extends StatelessWidget {
   const CustomFloatingActionButton({
@@ -13,11 +12,13 @@ class CustomFloatingActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).primaryColor;
+
     return OpenContainer(
       closedShape: const CircleBorder(),
-      closedColor: AppColors.primary,
+      closedColor: primaryColor,
 
-      transitionDuration: Duration(milliseconds: 450),
+      transitionDuration: const Duration(milliseconds: 450),
 
       useRootNavigator: true,
 
@@ -25,7 +26,7 @@ class CustomFloatingActionButton extends StatelessWidget {
         height: size,
         width: size,
 
-        decoration: const BoxDecoration(color: AppColors.primary),
+        decoration: BoxDecoration(color: primaryColor),
 
         child: Center(
           child: Icon(
