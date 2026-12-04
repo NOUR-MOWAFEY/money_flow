@@ -1,0 +1,89 @@
+import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/stat_metric_item.dart';
+import 'package:money_flow/features/budget/data/models/budget_history_summary.dart';
+import 'package:money_flow/features/budget/data/models/budget_period.dart';
+import 'package:money_flow/features/budget/views/widgets/history/summary_within_budget_badge.dart';
+
+class BudgetHistorySummaryCard extends StatelessWidget {
+  const BudgetHistorySummaryCard({
+    super.key,
+    required this.summary,
+    required this.currency,
+    required this.periodType,
+  });
+
+  final BudgetHistorySummary summary;
+  final String currency;
+  final BudgetPeriod periodType;
+
+  @override
+  Widget build(BuildContext context) {
+    final unit = periodType == BudgetPeriod.monthly ? 'month' : 'week';
+    final countText =
+        '${summary.totalPeriods} ${summary.totalPeriods == 1 ? unit : '${unit}s'} tracked';
+    final isNetPositive = summary.totalNetSaved >= 0;
+    final netColor =
+        isNetPositive ? const Color(0xFF4E9F3D) : AppColors.error;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: AppColors.black1,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white10),
+      ),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              CustomText(
+                countText,
+                color: Colors.white70,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              SummaryWithinBudgetBadge(
+                onTrackPeriods: summary.onTrackPeriods,
+                totalPeriods: summary.totalPeriods,
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          const Divider(color: Colors.white10, height: 1),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: StatMetricItem(
+                  label: 'Avg. Spent (${summary.averagePercentage}%)',
+                  value: '$currency ${summary.averageSpent.toStringAsFixed(0)}',
+                  color: AppColors.loadingIndicator,
+                  icon: Icons.bar_chart_rounded,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+              ),
+              Container(width: 1, height: 36, color: Colors.white10),
+              Expanded(
+                child: StatMetricItem(
+                  label: isNetPositive ? 'Net Under Limit' : 'Net Over Limit',
+                  value:
+                      '${isNetPositive ? '+' : '-'}$currency ${summary.totalNetSaved.abs().toStringAsFixed(0)}',
+                  color: netColor,
+                  icon: isNetPositive
+                      ? Icons.savings_outlined
+                      : Icons.warning_amber_rounded,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

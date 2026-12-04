@@ -4,6 +4,7 @@ import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/view_models/edit_budget_cubit/edit_budget_cubit.dart';
+import 'package:money_flow/features/budget/views/budget_history_view.dart';
 import 'package:money_flow/features/budget/views/widgets/edit_budget_view_body.dart';
 import 'package:money_flow/features/budget/views/widgets/edit_budget_view_buttons.dart';
 
@@ -28,7 +29,25 @@ class _EditBudgetViewState extends State<EditBudgetView> {
         child: BlocProvider(
           create: (context) => EditBudgetCubit(widget.budget, HiveService()),
           child: Scaffold(
-            appBar: const CustomAppBar(title: 'Edit Budget'),
+            appBar: CustomAppBar(
+              title: 'Edit Budget',
+              actions: [
+                IconButton(
+                  icon: const Icon(Icons.history_rounded),
+                  tooltip: 'Budget History',
+                  onPressed: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => BudgetHistoryView(
+                          initialPeriod: widget.budget.period,
+                          initialCategoryTitle: widget.budget.categoryTitle,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
             body: EditBudgetViewBody(budget: widget.budget),
             bottomNavigationBar: EditBudgetViewButtons(formKey: formKey),
           ),
