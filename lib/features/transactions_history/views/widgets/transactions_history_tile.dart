@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -15,20 +15,26 @@ class TransactionsHistoryTile extends StatelessWidget {
     super.key,
     required this.transactionModel,
     required this.category,
+    this.isEnvironmentActive,
   });
 
   final TransactionModel transactionModel;
   final CategoryModel category;
+  final bool? isEnvironmentActive;
 
   @override
   Widget build(BuildContext context) {
+    final isLinked =
+        isEnvironmentActive ?? transactionModel.isEnvironmentActive();
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: CustomSlidable(
         transactionModel: transactionModel,
+        isEnvironmentActive: isLinked,
         child: InkWell(
           onTap: () {
-            if (transactionModel.isEnvironmentActive()) {
+            if (isLinked) {
               showLinkedTransactionDialog(context, transactionModel);
               return;
             }
@@ -64,10 +70,10 @@ class TransactionsHistoryTile extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 CustomText(
-                  DateFormat('hh:mm a').format(transactionModel.date),
+                  DateFormatter.time12h(transactionModel.date),
                   style: const TextStyle(fontSize: 12, color: Colors.white54),
                 ),
-                if (transactionModel.isEnvironmentActive()) ...[
+                if (isLinked) ...[
                   const SizedBox(width: 6),
                   const Icon(
                     Icons.lock_outline_rounded,

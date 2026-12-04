@@ -19,12 +19,12 @@ class TransactionsHistoryView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: Navigator.of(context).canPop()
-              ? CustomAppBar(title: 'Transactions History')
+              ? const CustomAppBar(title: 'Transactions History')
               : null,
-          floatingActionButton: CustomFloatingActionButton(
+          floatingActionButton: const CustomFloatingActionButton(
             view: AddTransactionView(),
           ),
-          body: SafeArea(child: TransactionsHistoryViewBody()),
+          body: const SafeArea(child: TransactionsHistoryViewBody()),
         ),
       ),
     );

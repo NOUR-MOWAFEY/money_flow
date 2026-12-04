@@ -10,6 +10,8 @@ import 'package:money_flow/features/transactions_history/data/models/transaction
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_type_filter.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
+import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_list.dart';
+import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_tile.dart';
 
 class FakeHiveService implements HiveService {
   List<TransactionModel> transactions = [];
@@ -247,6 +249,95 @@ void main() {
       await cubit.deleteTransaction(envTx);
       expect(cubit.state, isA<TransactionsHistoryFailure>());
       expect(fakeHiveService.transactions.contains(envTx), isTrue);
+    });
+
+    test('flattenedItems builds date headers with day totals and transaction items', () {
+      final now = DateTime.now();
+      final yesterday = now.subtract(const Duration(days: 1));
+      fakeHiveService.transactions = [
+        TransactionModel(
+          title: 'Lunch',
+          amount: 120,
+          isExpense: true,
+          date: now,
+        ),
+        TransactionModel(
+          title: 'Freelance',
+          amount: 500,
+          isExpense: false,
+          date: now.subtract(const Duration(minutes: 10)),
+        ),
+        TransactionModel(
+          title: 'Coffee',
+          amount: 40,
+          isExpense: true,
+          date: yesterday,
+        ),
+      ];
+
+      cubit.loadTransactions();
+      final state = cubit.state as TransactionsHistorySuccess;
+
+      expect(state.flattenedItems.length, 5);
+      final todayHeader =
+          state.flattenedItems[0] as TransactionsHistoryDateHeaderItem;
+      expect(todayHeader.dayTotal, 380);
+      expect(
+        state.flattenedItems[1],
+        isA<TransactionsHistoryTransactionItem>(),
+      );
+      expect(
+        state.flattenedItems[2],
+        isA<TransactionsHistoryTransactionItem>(),
+      );
+
+      final yesterdayHeader =
+          state.flattenedItems[3] as TransactionsHistoryDateHeaderItem;
+      expect(yesterdayHeader.dayTotal, -40);
+      expect(
+        state.flattenedItems[4],
+        isA<TransactionsHistoryTransactionItem>(),
+      );
+    });
+
+    testWidgets('TransactionsHistoryList lazily builds only visible tiles',
+        (tester) async {
+      final baseDate = DateTime(2026, 12, 4, 12);
+      fakeHiveService.transactions = List.generate(
+        200,
+        (i) => TransactionModel(
+          id: 'tx_$i',
+          title: 'Item $i',
+          amount: 10.0 + i,
+          isExpense: true,
+          date: baseDate.subtract(Duration(hours: i)),
+        ),
+      );
+
+      cubit.loadTransactions();
+      final state = cubit.state as TransactionsHistorySuccess;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: CustomScrollView(
+              slivers: [
+                TransactionsHistoryList(
+                  items: state.flattenedItems,
+                  findCategory: state.findCategory,
+                  isEnvironmentActive: state.isTransactionEnvironmentActive,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+
+      final builtTiles = tester.widgetList<TransactionsHistoryTile>(
+        find.byType(TransactionsHistoryTile),
+      );
+      expect(builtTiles.length, greaterThan(0));
+      expect(builtTiles.length, lessThan(30));
     });
   });
 }

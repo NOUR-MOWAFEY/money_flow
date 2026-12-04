@@ -3,6 +3,7 @@ import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_model.dart';
 
 class CategoryResolver {
   /// Resolves the most appropriate [CategoryModel] for a transaction.
@@ -14,19 +15,20 @@ class CategoryResolver {
     required String title,
     required bool isExpense,
     required List<CategoryModel> allCategories,
+    List<EnvironmentModel>? environments,
   }) {
     final targetType = isExpense ? CategoryType.expenses : CategoryType.income;
+    final lowerTitle = title.toLowerCase();
 
     // 1. Direct match with allCategories
     for (final category in allCategories) {
-      if (category.title.toLowerCase() == title.toLowerCase() &&
-          category.categoryType == targetType) {
+      if (category.categoryType == targetType &&
+          category.title.toLowerCase() == lowerTitle) {
         return category;
       }
     }
 
     // 2. Check if it's an Environment / Remaining transaction
-    final lowerTitle = title.toLowerCase();
     String? envName;
     if (lowerTitle.startsWith('remaining from ')) {
       envName = title.substring('remaining from '.length).trim();
@@ -40,19 +42,18 @@ class CategoryResolver {
 
     if (envName != null && envName.isNotEmpty) {
       try {
-        final environments = HiveService.instance.getEnvironments();
-        final match = environments.where(
-          (e) => e.name.toLowerCase() == envName!.toLowerCase(),
-        );
-        if (match.isNotEmpty) {
-          final env = match.first;
-          return CategoryModel(
-            title: title,
-            // ignore: non_const_argument_for_const_parameter
-            icon: IconData(env.iconCodePoint, fontFamily: 'MaterialIcons'),
-            color: Color(env.colorValue),
-            categoryType: targetType,
-          );
+        final envList = environments ?? HiveService.instance.getEnvironments();
+        final lowerEnvName = envName.toLowerCase();
+        for (final env in envList) {
+          if (env.name.toLowerCase() == lowerEnvName) {
+            return CategoryModel(
+              title: title,
+              // ignore: non_const_argument_for_const_parameter
+              icon: IconData(env.iconCodePoint, fontFamily: 'MaterialIcons'),
+              color: Color(env.colorValue),
+              categoryType: targetType,
+            );
+          }
         }
       } catch (_) {}
     }

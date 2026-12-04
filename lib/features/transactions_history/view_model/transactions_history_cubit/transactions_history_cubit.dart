@@ -2,10 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_history_filter.dart';
@@ -108,10 +110,13 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
       final allTransactions = hiveService.getTransactions();
       final allCategories = _buildAllCategories();
 
-      final filtered = allTransactions
-          .where((transaction) => _filter.matches(transaction))
-          .toList()
-        ..sort((a, b) => _filter.sortOption.compare(a, b));
+      final List<TransactionModel> filtered = _filter.isFiltered
+          ? allTransactions.where(_filter.matches).toList()
+          : List<TransactionModel>.of(allTransactions);
+
+      if (!_isSorted(filtered, _filter.sortOption)) {
+        filtered.sort((a, b) => _filter.sortOption.compare(a, b));
+      }
 
       emit(
         TransactionsHistorySuccess(
@@ -128,6 +133,15 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
         ),
       );
     }
+  }
+
+  bool _isSorted(List<TransactionModel> list, TransactionSortOption option) {
+    for (var i = 1; i < list.length; i++) {
+      if (option.compare(list[i - 1], list[i]) > 0) {
+        return false;
+      }
+    }
+    return true;
   }
 
   List<CategoryModel> _buildAllCategories() {

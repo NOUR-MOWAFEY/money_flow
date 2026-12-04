@@ -15,6 +15,7 @@ class CustomSlidable extends StatelessWidget {
     this.onDelete,
     this.onEdit,
     this.enabled = true,
+    this.isEnvironmentActive,
   });
 
   final Widget child;
@@ -22,6 +23,7 @@ class CustomSlidable extends StatelessWidget {
   final VoidCallback? onDelete;
   final VoidCallback? onEdit;
   final bool enabled;
+  final bool? isEnvironmentActive;
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +40,8 @@ class CustomSlidable extends StatelessWidget {
   }
 
   List<Widget> _slidableChildren(BuildContext context) {
-    final isLinked = transactionModel?.isEnvironmentActive() ?? false;
+    final isLinked =
+        isEnvironmentActive ?? (transactionModel?.isEnvironmentActive() ?? false);
 
     return [
       SlidableAction(

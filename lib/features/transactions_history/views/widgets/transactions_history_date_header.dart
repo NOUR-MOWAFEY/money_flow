@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
+import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class TransactionsHistoryDateHeader extends StatelessWidget {
@@ -25,7 +25,7 @@ class TransactionsHistoryDateHeader extends StatelessWidget {
     } else if (checkDate.isAtSameMomentAs(yesterday)) {
       label = 'Yesterday';
     } else {
-      label = DateFormat('EEEE, d MMM y').format(date);
+      label = DateFormatter.fullDate(date);
     }
 
     return Padding(

@@ -12,6 +12,7 @@ import 'package:money_flow/features/transactions_history/views/widgets/transacti
 import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_search_bar.dart';
 import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_summary_card.dart';
 import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_type_toggle.dart';
+import 'package:sliver_tools/sliver_tools.dart';
 
 class TransactionsHistoryViewBody extends StatelessWidget {
   const TransactionsHistoryViewBody({super.key});
@@ -22,46 +23,64 @@ class TransactionsHistoryViewBody extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimensions.viewPadding,
       ),
-      child: ListView(
-        children: [
-          const TransactionsHistoryHeader(),
-          const TransactionsHistorySearchBar(),
-          const SizedBox(height: 14),
-          const TransactionsHistoryTypeToggle(),
-          const SizedBox(height: 14),
-          const TransactionsHistoryFilterBar(),
-          const TransactionsHistoryActiveChips(),
+      child: CustomScrollView(
+        slivers: [
+          const SliverToBoxAdapter(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TransactionsHistoryHeader(),
+                TransactionsHistorySearchBar(),
+                SizedBox(height: 14),
+                TransactionsHistoryTypeToggle(),
+                SizedBox(height: 14),
+                TransactionsHistoryFilterBar(),
+                TransactionsHistoryActiveChips(),
+              ],
+            ),
+          ),
           BlocBuilder<TransactionsHistoryCubit, TransactionsHistoryState>(
             builder: (context, state) {
               if (state is TransactionsHistoryLoading) {
-                return const TransactionsHistoryLoadingBody();
+                return const SliverToBoxAdapter(
+                  child: TransactionsHistoryLoadingBody(),
+                );
               } else if (state is TransactionsHistoryFailure) {
-                return TransactionsHistoryFailureBody(message: state.message);
+                return SliverToBoxAdapter(
+                  child: TransactionsHistoryFailureBody(message: state.message),
+                );
               } else if (state is TransactionsHistorySuccess) {
                 if (state.isEmpty) {
-                  return TransactionsHistoryEmptyBody(
-                    hasTransactionsInDb: state.hasTransactionsInDb,
+                  return SliverToBoxAdapter(
+                    child: TransactionsHistoryEmptyBody(
+                      hasTransactionsInDb: state.hasTransactionsInDb,
+                    ),
                   );
                 }
-                return Column(
+                return MultiSliver(
                   children: [
-                    TransactionsHistorySummaryCard(
-                      totalCount: state.filteredTransactions.length,
-                      totalIncome: state.totalIncome,
-                      totalExpense: state.totalExpense,
-                      netBalance: state.netBalance,
+                    SliverToBoxAdapter(
+                      child: TransactionsHistorySummaryCard(
+                        totalCount: state.filteredTransactions.length,
+                        totalIncome: state.totalIncome,
+                        totalExpense: state.totalExpense,
+                        netBalance: state.netBalance,
+                      ),
                     ),
                     TransactionsHistoryList(
-                      groupedTransactions: state.groupedByDate,
+                      items: state.flattenedItems,
                       findCategory: state.findCategory,
+                      isEnvironmentActive: state.isTransactionEnvironmentActive,
                     ),
                   ],
                 );
               }
-              return const SizedBox.shrink();
+              return const SliverToBoxAdapter(child: SizedBox.shrink());
             },
           ),
-          const SizedBox(height: AppDimensions.viewBottomSpaceWithFlaoting),
+          const SliverToBoxAdapter(
+            child: SizedBox(height: AppDimensions.viewBottomSpaceWithFlaoting),
+          ),
         ],
       ),
     );
