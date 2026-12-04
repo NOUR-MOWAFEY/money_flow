@@ -20,22 +20,25 @@ class LockPinDots extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: shakeAnimation,
-      builder: (context, child) {
-        return Transform.translate(
-          offset: Offset(shakeAnimation.value, 0),
-          child: child,
-        );
-      },
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(pinLength, (index) {
-          return LockPinDotItem(
-            isFilled: index < filledCount,
-            isError: isError,
+    return SizedBox(
+      height: 25,
+      child: AnimatedBuilder(
+        animation: shakeAnimation,
+        builder: (context, child) {
+          return Transform.translate(
+            offset: Offset(shakeAnimation.value, 0),
+            child: child,
           );
-        }),
+        },
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: List.generate(pinLength, (index) {
+            return LockPinDotItem(
+              isFilled: index < filledCount,
+              isError: isError,
+            );
+          }),
+        ),
       ),
     );
   }

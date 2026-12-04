@@ -17,8 +17,8 @@ class LockPinDotItem extends StatelessWidget {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       margin: const EdgeInsets.symmetric(horizontal: 8),
-      width: isFilled ? 18 : 14,
-      height: isFilled ? 18 : 14,
+      width: isFilled ? 16 : 12,
+      height: isFilled ? 16 : 12,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isError

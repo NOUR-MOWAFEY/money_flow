@@ -21,7 +21,7 @@ class PinScreenBody extends StatelessWidget {
         listenable: controller,
         builder: (context, _) => Column(
           children: [
-            const SizedBox(height: 32),
+            const Spacer(flex: 3),
 
             LockHeader(
               icon: controller.stepIcon,
@@ -29,7 +29,7 @@ class PinScreenBody extends StatelessWidget {
               subtitle: controller.stepSubtitle,
             ),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 16),
 
             LockPinDots(
               pinLength: controller.pinLength,
@@ -40,7 +40,7 @@ class PinScreenBody extends StatelessWidget {
 
             PinErrorMessage(message: controller.errorMessage),
 
-            const Spacer(),
+            const Spacer(flex: 2),
 
             LockKeypad(
               biometricEnabled: false,
@@ -50,7 +50,7 @@ class PinScreenBody extends StatelessWidget {
               onBiometric: () {},
             ),
 
-            const SizedBox(height: 80),
+            const Spacer(flex: 2),
           ],
         ),
       ),

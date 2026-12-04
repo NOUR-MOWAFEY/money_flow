@@ -22,11 +22,11 @@ class LockViewBody extends StatelessWidget {
         listenable: controller,
         builder: (context, _) => Column(
           children: [
-            const SizedBox(height: 80),
+            const Spacer(flex: 3),
 
             const LockHeader(),
 
-            const SizedBox(height: 32),
+            const SizedBox(height: 16),
 
             LockPinDots(
               pinLength: LockView.pinLength,
@@ -37,7 +37,7 @@ class LockViewBody extends StatelessWidget {
 
             PinErrorMessage(message: controller.errorMessage),
 
-            const Spacer(),
+            const Spacer(flex: 2),
 
             LockKeypad(
               biometricEnabled: controller.biometricEnabled,
@@ -47,7 +47,7 @@ class LockViewBody extends StatelessWidget {
               onBiometric: controller.tryBiometric,
             ),
 
-            const SizedBox(height: 80),
+            const Spacer(flex: 2),
           ],
         ),
       ),
