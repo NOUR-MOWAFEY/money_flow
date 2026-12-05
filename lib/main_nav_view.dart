@@ -1,31 +1,76 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/budget/views/budget_view.dart';
 import 'package:money_flow/features/home/views/home_view.dart';
 import 'package:money_flow/features/reports/views/reports_view.dart';
+import 'package:money_flow/features/security/view_model/app_lock_cubit/app_lock_cubit.dart';
 import 'package:money_flow/features/settings/views/settings_view.dart';
+import 'package:money_flow/features/transactions/views/add_transaction_view.dart';
 import 'package:money_flow/features/transactions_history/views/transactions_history_view.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class MainNavView extends StatelessWidget {
+class MainNavView extends StatefulWidget {
   const MainNavView({super.key});
 
+  @override
+  State<MainNavView> createState() => _MainNavViewState();
+}
+
+class _MainNavViewState extends State<MainNavView> {
   // ---------- Colors ----------
   static const Color _inactiveColor = Colors.white24;
   static final Color _barColor = AppColors.bg;
+
+  StreamSubscription<void>? _notificationSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _notificationSub = NotificationService.instance.onOpenAddTransaction.listen(
+      (_) => _openPendingAddTransactionIfUnlocked(),
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _openPendingAddTransactionIfUnlocked();
+    });
+  }
+
+  @override
+  void dispose() {
+    _notificationSub?.cancel();
+    super.dispose();
+  }
+
+  void _openPendingAddTransactionIfUnlocked() {
+    if (!mounted) return;
+    final appLockState = context.read<AppLockCubit>().state;
+    if (appLockState is! AppLockUnlocked) return;
+    if (!NotificationService.instance.consumePendingAddTransaction()) return;
+
+    Navigator.of(context, rootNavigator: true).push(
+      MaterialPageRoute(builder: (_) => const AddTransactionView()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final activeColor = Theme.of(context).primaryColor;
 
-    return PersistentTabView(
-      tabs: _buildTabs(activeColor),
-      navBarOverlap: const NavBarOverlap.full(),
-      backgroundColor: Colors.transparent,
-      keepNavigatorHistory: false,
-      resizeToAvoidBottomInset: false,
-      navBarBuilder: (navBarConfig) => _buildNavBar(navBarConfig),
+    return BlocListener<AppLockCubit, AppLockState>(
+      listenWhen: (_, current) => current is AppLockUnlocked,
+      listener: (_, _) => _openPendingAddTransactionIfUnlocked(),
+      child: PersistentTabView(
+        tabs: _buildTabs(activeColor),
+        navBarOverlap: const NavBarOverlap.full(),
+        backgroundColor: Colors.transparent,
+        keepNavigatorHistory: false,
+        resizeToAvoidBottomInset: false,
+        navBarBuilder: (navBarConfig) => _buildNavBar(navBarConfig),
+      ),
     );
   }
 

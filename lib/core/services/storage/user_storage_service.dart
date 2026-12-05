@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 
 /// Storage service dedicated to user profile and onboarding settings.
@@ -117,4 +118,97 @@ class UserStorageService {
   /// Real-time stream of theme primary color changes.
   Stream<BoxEvent> watchThemePrimaryColor() =>
       _box.watch(key: _themePrimaryColorKey);
+
+  static const String _reminderEnabledKey = 'reminderEnabled';
+  static const String _reminderModeKey = 'reminderMode';
+  static const String _reminderAutoCountKey = 'reminderAutoCount';
+  static const String _reminderManualTimesKey = 'reminderManualTimes';
+  static const String _reminderPauseModeKey = 'reminderPauseMode';
+  static const String _lastTransactionLoggedAtKey = 'lastTransactionLoggedAt';
+
+  ReminderSettings getReminderSettings() {
+    if (!Hive.isBoxOpen(boxName)) return const ReminderSettings();
+
+    final isEnabled = (_box.get(_reminderEnabledKey) as bool?) ?? false;
+    final modeName = _box.get(_reminderModeKey) as String?;
+    final mode = ReminderMode.values.firstWhere(
+      (m) => m.name == modeName,
+      orElse: () => ReminderMode.auto,
+    );
+    final rawAutoCount = (_box.get(_reminderAutoCountKey) as int?) ?? 3;
+    final autoCount = rawAutoCount.clamp(
+      ReminderSettings.minCount,
+      ReminderSettings.maxCount,
+    );
+
+    final rawTimes = _box.get(_reminderManualTimesKey) as List?;
+    final parsedTimes = rawTimes
+            ?.whereType<String>()
+            .map(ReminderTime.tryParse)
+            .whereType<ReminderTime>()
+            .toList() ??
+        <ReminderTime>[];
+    final manualTimes = parsedTimes.isEmpty
+        ? const [ReminderTime(hour: 21, minute: 0)]
+        : (parsedTimes..sort());
+
+    final pauseModeName = _box.get(_reminderPauseModeKey) as String?;
+    final pauseMode = ReminderPauseMode.values.firstWhere(
+      (m) => m.name == pauseModeName,
+      orElse: () => ReminderPauseMode.off,
+    );
+
+    return ReminderSettings(
+      isEnabled: isEnabled,
+      mode: mode,
+      autoCount: autoCount,
+      manualTimes: manualTimes.take(ReminderSettings.maxCount).toList(),
+      pauseMode: pauseMode,
+    );
+  }
+
+  Future<void> saveReminderSettings(ReminderSettings settings) async {
+    await Future.wait([
+      _box.put(_reminderEnabledKey, settings.isEnabled),
+      _box.put(_reminderModeKey, settings.mode.name),
+      _box.put(
+        _reminderAutoCountKey,
+        settings.autoCount.clamp(
+          ReminderSettings.minCount,
+          ReminderSettings.maxCount,
+        ),
+      ),
+      _box.put(
+        _reminderManualTimesKey,
+        settings.manualTimes
+            .take(ReminderSettings.maxCount)
+            .map((t) => t.toStorageString())
+            .toList(),
+      ),
+      _box.put(_reminderPauseModeKey, settings.pauseMode.name),
+    ]);
+  }
+
+  DateTime? getLastTransactionLoggedAt() {
+    if (!Hive.isBoxOpen(boxName)) return null;
+    final millis = _box.get(_lastTransactionLoggedAtKey) as int?;
+    return millis == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(millis);
+  }
+
+  Future<void> saveLastTransactionLoggedAt(DateTime timestamp) async {
+    await _box.put(_lastTransactionLoggedAtKey, timestamp.millisecondsSinceEpoch);
+  }
+
+  static const Set<String> _reminderKeys = {
+    _reminderEnabledKey,
+    _reminderModeKey,
+    _reminderAutoCountKey,
+    _reminderManualTimesKey,
+    _reminderPauseModeKey,
+  };
+
+  Stream<BoxEvent> watchReminderSettings() =>
+      _box.watch().where((event) => _reminderKeys.contains(event.key));
 }

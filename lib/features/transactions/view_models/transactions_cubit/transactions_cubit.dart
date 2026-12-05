@@ -5,10 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/core/services/recurring_processor_service.dart';
 import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
+import 'package:money_flow/features/settings/data/services/reminder_schedule_helper.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 part 'transactions_state.dart';
@@ -93,12 +96,26 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       await hiveService.addTransaction(transaction);
       if (isClosed) return;
       _reload();
+      await _handleReminderPauseOnLogged(transaction.date);
     } catch (e) {
       if (!isClosed) {
         emit(
           TransactionsFailure('Failed to add transaction, Please try again'),
         );
       }
+    }
+  }
+
+  Future<void> _handleReminderPauseOnLogged(DateTime transactionDate) async {
+    final now = DateTime.now();
+    if (!ReminderScheduleHelper.isSameCalendarDay(transactionDate, now)) return;
+
+    await hiveService.userStorage.saveLastTransactionLoggedAt(now);
+    final settings = hiveService.userStorage.getReminderSettings();
+    if (settings.isEnabled && settings.pauseMode != ReminderPauseMode.off) {
+      unawaited(
+        NotificationService.instance.syncSchedule(settings, lastLoggedAt: now),
+      );
     }
   }
 

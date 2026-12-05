@@ -7,6 +7,7 @@ import 'package:money_flow/features/categories/views/manage_categories_view.dart
 import 'package:money_flow/features/settings/views/currency_view.dart';
 import 'package:money_flow/features/settings/views/recurring_transactions_view.dart';
 import 'package:money_flow/features/settings/views/widgets/auto_keyboard_preference_item.dart';
+import 'package:money_flow/features/settings/views/widgets/reminder_preference_item.dart';
 import 'package:money_flow/features/settings/views/widgets/settings_section.dart';
 import 'package:money_flow/features/settings/views/widgets/settings_section_item.dart';
 
@@ -78,6 +79,10 @@ class _PreferencesSectionState extends State<PreferencesSection> {
           const CustomDivider(),
 
           const AutoKeyboardPreferenceItem(),
+
+          const CustomDivider(),
+
+          const ReminderPreferenceItem(),
         ],
       ),
     );
