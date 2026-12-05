@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_icons.dart';
+import 'package:money_flow/features/categories/view_models/icon_picker_helper.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_cubit.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_state.dart';
 import 'package:money_flow/features/categories/views/widgets/category_icons_grid.dart';
+import 'package:money_flow/features/categories/views/widgets/icon_picker_layout.dart';
 
+/// Paginated icon grid connected to [NewCategoryCubit].
 class IconPickerPageView extends StatefulWidget {
-  const IconPickerPageView({super.key});
+  const IconPickerPageView({super.key, required this.layout});
+
+  final IconPickerLayout layout;
 
   @override
   State<IconPickerPageView> createState() => _IconPickerPageViewState();
@@ -18,14 +22,9 @@ class _IconPickerPageViewState extends State<IconPickerPageView> {
   @override
   void initState() {
     super.initState();
-
     final cubit = context.read<NewCategoryCubit>();
-
     cubit.resetIconPicker();
-
-    final initialPage = cubit.state.currentPageIndex;
-
-    _pageController = PageController(initialPage: initialPage);
+    _pageController = PageController(initialPage: cubit.state.currentPageIndex);
   }
 
   @override
@@ -36,38 +35,40 @@ class _IconPickerPageViewState extends State<IconPickerPageView> {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<NewCategoryCubit>();
+
     return SizedBox(
-      height: 345,
+      height: widget.layout.pageHeight,
       child: BlocConsumer<NewCategoryCubit, NewCategoryState>(
         listenWhen: (previous, current) => previous.icons != current.icons,
-
         listener: (context, state) {
-          final isSearching = state.icons.length != AppIcons.icons.length;
-
-          if (isSearching && _pageController.hasClients) {
+          if (IconPickerHelper.isFiltered(state.icons) &&
+              _pageController.hasClients) {
             _pageController.jumpToPage(0);
           }
         },
-
         buildWhen: (previous, current) =>
             previous.icons != current.icons ||
             previous.selectedIcon != current.selectedIcon,
-
         builder: (context, state) {
           return PageView.builder(
             controller: _pageController,
             itemCount: state.totalPages,
-            onPageChanged: context.read<NewCategoryCubit>().changePage,
+            onPageChanged: cubit.changePage,
             itemBuilder: (context, pageIndex) {
+              final pageIcons = IconPickerHelper.getIconsForPage(
+                icons: state.icons,
+                pageIndex: pageIndex,
+                iconsPerPage: IconPickerLayout.iconsPerPage,
+              );
+
               return Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
+                padding: const EdgeInsets.all(IconPickerLayout.pagePadding),
                 child: CategoryIconsGrid(
-                  pageIndex: pageIndex,
-                  icons: state.icons,
+                  icons: pageIcons,
                   selectedIcon: state.selectedIcon,
+                  tileMetrics: widget.layout.tileMetrics,
+                  onIconSelected: cubit.selectIcon,
                 ),
               );
             },
@@ -77,6 +78,3 @@ class _IconPickerPageViewState extends State<IconPickerPageView> {
     );
   }
 }
-
-
-

@@ -26,7 +26,8 @@ class CustomButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final effectiveColor = color ?? Theme.of(context).primaryColor;
-    final isDarkSurface = effectiveColor == AppColors.black1 ||
+    final isDarkSurface =
+        effectiveColor == AppColors.black1 ||
         effectiveColor == AppColors.bg ||
         effectiveColor == AppColors.black;
     final defaultTextColor = isDarkSurface
@@ -55,7 +56,7 @@ class CustomButton extends StatelessWidget {
                 color: effectiveTextColor,
                 style: TextStyle(
                   fontWeight: FontWeight.bold,
-                  fontSize: textSize ?? 16,
+                  fontSize: textSize ?? 14,
                 ),
               ),
             ),
