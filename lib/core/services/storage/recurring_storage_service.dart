@@ -37,6 +37,13 @@ class RecurringStorageService {
     await recurringTransaction.delete();
   }
 
+  /// Number of stored recurring transactions without copying or sorting.
+  int get recurringCount => _box.length;
+
+  /// Retrieves all recurring transactions without sorting.
+  List<RecurringTransactionModel> getRecurringTransactionsUnsorted() =>
+      _box.values.toList();
+
   /// Retrieves all recurring transactions sorted by start date descending.
   List<RecurringTransactionModel> getRecurringTransactions() {
     return _box.values.toList()
@@ -94,22 +101,21 @@ class RecurringStorageService {
     bool? newIsExpense,
   }) async {
     final targetType = isExpense ? CategoryType.expenses : CategoryType.income;
-    final matching = _box.values
-        .where(
-          (r) =>
-              (r.categoryTitle == oldTitle || r.title == oldTitle) &&
-              r.type == targetType,
-        )
-        .toList();
-
-    for (final recurring in matching) {
-      recurring.categoryTitle = newTitle;
-      recurring.title = newTitle;
-      if (newIsExpense != null) {
-        recurring.type =
-            newIsExpense ? CategoryType.expenses : CategoryType.income;
+    final updates = <dynamic, RecurringTransactionModel>{};
+    for (final recurring in _box.values) {
+      if ((recurring.categoryTitle == oldTitle || recurring.title == oldTitle) &&
+          recurring.type == targetType) {
+        recurring.categoryTitle = newTitle;
+        recurring.title = newTitle;
+        if (newIsExpense != null) {
+          recurring.type =
+              newIsExpense ? CategoryType.expenses : CategoryType.income;
+        }
+        updates[recurring.key] = recurring;
       }
-      await recurring.save();
+    }
+    if (updates.isNotEmpty) {
+      await _box.putAll(updates);
     }
   }
 
@@ -120,18 +126,18 @@ class RecurringStorageService {
     required String fallbackTitle,
   }) async {
     final targetType = isExpense ? CategoryType.expenses : CategoryType.income;
-    final matching = _box.values
-        .where(
-          (r) =>
-              (r.categoryTitle == categoryTitle || r.title == categoryTitle) &&
-              r.type == targetType,
-        )
-        .toList();
-
-    for (final recurring in matching) {
-      recurring.categoryTitle = fallbackTitle;
-      recurring.title = fallbackTitle;
-      await recurring.save();
+    final updates = <dynamic, RecurringTransactionModel>{};
+    for (final recurring in _box.values) {
+      if ((recurring.categoryTitle == categoryTitle ||
+              recurring.title == categoryTitle) &&
+          recurring.type == targetType) {
+        recurring.categoryTitle = fallbackTitle;
+        recurring.title = fallbackTitle;
+        updates[recurring.key] = recurring;
+      }
+    }
+    if (updates.isNotEmpty) {
+      await _box.putAll(updates);
     }
   }
 }

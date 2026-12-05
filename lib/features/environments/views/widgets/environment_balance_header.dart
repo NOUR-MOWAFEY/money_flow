@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -87,16 +88,12 @@ class EnvironmentBalanceHeader extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: LinearProgressIndicator(
-              value: environment.progress,
-              minHeight: 8,
-              backgroundColor: Colors.white.withValues(alpha: 0.08),
-              valueColor: AlwaysStoppedAnimation<Color>(
-                isClosed ? Colors.white24 : cardColor,
-              ),
-            ),
+          CustomProgressBar(
+            progress: environment.progress,
+            color: isClosed ? Colors.white24 : cardColor,
+            height: 8,
+            borderRadius: 8,
+            backgroundColor: Colors.white.withValues(alpha: 0.08),
           ),
           const SizedBox(height: 16),
           EnvironmentBalanceStatsRow(

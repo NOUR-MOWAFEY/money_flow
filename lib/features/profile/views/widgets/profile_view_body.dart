@@ -59,6 +59,7 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
           _nameController.text = state.name;
         }
       },
+      buildWhen: (prev, current) => prev.isLoading != current.isLoading,
       builder: (context, state) {
         if (state.isLoading) {
           return Center(
@@ -75,16 +76,31 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
           ),
           children: [
             const SizedBox(height: 12),
-            ProfileAvatar(
-              imagePath: state.imagePath,
-              name: state.name,
-              onTap: () => ProfileImagePickerSheet.show(
-                context,
-                hasImage:
-                    state.imagePath != null && state.imagePath!.isNotEmpty,
-                onPickImage: (source) => cubit.pickImage(source),
-                onRemoveImage: () => cubit.removeImage(),
-              ),
+            BlocSelector<
+              ProfileCubit,
+              ProfileState,
+              ({String? imagePath, String initialChar})
+            >(
+              selector: (s) {
+                final trimmed = s.name.trim();
+                return (
+                  imagePath: s.imagePath,
+                  initialChar: trimmed.isNotEmpty ? trimmed[0].toUpperCase() : '',
+                );
+              },
+              builder: (context, data) {
+                return ProfileAvatar(
+                  imagePath: data.imagePath,
+                  name: data.initialChar,
+                  onTap: () => ProfileImagePickerSheet.show(
+                    context,
+                    hasImage:
+                        data.imagePath != null && data.imagePath!.isNotEmpty,
+                    onPickImage: (source) => cubit.pickImage(source),
+                    onRemoveImage: () => cubit.removeImage(),
+                  ),
+                );
+              },
             ),
             const SizedBox(height: 28),
             ProfileNameField(
@@ -92,15 +108,25 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
               onChanged: (name) => cubit.updateName(name),
             ),
             const SizedBox(height: 20),
-            ProfileCurrencyTile(currencyCode: state.defaultCurrency),
+            BlocSelector<ProfileCubit, ProfileState, String>(
+              selector: (s) => s.defaultCurrency,
+              builder: (context, currencyCode) {
+                return ProfileCurrencyTile(currencyCode: currencyCode);
+              },
+            ),
             const SizedBox(height: 20),
             const ProfileOverviewCard(),
             const SizedBox(height: 32),
-            ProfileSaveButton(
-              isSaving: state.isSaving,
-              onTap: () {
-                cubit.updateName(_nameController.text);
-                cubit.saveProfile();
+            BlocSelector<ProfileCubit, ProfileState, bool>(
+              selector: (s) => s.isSaving,
+              builder: (context, isSaving) {
+                return ProfileSaveButton(
+                  isSaving: isSaving,
+                  onTap: () {
+                    cubit.updateName(_nameController.text);
+                    cubit.saveProfile();
+                  },
+                );
               },
             ),
             const SizedBox(height: 24),

@@ -10,18 +10,36 @@ class EnvironmentsLoading extends EnvironmentsState {}
 
 class EnvironmentsSuccess extends EnvironmentsState {
   final List<EnvironmentModel> environments;
+  final double totalIsolatedBalance;
+  final int activeCount;
+  final int closedCount;
 
-  EnvironmentsSuccess(this.environments);
+  factory EnvironmentsSuccess(List<EnvironmentModel> environments) {
+    var isolated = 0.0;
+    var active = 0;
+    var closed = 0;
+    for (final env in environments) {
+      if (env.isClosed) {
+        closed++;
+      } else {
+        active++;
+        isolated += env.currentBalance;
+      }
+    }
+    return EnvironmentsSuccess._(
+      environments: environments,
+      totalIsolatedBalance: isolated,
+      activeCount: active,
+      closedCount: closed,
+    );
+  }
 
-  double get totalIsolatedBalance => environments
-      .where((e) => !e.isClosed)
-      .fold(0.0, (sum, e) => sum + e.currentBalance);
-
-  int get activeCount =>
-      environments.where((e) => !e.isClosed).length;
-
-  int get closedCount =>
-      environments.where((e) => e.isClosed).length;
+  EnvironmentsSuccess._({
+    required this.environments,
+    required this.totalIsolatedBalance,
+    required this.activeCount,
+    required this.closedCount,
+  });
 }
 
 class EnvironmentsFailure extends EnvironmentsState {

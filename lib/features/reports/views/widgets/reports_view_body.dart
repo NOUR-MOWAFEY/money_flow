@@ -11,34 +11,38 @@ class ReportsViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ReportsCubit, ReportsState>(
-      builder: (context, state) {
-        final reportsCubit = context.read<ReportsCubit>();
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.viewPadding,
+      ),
+      child: ListView(
+        children: [
+          const ViewHeader(title: 'Reports'),
 
-        return Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppDimensions.viewPadding,
+          BlocBuilder<ReportsCubit, ReportsState>(
+            builder: (context, state) {
+              final reportsCubit = context.read<ReportsCubit>();
+
+              return Column(
+                children: [
+                  Center(
+                    child: ReportsAnimatedToggle(
+                      selectedPeriod: reportsCubit.selectedPeriod,
+                      onChange: reportsCubit.changePeriod,
+                    ),
+                  ),
+
+                  const SizedBox(height: 24),
+
+                  ReportsViewCharts(state: state),
+                ],
+              );
+            },
           ),
-          child: ListView(
-            children: [
-              const ViewHeader(title: 'Reports'),
 
-              Center(
-                child: ReportsAnimatedToggle(
-                  selectedPeriod: reportsCubit.selectedPeriod,
-                  onChange: reportsCubit.changePeriod,
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              ReportsViewCharts(state: state),
-
-              const SizedBox(height: AppDimensions.viewBottomSpace),
-            ],
-          ),
-        );
-      },
+          const SizedBox(height: AppDimensions.viewBottomSpace),
+        ],
+      ),
     );
   }
 }

@@ -1,43 +1,53 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/services/hive_service.dart';
-import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/user_avatar.dart';
 
-class UserImage extends StatelessWidget {
-  const UserImage({super.key, this.radius = 20});
+class UserImage extends StatefulWidget {
+  const UserImage({
+    super.key,
+    this.radius = 20,
+    this.imagePath,
+    this.name,
+  });
 
   final double radius;
+  final String? imagePath;
+  final String? name;
+
+  @override
+  State<UserImage> createState() => _UserImageState();
+}
+
+class _UserImageState extends State<UserImage> {
+  Stream<BoxEvent>? _userStream;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.name == null && widget.imagePath == null) {
+      _userStream = HiveService.watchUserModel();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: HiveService.watchUserModel(),
+    if (widget.name != null || widget.imagePath != null) {
+      return UserAvatar(
+        radius: widget.radius,
+        imagePath: widget.imagePath,
+        name: widget.name ?? '',
+      );
+    }
+
+    return StreamBuilder<BoxEvent>(
+      stream: _userStream,
       builder: (context, _) {
         final user = HiveService.getUserModel();
-        final imagePath = user?.imagePath;
-        final hasValidImage = imagePath != null &&
-            imagePath.isNotEmpty &&
-            File(imagePath).existsSync();
-        final name = user?.name.trim() ?? '';
-
-        return CircleAvatar(
-          radius: radius,
-          backgroundColor: AppColors.primary.withAlpha(50),
-          backgroundImage: hasValidImage ? FileImage(File(imagePath)) : null,
-          child: !hasValidImage
-              ? (name.isNotEmpty
-                  ? CustomText(
-                      name[0].toUpperCase(),
-                      style: TextStyle(
-                        fontSize: radius * 0.9,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.primary,
-                      ),
-                    )
-                  : const Icon(Icons.person, color: AppColors.icon))
-              : null,
+        return UserAvatar(
+          radius: widget.radius,
+          imagePath: user?.imagePath,
+          name: user?.name ?? '',
         );
       },
     );

@@ -5,6 +5,8 @@ import 'package:money_flow/features/reports/data/reports_data_helper.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 class ReportsStatisticsHelper {
+  static final DateFormat _peakDayFormat = DateFormat('EEE, d MMM');
+
   static ReportsStatistics build(
     List<TransactionModel> transactions,
     ReportPeriod period, {
@@ -14,35 +16,38 @@ class ReportsStatisticsHelper {
     final start = ReportsDataHelper.periodStart(period, today);
     final totalDays = today.difference(start).inDays + 1;
 
-    final current = _inRange(transactions, start, today);
     final previousRange = _previousRange(start, totalDays);
-    final previous = _inRange(transactions, previousRange.$1, previousRange.$2);
+    final prevStart = previousRange.$1;
+    final prevEnd = previousRange.$2;
 
     double totalIncome = 0;
     double totalExpense = 0;
+    double previousExpense = 0;
     int expenseCount = 0;
     TransactionModel? largestExpense;
     final categoryTotals = <String, double>{};
     final dailyExpenseTotals = <DateTime, double>{};
 
-    for (final tx in current) {
-      if (!tx.isExpense) {
-        totalIncome += tx.amount;
-        continue;
-      }
-      totalExpense += tx.amount;
-      expenseCount++;
-      if (largestExpense == null || tx.amount > largestExpense.amount) {
-        largestExpense = tx;
-      }
-      categoryTotals[tx.title] = (categoryTotals[tx.title] ?? 0) + tx.amount;
+    for (final tx in transactions) {
       final day = ReportsDataHelper.dateOnly(tx.date);
-      dailyExpenseTotals[day] = (dailyExpenseTotals[day] ?? 0) + tx.amount;
+      if (!day.isBefore(start) && !day.isAfter(today)) {
+        if (!tx.isExpense) {
+          totalIncome += tx.amount;
+          continue;
+        }
+        totalExpense += tx.amount;
+        expenseCount++;
+        if (largestExpense == null || tx.amount > largestExpense.amount) {
+          largestExpense = tx;
+        }
+        categoryTotals[tx.title] = (categoryTotals[tx.title] ?? 0) + tx.amount;
+        dailyExpenseTotals[day] = (dailyExpenseTotals[day] ?? 0) + tx.amount;
+      } else if (tx.isExpense &&
+          !day.isBefore(prevStart) &&
+          !day.isAfter(prevEnd)) {
+        previousExpense += tx.amount;
+      }
     }
-
-    final previousExpense = previous
-        .where((tx) => tx.isExpense)
-        .fold<double>(0, (sum, tx) => sum + tx.amount);
 
     final topCategory = _topEntry(categoryTotals);
     final peakDay = _topEntry(dailyExpenseTotals);
@@ -60,9 +65,7 @@ class ReportsStatisticsHelper {
           : null,
       topCategoryName: topCategory?.key,
       topCategoryAmount: topCategory?.value ?? 0,
-      peakDayLabel: peakDay == null
-          ? null
-          : DateFormat('EEE, d MMM').format(peakDay.key),
+      peakDayLabel: peakDay == null ? null : _peakDayFormat.format(peakDay.key),
       peakDayAmount: peakDay?.value ?? 0,
       largestExpenseTitle: largestExpense?.title,
       largestExpenseAmount: largestExpense?.amount ?? 0,
@@ -77,17 +80,6 @@ class ReportsStatisticsHelper {
     final prevEnd = start.subtract(const Duration(days: 1));
     final prevStart = prevEnd.subtract(Duration(days: totalDays - 1));
     return (prevStart, prevEnd);
-  }
-
-  static List<TransactionModel> _inRange(
-    List<TransactionModel> transactions,
-    DateTime start,
-    DateTime end,
-  ) {
-    return transactions.where((tx) {
-      final day = ReportsDataHelper.dateOnly(tx.date);
-      return !day.isBefore(start) && !day.isAfter(end);
-    }).toList();
   }
 
   static MapEntry<K, double>? _topEntry<K>(Map<K, double> totals) {

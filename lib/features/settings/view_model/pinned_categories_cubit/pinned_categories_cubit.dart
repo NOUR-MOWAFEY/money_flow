@@ -28,9 +28,11 @@ class PinnedCategoriesCubit extends Cubit<PinnedCategoriesState> {
     _categoriesSubscription = _hiveService.watchCategories().listen(
           (_) => load(),
         );
-    _transactionsSubscription = _hiveService.watchTransactions().listen(
-          (_) => load(),
-        );
+    _transactionsSubscription = _hiveService.watchTransactions().listen((_) {
+      if (state.mode == PinnedCategoriesMode.mostUsed) {
+        load();
+      }
+    });
   }
 
   void load() {
@@ -42,16 +44,17 @@ class PinnedCategoriesCubit extends Cubit<PinnedCategoriesState> {
     final allCategories = PinnedCategoriesResolver.getAllCategories(
       _hiveService,
     );
-    final transactions = _hiveService.getTransactions();
 
     final pinned = PinnedCategoriesResolver.resolvePinnedCategories(
       refs: refs,
       allCategories: allCategories,
     );
-    final mostUsed = PinnedCategoriesResolver.computeMostUsedCategories(
-      transactions: transactions,
-      allCategories: allCategories,
-    );
+    final mostUsed = mode == PinnedCategoriesMode.mostUsed
+        ? PinnedCategoriesResolver.computeMostUsedCategories(
+            transactions: _hiveService.getTransactionsUnsorted(),
+            allCategories: allCategories,
+          )
+        : state.mostUsedCategories;
 
     emit(
       state.copyWith(

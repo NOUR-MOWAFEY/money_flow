@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/utils/show_confirmation_dialog.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
-import 'package:money_flow/core/widgets/custom_button.dart';
-import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
 
 class RestoreConfirmDialog extends StatelessWidget {
@@ -43,92 +42,20 @@ class RestoreConfirmDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isReplace = mode == RestoreMode.replace;
+    final accentColor = isReplace ? AppColors.error : AppColors.primary;
 
-    return AlertDialog(
-      backgroundColor: AppColors.bg,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      title: Column(
-        children: [
-          Icon(
-            isReplace
-                ? Icons.warning_amber_rounded
-                : Icons.restore_rounded,
-            size: 70,
-            color: isReplace ? AppColors.error : AppColors.primary,
-          ),
-          const SizedBox(height: 8),
-          const CustomText(
-            'Confirm Restore',
-            textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          CustomText(
-            isReplace
-                ? 'Warning: You selected "Replace Existing Data". Current data for the selected types will be erased and replaced with $itemCount records from this backup.'
-                : 'Selected data ($itemCount items) will be merged into your current data without deleting anything.',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: AppColors.text.withAlpha(180),
-              height: 1.4,
-            ),
-          ),
-          if (isReplace) ...[
-            const SizedBox(height: 12),
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.error.withAlpha(20),
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: const Row(
-                children: [
-                  Icon(
-                    Icons.info_outline,
-                    size: 16,
-                    color: AppColors.error,
-                  ),
-                  SizedBox(width: 8),
-                  Expanded(
-                    child: CustomText(
-                      'This action cannot be undone.',
-                      color: AppColors.error,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-      actionsAlignment: MainAxisAlignment.center,
-      actions: [
-        CustomButton(
-          title: 'Cancel',
-          width: 100,
-          height: 42,
-          color: AppColors.black1,
-          textSize: 14,
-          onTap: () => Navigator.pop(context, false),
-        ),
-        CustomButton(
-          title: 'Restore Now',
-          width: 120,
-          height: 42,
-          color: isReplace ? AppColors.error : AppColors.primary,
-          textSize: 14,
-          onTap: onConfirm,
-        ),
-      ],
+    return CustomConfirmationDialog(
+      icon: isReplace ? Icons.warning_amber_rounded : Icons.restore_rounded,
+      iconColor: accentColor,
+      title: 'Confirm Restore',
+      description: isReplace
+          ? 'Warning: You selected "Replace Existing Data". Current data for the selected types will be erased and replaced with $itemCount records from this backup.'
+          : 'Selected data ($itemCount items) will be merged into your current data without deleting anything.',
+      descriptionColor: AppColors.text.withAlpha(180),
+      warningText: isReplace ? 'This action cannot be undone.' : null,
+      confirmTitle: 'Restore Now',
+      confirmColor: accentColor,
+      onConfirm: onConfirm,
     );
   }
 }

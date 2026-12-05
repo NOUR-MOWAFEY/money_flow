@@ -71,6 +71,7 @@ class NewCategoryColorButton extends StatelessWidget {
     }
 
     return BlocBuilder<NewCategoryCubit, NewCategoryState>(
+      buildWhen: (prev, curr) => prev.selectedColor != curr.selectedColor,
       builder: (context, state) {
         return Container(
           height: 35,

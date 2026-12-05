@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
@@ -18,7 +19,20 @@ class BackupService {
 
   const BackupService({this.restoreService = const RestoreService()});
 
-  String generateBackupJson(Set<BackupType> selectedTypes) {
+  static String? _recentTypesKey;
+  static File? _recentFile;
+  static DateTime? _recentFileCreatedAt;
+
+  static String _typesKey(Set<BackupType> types) {
+    final names = types.map((e) => e.keyName).toList()..sort();
+    return names.join(',');
+  }
+
+  ({
+    Map<String, dynamic> payload,
+    String? imagePath,
+    Map<String, dynamic>? userMap,
+  }) _collectBackupPayload(Set<BackupType> selectedTypes) {
     if (selectedTypes.isEmpty) {
       throw Exception('No data selected for backup');
     }
@@ -34,7 +48,7 @@ class BackupService {
     final dataMap = backupPayload['data'] as Map<String, dynamic>;
 
     if (selectedTypes.contains(BackupType.transactions)) {
-      final transactions = HiveService.instance.getTransactions();
+      final transactions = HiveService.instance.getTransactionsUnsorted();
       dataMap[BackupType.transactions.keyName] =
           transactions.map(BackupDataSerializer.transactionToJson).toList();
     }
@@ -61,13 +75,14 @@ class BackupService {
     }
 
     if (selectedTypes.contains(BackupType.recurringTransactions)) {
-      final recurring = HiveService.instance.getRecurringTransactions();
+      final recurring =
+          HiveService.instance.getRecurringTransactionsUnsorted();
       dataMap[BackupType.recurringTransactions.keyName] =
           recurring.map(BackupDataSerializer.recurringToJson).toList();
     }
 
     if (selectedTypes.contains(BackupType.environments)) {
-      final environments = HiveService.instance.getEnvironments();
+      final environments = HiveService.instance.getEnvironmentsUnsorted();
       final environmentExpenses =
           HiveService.instance.getAllEnvironmentExpenses();
       dataMap[BackupType.environments.keyName] =
@@ -77,6 +92,8 @@ class BackupService {
           .toList();
     }
 
+    String? imagePath;
+    Map<String, dynamic>? userMap;
     if (selectedTypes.contains(BackupType.userProfile)) {
       final user = HiveService.getUserModel();
       if (user != null) {
@@ -84,47 +101,86 @@ class BackupService {
             HiveService.instance.userStorage.isBalanceHidden;
         final isAutoShowKeyboardEnabled =
             HiveService.instance.userStorage.isAutoShowKeyboardEnabled;
-        String? imageBase64;
-        String? imageExtension;
-
-        final imagePath = user.imagePath;
-        if (imagePath != null && imagePath.isNotEmpty) {
-          final imageFile = File(imagePath);
-          if (imageFile.existsSync()) {
-            imageBase64 = base64Encode(imageFile.readAsBytesSync());
-            imageExtension =
-                BackupDataSerializer.sanitizeImageExtension(imagePath);
-          }
-        }
-
-        dataMap[BackupType.userProfile.keyName] =
-            BackupDataSerializer.userToJson(
+        imagePath = user.imagePath;
+        userMap = BackupDataSerializer.userToJson(
           user,
           isBalanceHidden: isBalanceHidden,
           isAutoShowKeyboardEnabled: isAutoShowKeyboardEnabled,
-          imageBase64: imageBase64,
-          imageExtension: imageExtension,
         );
+        dataMap[BackupType.userProfile.keyName] = userMap;
       }
     }
 
-    return const JsonEncoder.withIndent('  ').convert(backupPayload);
+    return (payload: backupPayload, imagePath: imagePath, userMap: userMap);
+  }
+
+  String generateBackupJson(Set<BackupType> selectedTypes) {
+    final collected = _collectBackupPayload(selectedTypes);
+    final imagePath = collected.imagePath;
+    final userMap = collected.userMap;
+
+    if (userMap != null && imagePath != null && imagePath.isNotEmpty) {
+      final imageFile = File(imagePath);
+      if (imageFile.existsSync()) {
+        userMap['imageBase64'] = base64Encode(imageFile.readAsBytesSync());
+        userMap['imageExtension'] =
+            BackupDataSerializer.sanitizeImageExtension(imagePath);
+      }
+    }
+
+    return const JsonEncoder.withIndent('  ').convert(collected.payload);
+  }
+
+  Future<String> generateBackupJsonAsync(Set<BackupType> selectedTypes) async {
+    final collected = _collectBackupPayload(selectedTypes);
+    final imagePath = collected.imagePath;
+    final userMap = collected.userMap;
+
+    Uint8List? imageBytes;
+    String? imageExt;
+    if (userMap != null && imagePath != null && imagePath.isNotEmpty) {
+      final imageFile = File(imagePath);
+      if (await imageFile.exists()) {
+        imageBytes = await imageFile.readAsBytes();
+        imageExt = BackupDataSerializer.sanitizeImageExtension(imagePath);
+      }
+    }
+
+    final payload = collected.payload;
+    final profileKey = BackupType.userProfile.keyName;
+    return Isolate.run(() {
+      if (imageBytes != null) {
+        final data = payload['data'] as Map<String, dynamic>;
+        final userProfileMap = data[profileKey] as Map<String, dynamic>?;
+        if (userProfileMap != null) {
+          userProfileMap['imageBase64'] = base64Encode(imageBytes);
+          userProfileMap['imageExtension'] = imageExt;
+        }
+      }
+      return const JsonEncoder.withIndent('  ').convert(payload);
+    });
   }
 
   Future<File> createBackupFile(Set<BackupType> selectedTypes) async {
-    final jsonString = generateBackupJson(selectedTypes);
+    final jsonString = await generateBackupJsonAsync(selectedTypes);
 
     final dir = await getTemporaryDirectory();
     final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
     final file = File('${dir.path}/money_flow_backup_$timestamp.json');
     await file.writeAsString(jsonString);
 
+    _recentTypesKey = _typesKey(selectedTypes);
+    _recentFile = file;
+    _recentFileCreatedAt = DateTime.now();
+
     return file;
   }
 
   Future<String?> saveBackupToDevice(Set<BackupType> selectedTypes) async {
-    final jsonString = generateBackupJson(selectedTypes);
-    final bytes = Uint8List.fromList(utf8.encode(jsonString));
+    final jsonString = await generateBackupJsonAsync(selectedTypes);
+    final bytes = await Isolate.run(
+      () => Uint8List.fromList(utf8.encode(jsonString)),
+    );
     final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
     final fileName = 'money_flow_backup_$timestamp.json';
 
@@ -144,7 +200,19 @@ class BackupService {
   }
 
   Future<void> shareBackup(Set<BackupType> selectedTypes) async {
-    final file = await createBackupFile(selectedTypes);
+    File? file;
+    final now = DateTime.now();
+    final key = _typesKey(selectedTypes);
+    if (_recentFile != null &&
+        _recentTypesKey == key &&
+        _recentFileCreatedAt != null &&
+        now.difference(_recentFileCreatedAt!).inSeconds < 5 &&
+        await _recentFile!.exists()) {
+      file = _recentFile;
+      _recentFile = null;
+    }
+    file ??= await createBackupFile(selectedTypes);
+
     await SharePlus.instance.share(
       ShareParams(
         files: [XFile(file.path, mimeType: 'application/json')],

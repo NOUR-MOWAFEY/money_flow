@@ -19,9 +19,18 @@ class OnboardingBottomControls extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final state = context.watch<OnboardingCubit>().state;
-    final isLast = state.currentPage == state.totalPages - 1;
-    final hasBack = state.currentPage > 0;
+    final ui = context.select<
+      OnboardingCubit,
+      ({int currentPage, int totalPages, bool isSubmitting})
+    >(
+      (cubit) => (
+        currentPage: cubit.state.currentPage,
+        totalPages: cubit.state.totalPages,
+        isSubmitting: cubit.state.isSubmitting,
+      ),
+    );
+    final isLast = ui.currentPage == ui.totalPages - 1;
+    final hasBack = ui.currentPage > 0;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
@@ -29,21 +38,21 @@ class OnboardingBottomControls extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           OnboardingDotsIndicator(
-            count: state.totalPages,
-            currentIndex: state.currentPage,
+            count: ui.totalPages,
+            currentIndex: ui.currentPage,
           ),
           const SizedBox(height: 24),
           Row(
             children: [
               OnboardingSplitBackButton(
                 hasBack: hasBack,
-                isSubmitting: state.isSubmitting,
+                isSubmitting: ui.isSubmitting,
                 onBack: onBack,
               ),
               Expanded(
                 child: OnboardingActionButton(
                   isLast: isLast,
-                  isSubmitting: state.isSubmitting,
+                  isSubmitting: ui.isSubmitting,
                   onPressed: isLast ? onSubmit : onNext,
                 ),
               ),

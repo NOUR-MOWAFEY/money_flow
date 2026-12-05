@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class CreateEnvironmentDeductSwitch extends StatelessWidget {
@@ -56,10 +57,8 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
 
                 const SizedBox(width: 6),
 
-                Switch.adaptive(
+                CustomSwitch(
                   value: value,
-                  activeTrackColor: AppColors.primary,
-                  activeThumbColor: Colors.white,
                   onChanged: onChanged,
                 ),
               ],

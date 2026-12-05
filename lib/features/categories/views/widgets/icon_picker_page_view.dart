@@ -1,4 +1,3 @@
-import 'package:expandable_page_view/expandable_page_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_icons.dart';
@@ -50,8 +49,12 @@ class _IconPickerPageViewState extends State<IconPickerPageView> {
           }
         },
 
+        buildWhen: (previous, current) =>
+            previous.icons != current.icons ||
+            previous.selectedIcon != current.selectedIcon,
+
         builder: (context, state) {
-          return ExpandablePageView.builder(
+          return PageView.builder(
             controller: _pageController,
             itemCount: state.totalPages,
             onPageChanged: context.read<NewCategoryCubit>().changePage,

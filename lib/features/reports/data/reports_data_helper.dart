@@ -8,6 +8,10 @@ import 'package:money_flow/features/reports/data/models/report_period.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 class ReportsDataHelper {
+  static final DateFormat _dayFormat = DateFormat('EEE');
+  static final DateFormat _weekFormat = DateFormat('d/M');
+  static final DateFormat _monthFormat = DateFormat('MMM');
+
   static const _fallbackColors = [
     Color(0xFF4E9F3D),
     AppColors.defaultPrimary,
@@ -57,47 +61,95 @@ class ReportsDataHelper {
 
     switch (period) {
       case ReportPeriod.daily:
-        return List.generate(7, (index) {
-          final day = today.subtract(Duration(days: 6 - index));
-          final dayTransactions = transactions.where(
-            (transaction) => dateOnly(transaction.date) == day,
-          );
-          return IncomeExpenseBarData(
-            label: DateFormat('EEE').format(day),
-            income: _sumIncome(dayTransactions),
-            expense: _sumExpense(dayTransactions),
-          );
-        });
+        final days = List.generate(
+          7,
+          (index) => today.subtract(Duration(days: 6 - index)),
+        );
+        final incomes = List<double>.filled(7, 0);
+        final expenses = List<double>.filled(7, 0);
+        final indexByDay = <DateTime, int>{
+          for (var i = 0; i < days.length; i++) days[i]: i,
+        };
+        for (final tx in transactions) {
+          final bucket = indexByDay[dateOnly(tx.date)];
+          if (bucket == null) continue;
+          if (tx.isExpense) {
+            expenses[bucket] += tx.amount;
+          } else {
+            incomes[bucket] += tx.amount;
+          }
+        }
+        return List.generate(
+          7,
+          (index) => IncomeExpenseBarData(
+            label: _dayFormat.format(days[index]),
+            income: incomes[index],
+            expense: expenses[index],
+          ),
+        );
       case ReportPeriod.weekly:
-        final currentWeekStart = today.subtract(Duration(days: today.weekday - 1));
-        return List.generate(6, (index) {
-          final weekStart = currentWeekStart.subtract(
-            Duration(days: (5 - index) * 7),
-          );
-          final weekEnd = weekStart.add(const Duration(days: 6));
-          final weekTransactions = transactions.where((transaction) {
-            final date = dateOnly(transaction.date);
-            return !date.isBefore(weekStart) && !date.isAfter(weekEnd);
-          });
-          return IncomeExpenseBarData(
-            label: DateFormat('d/M').format(weekStart),
-            income: _sumIncome(weekTransactions),
-            expense: _sumExpense(weekTransactions),
-          );
-        });
+        final currentWeekStart =
+            today.subtract(Duration(days: today.weekday - 1));
+        final weekStarts = List.generate(
+          6,
+          (index) => currentWeekStart.subtract(Duration(days: (5 - index) * 7)),
+        );
+        final firstStart = weekStarts.first;
+        final lastEnd = weekStarts.last.add(const Duration(days: 6));
+        final incomes = List<double>.filled(6, 0);
+        final expenses = List<double>.filled(6, 0);
+        for (final tx in transactions) {
+          final date = dateOnly(tx.date);
+          if (date.isBefore(firstStart) || date.isAfter(lastEnd)) continue;
+          for (var i = 0; i < 6; i++) {
+            final start = weekStarts[i];
+            final end = start.add(const Duration(days: 6));
+            if (!date.isBefore(start) && !date.isAfter(end)) {
+              if (tx.isExpense) {
+                expenses[i] += tx.amount;
+              } else {
+                incomes[i] += tx.amount;
+              }
+              break;
+            }
+          }
+        }
+        return List.generate(
+          6,
+          (index) => IncomeExpenseBarData(
+            label: _weekFormat.format(weekStarts[index]),
+            income: incomes[index],
+            expense: expenses[index],
+          ),
+        );
       case ReportPeriod.monthly:
-        return List.generate(6, (index) {
-          final month = DateTime(now.year, now.month - (5 - index), 1);
-          final monthTransactions = transactions.where((transaction) {
-            final date = transaction.date;
-            return date.year == month.year && date.month == month.month;
-          });
-          return IncomeExpenseBarData(
-            label: DateFormat('MMM').format(month),
-            income: _sumIncome(monthTransactions),
-            expense: _sumExpense(monthTransactions),
-          );
-        });
+        final months = List.generate(
+          6,
+          (index) => DateTime(now.year, now.month - (5 - index), 1),
+        );
+        final incomes = List<double>.filled(6, 0);
+        final expenses = List<double>.filled(6, 0);
+        final indexByMonth = <(int, int), int>{
+          for (var i = 0; i < months.length; i++)
+            (months[i].year, months[i].month): i,
+        };
+        for (final tx in transactions) {
+          final bucket = indexByMonth[(tx.date.year, tx.date.month)];
+          if (bucket == null) continue;
+          if (tx.isExpense) {
+            expenses[bucket] += tx.amount;
+          } else {
+            incomes[bucket] += tx.amount;
+          }
+        }
+        return List.generate(
+          6,
+          (index) => IncomeExpenseBarData(
+            label: _monthFormat.format(months[index]),
+            income: incomes[index],
+            expense: expenses[index],
+          ),
+        );
     }
   }
 
@@ -105,24 +157,28 @@ class ReportsDataHelper {
     List<TransactionModel> transactions,
     ReportPeriod period,
   ) {
-    final filtered = filterByPeriod(transactions, period);
+    final today = dateOnly(DateTime.now());
+    final start = periodStart(period, today);
     final totalsByCategory = <String, double>{};
+    double total = 0;
 
-    for (final transaction in filtered.where((t) => t.isExpense)) {
+    for (final transaction in transactions) {
+      if (!transaction.isExpense) continue;
+      final date = dateOnly(transaction.date);
+      if (date.isBefore(start) || date.isAfter(today)) continue;
       totalsByCategory[transaction.title] =
           (totalsByCategory[transaction.title] ?? 0) + transaction.amount;
+      total += transaction.amount;
     }
 
     if (totalsByCategory.isEmpty) {
       return [];
     }
 
-    final total = totalsByCategory.values.fold<double>(0, (sum, value) => sum + value);
-
     final items = totalsByCategory.entries.map((entry) {
       return PieChartItem(
         title: entry.key,
-        value: (entry.value / total) * 100,
+        value: total == 0 ? 0 : (entry.value / total) * 100,
         color: _colorForCategory(entry.key),
       );
     }).toList();
@@ -130,16 +186,6 @@ class ReportsDataHelper {
     items.sort((a, b) => b.value.compareTo(a.value));
     return items;
   }
-
-  static double _sumIncome(Iterable<TransactionModel> transactions) =>
-      transactions
-          .where((transaction) => !transaction.isExpense)
-          .fold<double>(0, (sum, transaction) => sum + transaction.amount);
-
-  static double _sumExpense(Iterable<TransactionModel> transactions) =>
-      transactions
-          .where((transaction) => transaction.isExpense)
-          .fold<double>(0, (sum, transaction) => sum + transaction.amount);
 
   static Color _colorForCategory(String title) {
     for (final category in AppCategories.expenseCategories) {

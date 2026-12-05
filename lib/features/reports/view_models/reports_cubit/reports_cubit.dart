@@ -45,8 +45,9 @@ class ReportsCubit extends Cubit<ReportsState> {
   }
 
   void _reload() {
+    if (isClosed) return;
     try {
-      final transactions = hiveService.getTransactions();
+      final transactions = hiveService.getTransactionsUnsorted();
       final barData = ReportsDataHelper.buildBarChartData(
         transactions,
         _selectedPeriod,
@@ -63,7 +64,7 @@ class ReportsCubit extends Cubit<ReportsState> {
         transactions,
         _selectedPeriod,
         customCategories: hiveService.getCategories(),
-        environments: hiveService.getEnvironments(),
+        environments: hiveService.getEnvironmentsUnsorted(),
       );
       final currency =
           hiveService.userStorage.currentUser?.defaultCurrency ?? 'EGP';
@@ -79,7 +80,9 @@ class ReportsCubit extends Cubit<ReportsState> {
         ),
       );
     } catch (_) {
-      emit(ReportsFailure('Failed to load reports, Please try again'));
+      if (!isClosed) {
+        emit(ReportsFailure('Failed to load reports, Please try again'));
+      }
     }
   }
 

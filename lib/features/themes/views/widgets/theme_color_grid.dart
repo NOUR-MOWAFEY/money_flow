@@ -17,9 +17,7 @@ class ThemeColorGrid extends StatelessWidget {
     final options = ThemePresets.options;
     final selectedValue = selectedColor.toARGB32();
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+    return SliverGrid.builder(
       itemCount: options.length,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,

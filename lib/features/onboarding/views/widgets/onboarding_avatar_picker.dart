@@ -1,9 +1,8 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/profile/views/widgets/profile_image_picker_sheet.dart';
 
 class OnboardingAvatarPicker extends StatelessWidget {
@@ -34,42 +33,19 @@ class OnboardingAvatarPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Stack(
-          children: [
-            InkWell(
-              onTap: () => _showPicker(context),
-              borderRadius: BorderRadius.circular(54),
-              child: CircleAvatar(
-                radius: 48,
-                backgroundColor: AppColors.primary.withAlpha(40),
-                backgroundImage: hasImage ? FileImage(File(imagePath!)) : null,
-                child: !hasImage
-                    ? Icon(
-                        Icons.person_add_alt_1_rounded,
-                        size: 38,
-                        color: AppColors.primary,
-                      )
-                    : null,
-              ),
-            ),
-            Positioned(
-              bottom: 0,
-              right: 0,
-              child: Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: AppColors.primary,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.bg, width: 2.5),
-                ),
-                child: const Icon(
-                  Icons.camera_alt_rounded,
-                  size: 14,
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          ],
+        UserAvatar(
+          imagePath: hasImage ? imagePath : null,
+          radius: 48,
+          fallbackChild: Icon(
+            Icons.person_add_alt_1_rounded,
+            size: 38,
+            color: Theme.of(context).primaryColor.categoryIconColor,
+          ),
+          onTap: () => _showPicker(context),
+          showCameraBadge: true,
+          badgeIconSize: 14,
+          badgePadding: const EdgeInsets.all(6),
+          badgeBorderWidth: 2.5,
         ),
         const SizedBox(height: 6),
         const CustomText(

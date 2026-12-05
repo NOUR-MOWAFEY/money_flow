@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class TopUpDeductSwitch extends StatelessWidget {
@@ -43,10 +44,8 @@ class TopUpDeductSwitch extends StatelessWidget {
               ],
             ),
           ),
-          Switch.adaptive(
+          CustomSwitch(
             value: value,
-            activeTrackColor: AppColors.primary,
-            activeThumbColor: Colors.white,
             onChanged: onChanged,
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/views/edit_budget_view.dart';
@@ -12,27 +13,30 @@ class BudgetSuccessBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (items.isEmpty) {
-      return SizedBox(
-        height: MediaQuery.sizeOf(context).height - 280,
-        child: const Center(
-          child: CustomText(
-            'No budgets yet.\nTap + to add your first limit.',
-            style: TextStyle(fontSize: 15, color: Colors.white54),
-            textAlign: TextAlign.center,
+      return SliverToBoxAdapter(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(context).height - 280,
+          child: const Center(
+            child: CustomText(
+              'No budgets yet.\nTap + to add your first limit.',
+              style: TextStyle(fontSize: 15, color: Colors.white54),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
       );
     }
 
-    return ListView.separated(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
+    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+
+    return SliverList.separated(
       itemCount: items.length,
       separatorBuilder: (_, _) => const SizedBox(height: 24),
       itemBuilder: (context, index) {
         final item = items[index];
         return BudgetLimitTile(
           item: item,
+          currency: currency,
           onTap: () {
             Navigator.of(context, rootNavigator: true).push(
               MaterialPageRoute(

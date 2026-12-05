@@ -1,14 +1,33 @@
 import 'package:flutter/material.dart';
 
 class CustomLoading extends StatelessWidget {
-  const CustomLoading({super.key});
+  const CustomLoading({
+    super.key,
+    this.color,
+    this.height,
+    this.padding,
+  });
+
+  final Color? color;
+  final double? height;
+  final EdgeInsetsGeometry? padding;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    Widget child = Center(
       child: CircularProgressIndicator(
-        color: Theme.of(context).primaryColor,
+        color: color ?? Theme.of(context).primaryColor,
       ),
     );
+
+    if (padding != null) {
+      child = Padding(padding: padding!, child: child);
+    }
+
+    if (height != null) {
+      child = SizedBox(height: height, child: child);
+    }
+
+    return child;
   }
 }

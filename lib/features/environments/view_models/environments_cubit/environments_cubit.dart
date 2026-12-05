@@ -11,22 +11,21 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
     _envSubscription = hiveService.watchEnvironments().listen((_) {
       loadEnvironments();
     });
-    _expensesSubscription = hiveService.watchEnvironmentExpenses().listen((_) {
-      loadEnvironments();
-    });
     loadEnvironments();
   }
 
   final HiveService hiveService;
   StreamSubscription? _envSubscription;
-  StreamSubscription? _expensesSubscription;
 
   void loadEnvironments() {
+    if (isClosed) return;
     try {
       final list = hiveService.getEnvironments();
       emit(EnvironmentsSuccess(list));
     } catch (e) {
-      emit(EnvironmentsFailure('Failed to load environments'));
+      if (!isClosed) {
+        emit(EnvironmentsFailure('Failed to load environments'));
+      }
     }
   }
 
@@ -111,7 +110,6 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
   @override
   Future<void> close() {
     _envSubscription?.cancel();
-    _expensesSubscription?.cancel();
     return super.close();
   }
 }

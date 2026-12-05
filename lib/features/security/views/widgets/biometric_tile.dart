@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_switch/flutter_switch.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/features/security/views/widgets/security_settings_tile.dart';
 
 class BiometricTile extends StatelessWidget {
@@ -33,15 +32,10 @@ class BiometricTile extends StatelessWidget {
           : 'Unlock using Fingerprint or Face ID',
       isActive: isBiometricEnabled && isAppLockEnabled,
       isEnabled: isEnabled,
-      trailing: FlutterSwitch(
-        height: 30,
-        width: 58,
-        toggleSize: 23,
-        activeColor: AppColors.primary,
-        inactiveColor: AppColors.black2,
+      trailing: CustomSwitch(
         disabled: !isEnabled,
         value: isBiometricEnabled && isAppLockEnabled,
-        onToggle: onToggle,
+        onChanged: onToggle,
       ),
     );
   }

@@ -14,6 +14,7 @@ class EditCategoryColorButton extends StatelessWidget {
     final editCubit = context.read<EditCategoryCubit>();
 
     return BlocBuilder<EditCategoryCubit, EditCategoryState>(
+      buildWhen: (prev, curr) => prev.selectedColor != curr.selectedColor,
       builder: (context, state) {
         return NewCategoryColorButton(
           color: state.selectedColor,

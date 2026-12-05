@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/custom_section_header.dart';
 
 class SecuritySectionHeader extends StatelessWidget {
   const SecuritySectionHeader({super.key, required this.title});
@@ -8,9 +8,6 @@ class SecuritySectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomText(
-      title,
-      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-    );
+    return CustomSectionHeader(title: title, isSmall: true);
   }
 }

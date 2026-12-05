@@ -66,6 +66,9 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
           previous.errorMessage != current.errorMessage ||
           previous.isCompleted != current.isCompleted,
       listener: _onStateChanged,
+      buildWhen: (previous, current) =>
+          previous.currentPage != current.currentPage ||
+          previous.totalPages != current.totalPages,
       builder: (context, state) {
         final isLastPage = state.currentPage == state.totalPages - 1;
 

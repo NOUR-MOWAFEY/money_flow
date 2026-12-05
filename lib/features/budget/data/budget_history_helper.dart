@@ -1,5 +1,6 @@
+import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/services/hive_service.dart';
-import 'package:money_flow/core/utils/get_category.dart';
+import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/budget/data/budget_history_summary_helper.dart';
 import 'package:money_flow/features/budget/data/budget_period_bounds_helper.dart';
 import 'package:money_flow/features/budget/data/models/budget_history_summary.dart';
@@ -7,6 +8,7 @@ import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
+import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 /// Builds reverse-chronological budget history entries and period transaction lookups.
@@ -58,69 +60,100 @@ class BudgetHistoryHelper {
             ? defaultMaxMonthlyPeriods
             : defaultMaxWeeklyPeriods);
 
-    final expenses = transactions.where((t) => t.isExpense).toList();
-    final earliestWindowStart = _resolveEarliestWindowStart(
-      expenses,
-      currentBounds.end,
-      currentBounds.start,
-      period,
+    DateTime? earliest;
+    final expenses = <({TransactionModel tx, DateTime date})>[];
+    for (final tx in transactions) {
+      if (!tx.isExpense) continue;
+      final date = BudgetPeriodBoundsHelper.dateOnly(tx.date);
+      expenses.add((tx: tx, date: date));
+      if (!date.isAfter(currentBounds.end)) {
+        if (earliest == null || date.isBefore(earliest)) earliest = date;
+      }
+    }
+
+    final earliestWindowStart = earliest == null
+        ? currentBounds.start
+        : BudgetPeriodBoundsHelper.periodBoundsForDate(earliest, period).start;
+
+    final windows = <({DateTime start, DateTime end, bool isCurrent})>[];
+    var cursor = currentBounds;
+    while (windows.length < limitCount &&
+        !cursor.start.isBefore(earliestWindowStart)) {
+      windows.add((
+        start: cursor.start,
+        end: cursor.end,
+        isCurrent: cursor.start == currentBounds.start,
+      ));
+      cursor = BudgetPeriodBoundsHelper.previousPeriodBounds(cursor.start, period);
+    }
+
+    // Single-pass bucketing of expenses into period windows.
+    final spentBuckets = List<Map<String, double>>.generate(
+      windows.length,
+      (_) => <String, double>{},
     );
+    if (windows.isNotEmpty) {
+      final oldestStart = windows.last.start;
+      final newestEnd = windows.first.end;
+      for (final item in expenses) {
+        final date = item.date;
+        if (date.isBefore(oldestStart) || date.isAfter(newestEnd)) continue;
+        for (var i = 0; i < windows.length; i++) {
+          final w = windows[i];
+          if (!date.isBefore(w.start) && !date.isAfter(w.end)) {
+            spentBuckets[i][item.tx.title] =
+                (spentBuckets[i][item.tx.title] ?? 0) + item.tx.amount;
+            break;
+          }
+        }
+      }
+    }
+
+    // Resolve category metadata once for all matching budgets.
+    final allCategories = <CategoryModel>[
+      ...AppCategories.expenseCategories,
+      ...AppCategories.incomeCategories,
+      ...hiveService.getCategories(),
+    ];
+    final resolvedCategories = <String, CategoryModel>{
+      for (final budget in matchingBudgets)
+        budget.categoryTitle: CategoryResolver.findCategory(
+          title: budget.categoryTitle,
+          isExpense: true,
+          allCategories: allCategories,
+        ),
+    };
 
     final periods = <BudgetPeriodHistory>[];
-    var cursor = currentBounds;
-    while (periods.length < limitCount &&
-        !cursor.start.isBefore(earliestWindowStart)) {
+    for (var i = 0; i < windows.length; i++) {
+      final w = windows[i];
       periods.add(
         _buildSinglePeriod(
           budgets: matchingBudgets,
-          expenses: expenses,
-          hiveService: hiveService,
+          spentByCategory: spentBuckets[i],
+          resolvedCategories: resolvedCategories,
           period: period,
-          start: cursor.start,
-          end: cursor.end,
-          isCurrent: cursor.start == currentBounds.start,
+          start: w.start,
+          end: w.end,
+          isCurrent: w.isCurrent,
         ),
       );
-      cursor = BudgetPeriodBoundsHelper.previousPeriodBounds(cursor.start, period);
     }
     return periods;
   }
 
-  static DateTime _resolveEarliestWindowStart(
-    List<TransactionModel> expenses,
-    DateTime currentEnd,
-    DateTime currentStart,
-    BudgetPeriod period,
-  ) {
-    DateTime? earliest;
-    for (final tx in expenses) {
-      final date = BudgetPeriodBoundsHelper.dateOnly(tx.date);
-      if (date.isAfter(currentEnd)) continue;
-      if (earliest == null || date.isBefore(earliest)) earliest = date;
-    }
-    if (earliest == null) return currentStart;
-    return BudgetPeriodBoundsHelper.periodBoundsForDate(earliest, period).start;
-  }
-
   static BudgetPeriodHistory _buildSinglePeriod({
     required List<BudgetModel> budgets,
-    required List<TransactionModel> expenses,
-    required HiveService hiveService,
+    required Map<String, double> spentByCategory,
+    required Map<String, CategoryModel> resolvedCategories,
     required BudgetPeriod period,
     required DateTime start,
     required DateTime end,
     required bool isCurrent,
   }) {
-    final spentByCategory = <String, double>{};
-    for (final tx in expenses) {
-      final date = BudgetPeriodBoundsHelper.dateOnly(tx.date);
-      if (!date.isBefore(start) && !date.isAfter(end)) {
-        spentByCategory[tx.title] = (spentByCategory[tx.title] ?? 0) + tx.amount;
-      }
-    }
-
     final items = budgets.map((budget) {
-      final category = getCategory(budget.categoryTitle, true, hiveService);
+      final category = resolvedCategories[budget.categoryTitle] ??
+          AppCategories.defaultCategory;
       return BudgetLimitItem(
         budget: budget,
         title: budget.categoryTitle,

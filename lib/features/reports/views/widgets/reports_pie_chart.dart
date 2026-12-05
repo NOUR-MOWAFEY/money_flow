@@ -52,17 +52,19 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
                 PieChartData(
                   pieTouchData: PieTouchData(
                     touchCallback: (event, pieTouchResponse) {
-                      setState(() {
-                        if (!event.isInterestedForInteractions ||
-                            pieTouchResponse == null ||
-                            pieTouchResponse.touchedSection == null) {
-                          touchedIndex = -1;
-                          return;
-                        }
-                        touchedIndex = pieTouchResponse
-                            .touchedSection!
-                            .touchedSectionIndex;
-                      });
+                      final nextIndex =
+                          (!event.isInterestedForInteractions ||
+                              pieTouchResponse == null ||
+                              pieTouchResponse.touchedSection == null)
+                          ? -1
+                          : pieTouchResponse
+                                .touchedSection!
+                                .touchedSectionIndex;
+                      if (touchedIndex != nextIndex) {
+                        setState(() {
+                          touchedIndex = nextIndex;
+                        });
+                      }
                     },
                   ),
                   borderData: FlBorderData(show: false),

@@ -11,10 +11,18 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
     required this.environmentId,
   }) : super(EnvironmentDetailsInitial()) {
     _expensesSubscription =
-        hiveService.watchEnvironmentExpenses().listen((_) {
+        hiveService.watchEnvironmentExpenses().listen((event) {
+      final value = event.value;
+      if (value is EnvironmentExpenseModel &&
+          value.environmentId != environmentId) {
+        return;
+      }
       loadDetails();
     });
-    _envSubscription = hiveService.watchEnvironments().listen((_) {
+    _envSubscription = hiveService.watchEnvironments().listen((event) {
+      if (event.key != null && event.key != environmentId) {
+        return;
+      }
       loadDetails();
     });
     loadDetails();
@@ -26,6 +34,7 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
   StreamSubscription? _envSubscription;
 
   void loadDetails() {
+    if (isClosed) return;
     try {
       final env = hiveService.getEnvironment(environmentId);
       if (env == null) {
@@ -43,7 +52,9 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
         ),
       );
     } catch (_) {
-      emit(EnvironmentDetailsFailure('Failed to load environment details'));
+      if (!isClosed) {
+        emit(EnvironmentDetailsFailure('Failed to load environment details'));
+      }
     }
   }
 

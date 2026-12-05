@@ -15,6 +15,17 @@ class TransactionsHistoryFilterBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<TransactionsHistoryCubit, TransactionsHistoryState>(
+      buildWhen: (prev, curr) {
+        if (prev is! TransactionsHistorySuccess ||
+            curr is! TransactionsHistorySuccess) {
+          return prev.runtimeType != curr.runtimeType;
+        }
+        return prev.filter.dateFilter != curr.filter.dateFilter ||
+            prev.filter.customDateRange != curr.filter.customDateRange ||
+            prev.filter.categoryFilter != curr.filter.categoryFilter ||
+            prev.filter.sortOption != curr.filter.sortOption ||
+            prev.allCategories != curr.allCategories;
+      },
       builder: (context, state) {
         if (state is! TransactionsHistorySuccess) {
           return const SizedBox.shrink();

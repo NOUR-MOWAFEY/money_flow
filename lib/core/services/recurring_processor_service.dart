@@ -12,10 +12,10 @@ class RecurringProcessorService {
   /// Processes all active recurring transactions and generates TransactionModel
   /// instances using the selected category title for any occurrences due up to the current date.
   Future<int> processDueRecurringTransactions(HiveService hiveService) async {
-    final recurringList = hiveService.getRecurringTransactions();
+    final recurringList = hiveService.getRecurringTransactionsUnsorted();
     final now = DateTime.now();
     final todayEnd = DateTime(now.year, now.month, now.day, 23, 59, 59);
-    int generatedCount = 0;
+    final generatedTransactions = <TransactionModel>[];
 
     for (final recurring in recurringList) {
       if (!recurring.isActive) continue;
@@ -45,15 +45,16 @@ class RecurringProcessorService {
                 ? recurring.categoryTitle!
                 : recurring.title;
 
-        final transaction = TransactionModel(
-          title: transactionTitle,
-          amount: recurring.amount,
-          date: currentOccurrence,
-          isExpense: recurring.type == CategoryType.expenses,
+        generatedTransactions.add(
+          TransactionModel(
+            id:
+                '${now.microsecondsSinceEpoch}_${transactionTitle.hashCode}_${generatedTransactions.length}',
+            title: transactionTitle,
+            amount: recurring.amount,
+            date: currentOccurrence,
+            isExpense: recurring.type == CategoryType.expenses,
+          ),
         );
-
-        await hiveService.addTransaction(transaction);
-        generatedCount++;
 
         // Advance to next occurrence
         currentOccurrence = _calculateNextOccurrence(
@@ -78,7 +79,11 @@ class RecurringProcessorService {
       }
     }
 
-    return generatedCount;
+    if (generatedTransactions.isNotEmpty) {
+      await hiveService.addTransactions(generatedTransactions);
+    }
+
+    return generatedTransactions.length;
   }
 
   DateTime _calculateNextOccurrence(

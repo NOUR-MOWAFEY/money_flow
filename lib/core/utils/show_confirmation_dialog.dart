@@ -16,6 +16,9 @@ class CustomConfirmationDialog extends StatelessWidget {
     this.cancelColor = AppColors.black1,
     this.icon = CupertinoIcons.exclamationmark_circle,
     this.iconColor = AppColors.error,
+    this.descriptionColor,
+    this.warningText,
+    this.warningColor = AppColors.error,
     this.onConfirm,
     this.onCancel,
   });
@@ -28,16 +31,27 @@ class CustomConfirmationDialog extends StatelessWidget {
   final Color cancelColor;
   final IconData icon;
   final Color iconColor;
+  final Color? descriptionColor;
+  final String? warningText;
+  final Color warningColor;
   final VoidCallback? onConfirm;
   final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
+    final descriptionText = CustomText(
+      description,
+      textAlign: TextAlign.center,
+      color: descriptionColor ?? Colors.white,
+      style: const TextStyle(
+        fontSize: 14,
+        height: 1.4,
+      ),
+    );
+
     return AlertDialog(
       backgroundColor: AppColors.bg,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: Column(
         children: [
           Icon(
@@ -49,22 +63,46 @@ class CustomConfirmationDialog extends StatelessWidget {
           CustomText(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ],
       ),
-      content: CustomText(
-        description,
-        textAlign: TextAlign.center,
-        style: const TextStyle(
-          fontSize: 14,
-          color: Colors.white70,
-          height: 1.4,
-        ),
-      ),
+      content: warningText == null
+          ? descriptionText
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                descriptionText,
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: warningColor.withAlpha(20),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.info_outline,
+                        size: 16,
+                        color: warningColor,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: CustomText(
+                          warningText!,
+                          color: warningColor,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         CustomButton(
@@ -73,7 +111,7 @@ class CustomConfirmationDialog extends StatelessWidget {
           height: 42,
           color: cancelColor,
           textSize: 14,
-          onTap: onCancel ?? () => Navigator.of(context).pop(),
+          onTap: onCancel ?? () => Navigator.pop(context, false),
         ),
         CustomButton(
           title: confirmTitle,
@@ -99,6 +137,9 @@ class ShowConfirmationDialog {
     Color cancelColor = AppColors.black1,
     IconData icon = CupertinoIcons.exclamationmark_circle,
     Color iconColor = AppColors.error,
+    Color? descriptionColor,
+    String? warningText,
+    Color warningColor = AppColors.error,
     VoidCallback? onConfirm,
     VoidCallback? onCancel,
   }) {
@@ -114,6 +155,9 @@ class ShowConfirmationDialog {
           cancelColor: cancelColor,
           icon: icon,
           iconColor: iconColor,
+          descriptionColor: descriptionColor,
+          warningText: warningText,
+          warningColor: warningColor,
           onConfirm: () {
             Navigator.of(dialogCtx).pop(true);
             onConfirm?.call();

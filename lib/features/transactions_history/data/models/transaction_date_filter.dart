@@ -14,10 +14,17 @@ enum TransactionDateFilter {
   bool get isAllTime => this == TransactionDateFilter.allTime;
   bool get isCustom => this == TransactionDateFilter.custom;
 
-  bool matches(DateTime targetDate, {DateTimeRange? customRange}) {
+  bool matches(
+    DateTime targetDate, {
+    DateTimeRange? customRange,
+    DateTime? todayOverride,
+  }) {
     final date = DateTime(targetDate.year, targetDate.month, targetDate.day);
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
+    final today = todayOverride ??
+        () {
+          final now = DateTime.now();
+          return DateTime(now.year, now.month, now.day);
+        }();
 
     switch (this) {
       case TransactionDateFilter.allTime:

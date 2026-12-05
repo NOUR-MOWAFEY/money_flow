@@ -34,7 +34,7 @@ extension BackupTypeExtension on BackupType {
   int get count {
     switch (this) {
       case BackupType.transactions:
-        return HiveService.instance.getTransactions().length;
+        return HiveService.instance.transactionCount;
       case BackupType.categories:
         return HiveService.instance.getCategories().length;
       case BackupType.pinnedCategories:
@@ -46,11 +46,11 @@ extension BackupTypeExtension on BackupType {
         }
         return refsCount;
       case BackupType.budgets:
-        return HiveService.instance.getBudgets().length;
+        return HiveService.instance.budgetCount;
       case BackupType.recurringTransactions:
-        return HiveService.instance.getRecurringTransactions().length;
+        return HiveService.instance.recurringTransactionCount;
       case BackupType.environments:
-        return HiveService.instance.getEnvironments().length;
+        return HiveService.instance.environmentCount;
       case BackupType.userProfile:
         return HiveService.getUserModel() != null ? 1 : 0;
     }

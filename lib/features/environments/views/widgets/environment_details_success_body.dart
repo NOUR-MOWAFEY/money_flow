@@ -28,34 +28,54 @@ class EnvironmentDetailsSuccessBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppDimensions.viewPadding,
-        vertical: 16,
-      ),
-      children: [
-        EnvironmentBalanceHeader(
-          environment: environment,
-          totalSpent: totalSpent,
-          onAddFunds: onAddFunds,
-        ),
-        const SizedBox(height: 16),
-        EnvironmentDetailsActionsRow(
-          isClosed: environment.isClosed,
-          onSettle: onSettle,
-          onDelete: onDelete,
-        ),
-        const SizedBox(height: 20),
-        EnvironmentExpensesHeader(count: expenses.length),
-        const SizedBox(height: 12),
-        if (expenses.isEmpty)
-          const EnvironmentExpensesEmptyState()
-        else
-          EnvironmentExpensesList(
-            environment: environment,
-            expenses: expenses,
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(
+            AppDimensions.viewPadding,
+            16,
+            AppDimensions.viewPadding,
+            0,
           ),
-        const SizedBox(height: 80),
+          sliver: SliverList(
+            delegate: SliverChildListDelegate([
+              EnvironmentBalanceHeader(
+                environment: environment,
+                totalSpent: totalSpent,
+                onAddFunds: onAddFunds,
+              ),
+              const SizedBox(height: 16),
+              EnvironmentDetailsActionsRow(
+                isClosed: environment.isClosed,
+                onSettle: onSettle,
+                onDelete: onDelete,
+              ),
+              const SizedBox(height: 20),
+              EnvironmentExpensesHeader(count: expenses.length),
+              const SizedBox(height: 12),
+            ]),
+          ),
+        ),
+        if (expenses.isEmpty)
+          const SliverPadding(
+            padding: EdgeInsets.symmetric(
+              horizontal: AppDimensions.viewPadding,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: EnvironmentExpensesEmptyState(),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.viewPadding,
+            ),
+            sliver: EnvironmentExpensesList(
+              environment: environment,
+              expenses: expenses,
+            ),
+          ),
+        const SliverToBoxAdapter(child: SizedBox(height: 96)),
       ],
     );
   }

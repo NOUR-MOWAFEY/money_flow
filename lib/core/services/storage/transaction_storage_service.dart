@@ -24,6 +24,12 @@ class TransactionStorageService {
     await transaction.delete();
   }
 
+  /// Number of stored transactions without copying or sorting.
+  int get transactionCount => _box.length;
+
+  /// Retrieves all transactions in box order without sorting.
+  List<TransactionModel> getTransactionsUnsorted() => _box.values.toList();
+
   /// Retrieves all transactions sorted by date descending (newest first).
   List<TransactionModel> getTransactions() {
     return _box.values.toList()..sort((a, b) => b.date.compareTo(a.date));
@@ -63,16 +69,18 @@ class TransactionStorageService {
     required bool isExpense,
     bool? newIsExpense,
   }) async {
-    final matching = _box.values
-        .where((t) => t.title == oldTitle && t.isExpense == isExpense)
-        .toList();
-
-    for (final transaction in matching) {
-      transaction.title = newTitle;
-      if (newIsExpense != null) {
-        transaction.isExpense = newIsExpense;
+    final updates = <dynamic, TransactionModel>{};
+    for (final transaction in _box.values) {
+      if (transaction.title == oldTitle && transaction.isExpense == isExpense) {
+        transaction.title = newTitle;
+        if (newIsExpense != null) {
+          transaction.isExpense = newIsExpense;
+        }
+        updates[transaction.key] = transaction;
       }
-      await transaction.save();
+    }
+    if (updates.isNotEmpty) {
+      await _box.putAll(updates);
     }
   }
 
@@ -82,24 +90,28 @@ class TransactionStorageService {
     required bool isExpense,
     required String fallbackTitle,
   }) async {
-    final matching = _box.values
-        .where((t) => t.title == categoryTitle && t.isExpense == isExpense)
-        .toList();
-
-    for (final transaction in matching) {
-      transaction.title = fallbackTitle;
-      await transaction.save();
+    final updates = <dynamic, TransactionModel>{};
+    for (final transaction in _box.values) {
+      if (transaction.title == categoryTitle &&
+          transaction.isExpense == isExpense) {
+        transaction.title = fallbackTitle;
+        updates[transaction.key] = transaction;
+      }
+    }
+    if (updates.isNotEmpty) {
+      await _box.putAll(updates);
     }
   }
 
   /// Deletes all transactions linked to a specific environment id.
   Future<void> deleteTransactionsForEnvironment(String environmentId) async {
-    final matching = _box.values
+    final keys = _box.values
         .where((t) => t.environmentId == environmentId)
+        .map((t) => t.key)
         .toList();
 
-    for (final transaction in matching) {
-      await transaction.delete();
+    if (keys.isNotEmpty) {
+      await _box.deleteAll(keys);
     }
   }
 }

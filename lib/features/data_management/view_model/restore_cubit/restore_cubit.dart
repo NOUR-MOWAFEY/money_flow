@@ -17,15 +17,17 @@ class RestoreCubit extends Cubit<RestoreState> {
     try {
       emit(const RestoreFileLoading());
       final picked = await restoreService.pickBackupFile();
+      if (isClosed) return;
       if (picked == null) {
         emit(const RestoreInitial());
         return;
       }
 
-      final payload = restoreService.parseBackupJson(
+      final payload = await restoreService.parseBackupJsonAsync(
         picked.content,
         fileName: picked.fileName,
       );
+      if (isClosed) return;
 
       if (payload.availableTypes.isEmpty) {
         emit(const RestoreFailure(
@@ -39,7 +41,9 @@ class RestoreCubit extends Cubit<RestoreState> {
         selectedTypes: Set.from(payload.availableTypes),
       ));
     } catch (e) {
-      emit(RestoreFailure(errorMessage: _sanitizeError(e)));
+      if (!isClosed) {
+        emit(RestoreFailure(errorMessage: _sanitizeError(e)));
+      }
     }
   }
 
@@ -127,6 +131,7 @@ class RestoreCubit extends Cubit<RestoreState> {
         selectedTypes: selectedTypes,
         mode: mode,
       );
+      if (isClosed) return;
 
       int restoredCount = 0;
       for (final type in selectedTypes) {
@@ -138,10 +143,12 @@ class RestoreCubit extends Cubit<RestoreState> {
         mode: mode,
       ));
     } catch (e) {
-      emit(RestoreFailure(
-        errorMessage: _sanitizeError(e),
-        payload: payload,
-      ));
+      if (!isClosed) {
+        emit(RestoreFailure(
+          errorMessage: _sanitizeError(e),
+          payload: payload,
+        ));
+      }
     }
   }
 

@@ -8,8 +8,8 @@ class ProfileOverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final transactionsCount = HiveService.instance.getTransactions().length;
-    final budgetsCount = HiveService.instance.getBudgets().length;
+    final transactionsCount = HiveService.instance.transactionCount;
+    final budgetsCount = HiveService.instance.budgetCount;
 
     return Container(
       padding: const EdgeInsets.all(16),

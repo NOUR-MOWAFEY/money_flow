@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/widgets/custom_search_bar.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
 
 class TransactionsHistorySearchBar extends StatefulWidget {
@@ -14,6 +17,7 @@ class TransactionsHistorySearchBar extends StatefulWidget {
 class _TransactionsHistorySearchBarState
     extends State<TransactionsHistorySearchBar> {
   late final TextEditingController _controller;
+  Timer? _debounce;
 
   @override
   void initState() {
@@ -27,8 +31,17 @@ class _TransactionsHistorySearchBarState
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onSearchChanged(String text) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 220), () {
+      if (!mounted) return;
+      context.read<TransactionsHistoryCubit>().updateSearchQuery(text);
+    });
   }
 
   @override
@@ -36,7 +49,8 @@ class _TransactionsHistorySearchBarState
     return BlocListener<TransactionsHistoryCubit, TransactionsHistoryState>(
       listenWhen: (previous, current) {
         if (current is TransactionsHistorySuccess) {
-          return current.filter.searchQuery != _controller.text;
+          return current.filter.searchQuery != _controller.text &&
+              !(_debounce?.isActive ?? false);
         }
         return false;
       },
@@ -48,44 +62,29 @@ class _TransactionsHistorySearchBarState
       child: ValueListenableBuilder<TextEditingValue>(
         valueListenable: _controller,
         builder: (context, value, _) {
-          return TextField(
+          return CustomSearchBar(
+            hint: 'Search by title or amount...',
             controller: _controller,
-            cursorHeight: 20,
-            onChanged: (text) {
-              context.read<TransactionsHistoryCubit>().updateSearchQuery(text);
-            },
-            textAlignVertical: TextAlignVertical.center,
-            decoration: InputDecoration(
-              hintText: 'Search by title or amount...',
-              prefixIcon: const Padding(
-                padding: EdgeInsets.only(left: 12),
-                child: Icon(Icons.search, size: 22),
-              ),
-              prefixIconConstraints: const BoxConstraints(
-                minWidth: 40,
-                minHeight: 0,
-              ),
-              suffixIcon: value.text.isNotEmpty
-                  ? IconButton(
-                      icon: const Icon(Icons.clear, size: 18),
-                      onPressed: () {
-                        _controller.clear();
-                        context
-                            .read<TransactionsHistoryCubit>()
-                            .updateSearchQuery('');
-                      },
-                    )
-                  : null,
-              filled: true,
-              fillColor: AppColors.black1,
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(16),
-                borderSide: BorderSide.none,
-              ),
-              contentPadding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 14,
-              ),
+            onChanged: _onSearchChanged,
+            prefixIconPadding: const EdgeInsets.only(left: 12),
+            suffixIcon: value.text.isNotEmpty
+                ? IconButton(
+                    icon: const Icon(Icons.clear, size: 18),
+                    onPressed: () {
+                      _debounce?.cancel();
+                      _controller.clear();
+                      context
+                          .read<TransactionsHistoryCubit>()
+                          .updateSearchQuery('');
+                    },
+                  )
+                : null,
+            filled: true,
+            fillColor: AppColors.black1,
+            borderRadius: 16,
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 14,
+              vertical: 14,
             ),
           );
         },

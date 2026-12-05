@@ -10,20 +10,23 @@ class SecuritySettingsCubit extends Cubit<SecuritySettingsState> {
     required this.biometricService,
     required this.settingsService,
   }) : super(const SecuritySettingsState()) {
-    loadSettings();
+    loadSettings(showLoading: true);
   }
 
   final PinService pinService;
   final BiometricService biometricService;
   final AppLockSettingsService settingsService;
 
-  Future<void> loadSettings() async {
-    emit(state.copyWith(isLoading: true));
+  Future<void> loadSettings({bool showLoading = false}) async {
+    if (showLoading) {
+      emit(state.copyWith(isLoading: true));
+    }
 
     final isLockEnabled = settingsService.isAppLockEnabled();
     final isBioEnabled = settingsService.isBiometricEnabled();
     final isBioSupported = await biometricService.isDeviceSupported();
     final hasPin = await pinService.hasPin();
+    if (isClosed) return;
 
     emit(
       state.copyWith(

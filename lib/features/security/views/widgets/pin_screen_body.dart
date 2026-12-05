@@ -17,42 +17,47 @@ class PinScreenBody extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimensions.viewPadding,
       ),
-      child: ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) => Column(
-          children: [
-            const Spacer(flex: 3),
+      child: Column(
+        children: [
+          const Spacer(flex: 3),
 
-            LockHeader(
-              icon: controller.stepIcon,
-              title: controller.stepTitle,
-              subtitle: controller.stepSubtitle,
+          ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LockHeader(
+                  icon: controller.stepIcon,
+                  title: controller.stepTitle,
+                  subtitle: controller.stepSubtitle,
+                ),
+
+                const SizedBox(height: 16),
+
+                LockPinDots(
+                  pinLength: controller.pinLength,
+                  filledCount: controller.enteredPin.length,
+                  isError: controller.errorMessage.isNotEmpty,
+                  shakeAnimation: controller.shakeAnimation,
+                ),
+
+                PinErrorMessage(message: controller.errorMessage),
+              ],
             ),
+          ),
 
-            const SizedBox(height: 16),
+          const Spacer(flex: 2),
 
-            LockPinDots(
-              pinLength: controller.pinLength,
-              filledCount: controller.enteredPin.length,
-              isError: controller.errorMessage.isNotEmpty,
-              shakeAnimation: controller.shakeAnimation,
-            ),
+          LockKeypad(
+            biometricEnabled: false,
+            onDigit: controller.onDigit,
+            onBackspace: controller.onBackspace,
+            onClear: controller.onClear,
+            onBiometric: () {},
+          ),
 
-            PinErrorMessage(message: controller.errorMessage),
-
-            const Spacer(flex: 2),
-
-            LockKeypad(
-              biometricEnabled: false,
-              onDigit: controller.onDigit,
-              onBackspace: controller.onBackspace,
-              onClear: controller.onClear,
-              onBiometric: () {},
-            ),
-
-            const Spacer(flex: 2),
-          ],
-        ),
+          const Spacer(flex: 2),
+        ],
       ),
     );
   }

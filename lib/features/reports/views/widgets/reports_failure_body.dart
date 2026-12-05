@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/custom_failure_body.dart';
 
 class ReportsFailureBody extends StatelessWidget {
   const ReportsFailureBody({super.key, required this.message});
@@ -8,15 +8,9 @@ class ReportsFailureBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return CustomFailureBody(
+      message: message,
       height: MediaQuery.sizeOf(context).height - 320,
-      child: Center(
-        child: CustomText(
-          message,
-          style: const TextStyle(fontSize: 16),
-          textAlign: TextAlign.center,
-        ),
-      ),
     );
   }
 }

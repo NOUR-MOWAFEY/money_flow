@@ -12,6 +12,8 @@ class CreateCategoryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<NewCategoryCubit, NewCategoryState>(
+      buildWhen: (prev, curr) =>
+          (prev is NewCategoryLoading) != (curr is NewCategoryLoading),
       builder: (context, state) {
         return state is NewCategoryLoading
             ? const SizedBox()

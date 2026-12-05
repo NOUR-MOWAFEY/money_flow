@@ -18,16 +18,20 @@ class BudgetViewBody extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: AppDimensions.viewPadding,
           ),
-          child: ListView(
-            children: [
-              const BudgetHeader(),
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: BudgetHeader()),
               if (state is BudgetSuccess)
                 BudgetSuccessBody(items: state.items)
               else if (state is BudgetFailure)
-                BudgetFailureBody(message: state.message)
+                SliverToBoxAdapter(
+                  child: BudgetFailureBody(message: state.message),
+                )
               else
-                const BudgetLoadingBody(),
-              const SizedBox(height: AppDimensions.viewBottomSpaceWithFlaoting),
+                const SliverToBoxAdapter(child: BudgetLoadingBody()),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.viewBottomSpaceWithFlaoting),
+              ),
             ],
           ),
         );

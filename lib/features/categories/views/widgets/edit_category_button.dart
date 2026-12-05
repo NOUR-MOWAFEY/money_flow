@@ -12,6 +12,8 @@ class EditCategoryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<EditCategoryCubit, EditCategoryState>(
+      buildWhen: (prev, curr) =>
+          (prev is EditCategoryLoading) != (curr is EditCategoryLoading),
       builder: (context, state) {
         return state is EditCategoryLoading
             ? const SizedBox()

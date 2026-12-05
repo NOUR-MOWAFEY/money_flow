@@ -45,6 +45,9 @@ class BudgetHistoryCubit extends Cubit<BudgetHistoryState> {
 
   late BudgetPeriod _selectedPeriod;
   String? _selectedCategoryTitle;
+  List<BudgetModel>? _cachedAllBudgets;
+  List<TransactionModel>? _cachedTransactions;
+  String _cachedCurrency = 'EGP';
 
   BudgetPeriod get selectedPeriod => _selectedPeriod;
   String? get selectedCategoryTitle => _selectedCategoryTitle;
@@ -74,13 +77,13 @@ class BudgetHistoryCubit extends Cubit<BudgetHistoryState> {
     _selectedPeriod = period;
     _selectedCategoryTitle = null;
     emit(BudgetHistoryLoading());
-    _reload();
+    _emitFromCacheOrReload();
   }
 
   void selectCategory(String? categoryTitle) {
     if (_selectedCategoryTitle == categoryTitle) return;
     _selectedCategoryTitle = categoryTitle;
-    _reload();
+    _emitFromCacheOrReload();
   }
 
   String _readCurrency() {
@@ -91,10 +94,42 @@ class BudgetHistoryCubit extends Cubit<BudgetHistoryState> {
     }
   }
 
+  void _emitFromCacheOrReload() {
+    final allBudgets = _cachedAllBudgets;
+    final transactions = _cachedTransactions;
+    if (allBudgets == null || transactions == null) {
+      _reload();
+      return;
+    }
+    _buildAndEmit(allBudgets, transactions, _cachedCurrency);
+  }
+
   void _reload() {
     if (isClosed) return;
     try {
       final allBudgets = hiveService.getBudgets();
+      final transactions = hiveService.getTransactions();
+      final currency = _readCurrency();
+      _cachedAllBudgets = allBudgets;
+      _cachedTransactions = transactions;
+      _cachedCurrency = currency;
+      _buildAndEmit(allBudgets, transactions, currency);
+    } catch (_) {
+      if (!isClosed) {
+        emit(
+          BudgetHistoryFailure('Failed to load budget history. Please try again.'),
+        );
+      }
+    }
+  }
+
+  void _buildAndEmit(
+    List<BudgetModel> allBudgets,
+    List<TransactionModel> transactions,
+    String currency,
+  ) {
+    if (isClosed) return;
+    try {
       final budgetsForPeriod = allBudgets
           .where((budget) => budget.period == _selectedPeriod)
           .toList()
@@ -107,7 +142,6 @@ class BudgetHistoryCubit extends Cubit<BudgetHistoryState> {
         _selectedCategoryTitle = null;
       }
 
-      final transactions = hiveService.getTransactions();
       final periods = BudgetHistoryHelper.buildHistory(
         budgets: allBudgets,
         transactions: transactions,
@@ -127,12 +161,16 @@ class BudgetHistoryCubit extends Cubit<BudgetHistoryState> {
           periods: periods,
           summary: summary,
           transactions: transactions,
-          currency: _readCurrency(),
+          currency: currency,
           hasAnyBudgets: allBudgets.isNotEmpty,
         ),
       );
     } catch (_) {
-      emit(BudgetHistoryFailure('Failed to load budget history. Please try again.'));
+      if (!isClosed) {
+        emit(
+          BudgetHistoryFailure('Failed to load budget history. Please try again.'),
+        );
+      }
     }
   }
 

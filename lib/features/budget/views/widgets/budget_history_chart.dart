@@ -67,7 +67,9 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
                   chartPeriods: chartPeriods,
                   currency: widget.currency,
                   onTouchIndexChanged: (index) {
-                    setState(() => _touchedGroupIndex = index);
+                    if (_touchedGroupIndex != index) {
+                      setState(() => _touchedGroupIndex = index);
+                    }
                   },
                 ),
                 titlesData: BudgetHistoryChartHelper.buildTitlesData(
@@ -78,7 +80,7 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
                 gridData: FlGridData(
                   show: true,
                   drawVerticalLine: false,
-                  horizontalInterval: (maxY / 4).clamp(50, 10000).toDouble(),
+                  horizontalInterval: max(maxY / 4, 1.0),
                   getDrawingHorizontalLine: (_) => const FlLine(
                     color: Colors.white10,
                     strokeWidth: 1,

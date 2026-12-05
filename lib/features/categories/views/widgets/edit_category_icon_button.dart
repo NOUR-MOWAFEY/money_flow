@@ -17,6 +17,7 @@ class EditCategoryIconButton extends StatelessWidget {
     final editCubit = context.read<EditCategoryCubit>();
 
     return BlocBuilder<EditCategoryCubit, EditCategoryState>(
+      buildWhen: (prev, curr) => prev.selectedIcon != curr.selectedIcon,
       builder: (context, state) {
         return NewCategoryIconButton(
           icon: state.selectedIcon?.icon,

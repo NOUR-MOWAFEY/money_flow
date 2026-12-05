@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 
 class BudgetHistoryProgressBar extends StatelessWidget {
   const BudgetHistoryProgressBar({
@@ -14,27 +15,10 @@ class BudgetHistoryProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          height: height,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Colors.white10,
-            borderRadius: BorderRadius.circular(6),
-          ),
-        ),
-        FractionallySizedBox(
-          widthFactor: progress,
-          child: Container(
-            height: height,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(6),
-            ),
-          ),
-        ),
-      ],
+    return CustomProgressBar(
+      progress: progress,
+      color: color,
+      height: height,
     );
   }
 }

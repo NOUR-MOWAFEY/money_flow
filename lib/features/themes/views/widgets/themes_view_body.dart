@@ -21,23 +21,31 @@ class ThemesViewBody extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: AppDimensions.viewPadding,
           ),
-          child: ListView(
-            children: [
-              const SizedBox(height: AppDimensions.topSpace),
-              ThemePreviewCard(state: state),
-              const SizedBox(height: AppDimensions.sectionsSpacing),
-              const CustomText(
-                'Primary Color',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.topSpace),
               ),
-              const SizedBox(height: 12),
+              SliverToBoxAdapter(child: ThemePreviewCard(state: state)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.sectionsSpacing),
+              ),
+              const SliverToBoxAdapter(
+                child: CustomText(
+                  'Primary Color',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
               ThemeColorGrid(
                 selectedColor: state.primaryColor,
                 onColorSelected: cubit.selectColor,
               ),
-              const SizedBox(height: 12),
-              CustomThemeColorTile(state: state),
-              const SizedBox(height: AppDimensions.viewBottomSpace),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+              SliverToBoxAdapter(child: CustomThemeColorTile(state: state)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.viewBottomSpace),
+              ),
             ],
           ),
         );

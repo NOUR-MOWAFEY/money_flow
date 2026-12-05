@@ -10,16 +10,20 @@ class TransactionsList extends StatelessWidget {
     super.key,
     required this.transactions,
     required this.findCategory,
-    this.maxItems = 20,
+    this.isEnvironmentActive,
+    this.maxItems = 10,
   });
 
   final List<TransactionModel> transactions;
   final CategoryModel Function(String title, bool isExpense) findCategory;
+  final bool Function(TransactionModel transaction)? isEnvironmentActive;
   final int maxItems;
 
   @override
   Widget build(BuildContext context) {
-    final displayedTransactions = transactions.take(maxItems).toList();
+    final itemCount = transactions.length < maxItems
+        ? transactions.length
+        : maxItems;
     return MultiSliver(
       children: [
         const SliverToBoxAdapter(child: TransactionsListHeader()),
@@ -27,15 +31,16 @@ class TransactionsList extends StatelessWidget {
         SliverPadding(
           padding: const EdgeInsets.symmetric(horizontal: 10),
           sliver: SliverList.builder(
-            itemCount: displayedTransactions.length,
+            itemCount: itemCount,
             itemBuilder: (context, index) {
-              final transaction = displayedTransactions[index];
+              final transaction = transactions[index];
               return TransactionTile(
                 transactionModel: transaction,
                 category: findCategory(
                   transaction.title,
                   transaction.isExpense,
                 ),
+                isEnvironmentActive: isEnvironmentActive?.call(transaction),
                 index: index,
               );
             },

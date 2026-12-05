@@ -10,7 +10,7 @@ class ReportsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ReportsCubit(HiveService())..loadReports(),
+      create: (context) => ReportsCubit(HiveService()),
       child: const Scaffold(body: SafeArea(child: ReportsViewBody())),
     );
   }

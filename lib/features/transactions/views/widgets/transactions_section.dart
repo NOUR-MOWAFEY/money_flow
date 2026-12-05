@@ -31,6 +31,7 @@ class TransactionsSection extends StatelessWidget {
                     : TransactionsList(
                         transactions: state.transactions,
                         findCategory: state.findCategory,
+                        isEnvironmentActive: state.isTransactionEnvironmentActive,
                       );
               } else if (state is TransactionsFailure) {
                 return TransactionsFailureBody(message: state.message);

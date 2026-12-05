@@ -96,9 +96,12 @@ class _CustomBarChartState extends State<CustomBarChart> {
         },
       ),
       touchCallback: (event, response) {
-        setState(() {
-          touchedIndex = response?.spot?.touchedBarGroupIndex ?? -1;
-        });
+        final nextIndex = response?.spot?.touchedBarGroupIndex ?? -1;
+        if (touchedIndex != nextIndex) {
+          setState(() {
+            touchedIndex = nextIndex;
+          });
+        }
       },
     );
   }

@@ -12,14 +12,12 @@ class EnvironmentDetailsLoading extends EnvironmentDetailsState {}
 class EnvironmentDetailsSuccess extends EnvironmentDetailsState {
   final EnvironmentModel environment;
   final List<EnvironmentExpenseModel> expenses;
+  final double totalSpent;
 
   EnvironmentDetailsSuccess({
     required this.environment,
     required this.expenses,
-  });
-
-  double get totalSpent =>
-      expenses.fold(0.0, (sum, e) => sum + e.amount);
+  }) : totalSpent = expenses.fold(0.0, (sum, e) => sum + e.amount);
 }
 
 class EnvironmentDetailsFailure extends EnvironmentDetailsState {

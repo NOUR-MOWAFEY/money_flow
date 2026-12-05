@@ -18,6 +18,12 @@ class EnvironmentStorageService {
   Box<EnvironmentExpenseModel> get _expenseBox =>
       Hive.box<EnvironmentExpenseModel>(expensesBoxName);
 
+  /// Number of stored environments without copying or sorting.
+  int get environmentCount => _envBox.length;
+
+  /// Retrieves all environments without sorting.
+  List<EnvironmentModel> getEnvironmentsUnsorted() => _envBox.values.toList();
+
   /// Retrieves all environments sorted with active first, then by creation date.
   List<EnvironmentModel> getEnvironments() {
     final list = _envBox.values.toList();
@@ -30,13 +36,14 @@ class EnvironmentStorageService {
     return list;
   }
 
-  /// Retrieves a specific environment by its id.
+  /// Retrieves a specific environment by its id in O(1) when keyed by id.
   EnvironmentModel? getEnvironment(String id) {
-    try {
-      return _envBox.values.firstWhere((e) => e.id == id);
-    } catch (_) {
-      return null;
+    final direct = _envBox.get(id);
+    if (direct != null) return direct;
+    for (final env in _envBox.values) {
+      if (env.id == id) return env;
     }
+    return null;
   }
 
   /// Stream of changes to the environments box.
@@ -102,14 +109,14 @@ class EnvironmentStorageService {
     String id, {
     bool deleteTransactions = false,
   }) async {
-    // Delete associated expenses
+    // Delete associated expenses in a single batch
     final expensesToDelete = _expenseBox.values
         .where((exp) => exp.environmentId == id)
         .map((exp) => exp.key)
         .toList();
 
-    for (final key in expensesToDelete) {
-      await _expenseBox.delete(key);
+    if (expensesToDelete.isNotEmpty) {
+      await _expenseBox.deleteAll(expensesToDelete);
     }
 
     if (deleteTransactions) {

@@ -59,6 +59,7 @@ class BudgetCubit extends Cubit<BudgetState> {
   }
 
   void _reload([BudgetPeriod? period]) {
+    if (isClosed) return;
     try {
       final budgets = hiveService.getBudgets(period);
       final transactions = hiveService.getTransactions();
@@ -70,7 +71,9 @@ class BudgetCubit extends Cubit<BudgetState> {
 
       emit(BudgetSuccess(items, period));
     } catch (_) {
-      emit(BudgetFailure('Failed to load budgets, Please try again'));
+      if (!isClosed) {
+        emit(BudgetFailure('Failed to load budgets, Please try again'));
+      }
     }
   }
 

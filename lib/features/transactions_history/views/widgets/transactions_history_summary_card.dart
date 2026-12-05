@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
 
-class TransactionsHistorySummaryCard extends StatelessWidget {
+class TransactionsHistorySummaryCard extends StatefulWidget {
   const TransactionsHistorySummaryCard({
     super.key,
     required this.totalCount,
@@ -19,9 +20,24 @@ class TransactionsHistorySummaryCard extends StatelessWidget {
   final double netBalance;
 
   @override
+  State<TransactionsHistorySummaryCard> createState() =>
+      _TransactionsHistorySummaryCardState();
+}
+
+class _TransactionsHistorySummaryCardState
+    extends State<TransactionsHistorySummaryCard> {
+  late final Stream<BoxEvent> _userStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _userStream = HiveService.watchUserModel();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: HiveService.watchUserModel(),
+    return StreamBuilder<BoxEvent>(
+      stream: _userStream,
       builder: (context, _) {
         final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
 
@@ -39,7 +55,7 @@ class TransactionsHistorySummaryCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomText(
-                    '$totalCount ${totalCount == 1 ? 'transaction' : 'transactions'} found',
+                    '${widget.totalCount} ${widget.totalCount == 1 ? 'transaction' : 'transactions'} found',
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -53,11 +69,13 @@ class TransactionsHistorySummaryCard extends StatelessWidget {
                         style: TextStyle(fontSize: 12, color: Colors.white54),
                       ),
                       CustomText(
-                        '${netBalance >= 0 ? '+' : '-'}$currency ${netBalance.abs().toStringAsFixed(2)}',
+                        '${widget.netBalance >= 0 ? '+' : '-'}$currency ${widget.netBalance.abs().toStringAsFixed(2)}',
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
-                          color: netBalance >= 0 ? Colors.green : Colors.red,
+                          color: widget.netBalance >= 0
+                              ? Colors.green
+                              : Colors.red,
                         ),
                       ),
                     ],
@@ -72,7 +90,7 @@ class TransactionsHistorySummaryCard extends StatelessWidget {
                   Expanded(
                     child: StatMetricItem(
                       label: 'Income',
-                      value: '+$currency ${totalIncome.toStringAsFixed(2)}',
+                      value: '+$currency ${widget.totalIncome.toStringAsFixed(2)}',
                       color: Colors.green,
                       icon: Icons.arrow_downward_rounded,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -82,7 +100,7 @@ class TransactionsHistorySummaryCard extends StatelessWidget {
                   Expanded(
                     child: StatMetricItem(
                       label: 'Expenses',
-                      value: '-$currency ${totalExpense.toStringAsFixed(2)}',
+                      value: '-$currency ${widget.totalExpense.toStringAsFixed(2)}',
                       color: Colors.red,
                       icon: Icons.arrow_upward_rounded,
                       padding: const EdgeInsets.symmetric(horizontal: 8),

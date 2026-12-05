@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
@@ -9,10 +10,12 @@ class BudgetLimitTile extends StatelessWidget {
   const BudgetLimitTile({
     super.key,
     required this.item,
+    this.currency,
     this.onTap,
   });
 
   final BudgetLimitItem item;
+  final String? currency;
   final VoidCallback? onTap;
 
   @override
@@ -35,13 +38,19 @@ class BudgetLimitTile extends StatelessWidget {
                   spent: item.spent,
                   limit: item.limit,
                   period: item.period,
+                  currency: currency,
                 ),
               ),
               _PercentageBadge(percentage: item.percentage, color: color),
             ],
           ),
           const SizedBox(height: 10),
-          _ProgressBar(progress: item.progress, color: color),
+          CustomProgressBar(
+            progress: item.progress,
+            color: color,
+            height: 8,
+            showShadow: true,
+          ),
         ],
       ),
     );
@@ -74,16 +83,19 @@ class _CategoryInfo extends StatelessWidget {
     required this.spent,
     required this.limit,
     required this.period,
+    this.currency,
   });
 
   final String title;
   final double spent;
   final double limit;
   final BudgetPeriod period;
+  final String? currency;
 
   @override
   Widget build(BuildContext context) {
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final effectiveCurrency =
+        currency ?? (HiveService.getUserModel()?.defaultCurrency ?? 'EGP');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -97,7 +109,7 @@ class _CategoryInfo extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         CustomText(
-          '$currency ${spent.toStringAsFixed(0)} / ${limit.toStringAsFixed(0)} • ${period.title}',
+          '$effectiveCurrency ${spent.toStringAsFixed(0)} / ${limit.toStringAsFixed(0)} • ${period.title}',
           style: const TextStyle(
             fontSize: 12,
             color: Colors.white60,
@@ -131,46 +143,6 @@ class _PercentageBadge extends StatelessWidget {
           color: color,
         ),
       ),
-    );
-  }
-}
-
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.progress, required this.color});
-
-  final double progress;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          height: 8,
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: Colors.white10,
-            borderRadius: BorderRadius.circular(6),
-          ),
-        ),
-        FractionallySizedBox(
-          widthFactor: progress,
-          child: Container(
-            height: 8,
-            decoration: BoxDecoration(
-              color: color,
-              borderRadius: BorderRadius.circular(6),
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.3),
-                  blurRadius: 4,
-                  offset: const Offset(0, 1),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

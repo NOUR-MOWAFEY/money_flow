@@ -29,6 +29,10 @@ class CategoryNetsCubit extends Cubit<CategoryNetsState> {
   StreamSubscription? _userSubscription;
   ReportPeriod _selectedPeriod;
   CategoryNetFilter _filter = CategoryNetFilter.all;
+  List<CategoryNetItem>? _cachedAllItems;
+  double _cachedTotalNetIncome = 0;
+  double _cachedTotalNetExpense = 0;
+  String _cachedCurrency = 'EGP';
 
   ReportPeriod get selectedPeriod => _selectedPeriod;
   CategoryNetFilter get filter => _filter;
@@ -43,37 +47,53 @@ class CategoryNetsCubit extends Cubit<CategoryNetsState> {
   void changeFilter(CategoryNetFilter filter) {
     if (_filter == filter) return;
     _filter = filter;
-    _reload();
+    final cached = _cachedAllItems;
+    if (cached == null) {
+      _reload();
+      return;
+    }
+    _emitFiltered(cached);
   }
 
   void _reload() {
+    if (isClosed) return;
     try {
       final allItems = ReportsCategoryNetHelper.build(
-        hiveService.getTransactions(),
+        hiveService.getTransactionsUnsorted(),
         _selectedPeriod,
         customCategories: hiveService.getCategories(),
-        environments: hiveService.getEnvironments(),
+        environments: hiveService.getEnvironmentsUnsorted(),
       );
-      final filteredItems = ReportsCategoryNetHelper.filterItems(
-        allItems,
-        _filter,
-      );
-      final currency =
+      _cachedAllItems = allItems;
+      _cachedTotalNetIncome = ReportsCategoryNetHelper.sumNetIncome(allItems);
+      _cachedTotalNetExpense = ReportsCategoryNetHelper.sumNetExpense(allItems);
+      _cachedCurrency =
           hiveService.userStorage.currentUser?.defaultCurrency ?? 'EGP';
 
-      emit(
-        CategoryNetsSuccess(
-          selectedPeriod: _selectedPeriod,
-          filter: _filter,
-          items: filteredItems,
-          totalNetIncome: ReportsCategoryNetHelper.sumNetIncome(allItems),
-          totalNetExpense: ReportsCategoryNetHelper.sumNetExpense(allItems),
-          currency: currency,
-        ),
-      );
+      _emitFiltered(allItems);
     } catch (_) {
-      emit(CategoryNetsFailure('Failed to load category nets'));
+      if (!isClosed) {
+        emit(CategoryNetsFailure('Failed to load category nets'));
+      }
     }
+  }
+
+  void _emitFiltered(List<CategoryNetItem> allItems) {
+    if (isClosed) return;
+    final filteredItems = ReportsCategoryNetHelper.filterItems(
+      allItems,
+      _filter,
+    );
+    emit(
+      CategoryNetsSuccess(
+        selectedPeriod: _selectedPeriod,
+        filter: _filter,
+        items: filteredItems,
+        totalNetIncome: _cachedTotalNetIncome,
+        totalNetExpense: _cachedTotalNetExpense,
+        currency: _cachedCurrency,
+      ),
+    );
   }
 
   @override

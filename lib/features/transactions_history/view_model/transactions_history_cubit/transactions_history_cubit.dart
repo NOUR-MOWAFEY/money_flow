@@ -35,6 +35,8 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
   StreamSubscription? _transactionsSubscription;
   StreamSubscription? _environmentsSubscription;
   TransactionHistoryFilter _filter = TransactionHistoryFilter.initial;
+  List<TransactionModel>? _cachedTransactions;
+  List<CategoryModel>? _cachedCategories;
 
   TransactionHistoryFilter get currentFilter => _filter;
 
@@ -45,12 +47,12 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
 
   void updateSearchQuery(String query) {
     _filter = _filter.copyWith(searchQuery: query);
-    _reload();
+    _applyFilterAndEmit();
   }
 
   void updateTypeFilter(TransactionTypeFilter type) {
     _filter = _filter.copyWith(typeFilter: type);
-    _reload();
+    _applyFilterAndEmit();
   }
 
   void updateDateFilter(
@@ -62,7 +64,7 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
       customDateRange: customRange,
       clearCustomDateRange: customRange == null,
     );
-    _reload();
+    _applyFilterAndEmit();
   }
 
   void updateCategoryFilter(String? categoryTitle) {
@@ -70,17 +72,17 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
       categoryFilter: categoryTitle,
       clearCategoryFilter: categoryTitle == null,
     );
-    _reload();
+    _applyFilterAndEmit();
   }
 
   void updateSortOption(TransactionSortOption sortOption) {
     _filter = _filter.copyWith(sortOption: sortOption);
-    _reload();
+    _applyFilterAndEmit();
   }
 
   void resetFilters() {
     _filter = TransactionHistoryFilter.initial;
-    _reload();
+    _applyFilterAndEmit();
   }
 
   Future<void> deleteTransaction(TransactionModel transaction) async {
@@ -94,24 +96,57 @@ class TransactionsHistoryCubit extends Cubit<TransactionsHistoryState> {
     }
     try {
       await hiveService.deleteTransaction(transaction);
+      if (isClosed) return;
       _reload();
     } catch (_) {
-      emit(
-        TransactionsHistoryFailure(
-          'Failed to delete transaction. Please try again.',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          TransactionsHistoryFailure(
+            'Failed to delete transaction. Please try again.',
+          ),
+        );
+      }
     }
   }
 
   void _reload() {
     if (isClosed) return;
     try {
-      final allTransactions = hiveService.getTransactions();
-      final allCategories = _buildAllCategories();
+      _cachedTransactions = hiveService.getTransactions();
+      _cachedCategories = _buildAllCategories();
+      _applyFilterAndEmit();
+    } catch (_) {
+      emit(
+        TransactionsHistoryFailure(
+          'Failed to load transactions history. Please try again.',
+        ),
+      );
+    }
+  }
+
+  void _applyFilterAndEmit() {
+    if (isClosed) return;
+    final allTransactions = _cachedTransactions;
+    final allCategories = _cachedCategories;
+    if (allTransactions == null || allCategories == null) {
+      _reload();
+      return;
+    }
+    try {
+      final normalizedQuery = _filter.searchQuery.trim().toLowerCase();
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
 
       final List<TransactionModel> filtered = _filter.isFiltered
-          ? allTransactions.where(_filter.matches).toList()
+          ? allTransactions
+                .where(
+                  (tx) => _filter.matches(
+                    tx,
+                    normalizedQuery: normalizedQuery,
+                    todayOverride: today,
+                  ),
+                )
+                .toList()
           : List<TransactionModel>.of(allTransactions);
 
       if (!_isSorted(filtered, _filter.sortOption)) {

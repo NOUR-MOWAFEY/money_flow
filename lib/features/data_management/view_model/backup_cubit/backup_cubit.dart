@@ -58,6 +58,7 @@ class BackupCubit extends Cubit<BackupState> {
     try {
       final outputPath =
           await backupService.saveBackupToDevice(state.selectedTypes);
+      if (isClosed) return;
       if (outputPath != null) {
         emit(BackupSaveSuccess(
           selectedTypes: state.selectedTypes,
@@ -67,10 +68,12 @@ class BackupCubit extends Cubit<BackupState> {
         emit(BackupSelectionChanged(selectedTypes: state.selectedTypes));
       }
     } catch (e) {
-      emit(BackupExportFailure(
-        selectedTypes: state.selectedTypes,
-        errorMessage: e.toString(),
-      ));
+      if (!isClosed) {
+        emit(BackupExportFailure(
+          selectedTypes: state.selectedTypes,
+          errorMessage: e.toString(),
+        ));
+      }
     }
   }
 
@@ -88,15 +91,18 @@ class BackupCubit extends Cubit<BackupState> {
     try {
       final file = await backupService.createBackupFile(state.selectedTypes);
       await backupService.shareBackup(state.selectedTypes);
+      if (isClosed) return;
       emit(BackupExportSuccess(
         selectedTypes: state.selectedTypes,
         filePath: file.path,
       ));
     } catch (e) {
-      emit(BackupExportFailure(
-        selectedTypes: state.selectedTypes,
-        errorMessage: e.toString(),
-      ));
+      if (!isClosed) {
+        emit(BackupExportFailure(
+          selectedTypes: state.selectedTypes,
+          errorMessage: e.toString(),
+        ));
+      }
     }
   }
 

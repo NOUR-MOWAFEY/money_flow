@@ -25,54 +25,71 @@ class CategoryNetsViewBody extends StatelessWidget {
           padding: const EdgeInsets.symmetric(
             horizontal: AppDimensions.viewPadding,
           ),
-          child: ListView(
-            children: [
-              const SizedBox(height: 12),
-              Center(
-                child: ReportsAnimatedToggle(
-                  selectedPeriod: cubit.selectedPeriod,
-                  onChange: cubit.changePeriod,
+          child: CustomScrollView(
+            slivers: [
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+              SliverToBoxAdapter(
+                child: Center(
+                  child: ReportsAnimatedToggle(
+                    selectedPeriod: cubit.selectedPeriod,
+                    onChange: cubit.changePeriod,
+                  ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SliverToBoxAdapter(child: SizedBox(height: 20)),
               if (state is CategoryNetsSuccess) ...[
-                CategoryNetsSummaryBar(
-                  totalNetIncome: state.totalNetIncome,
-                  totalNetExpense: state.totalNetExpense,
-                  currency: state.currency,
+                SliverToBoxAdapter(
+                  child: CategoryNetsSummaryBar(
+                    totalNetIncome: state.totalNetIncome,
+                    totalNetExpense: state.totalNetExpense,
+                    currency: state.currency,
+                  ),
                 ),
-                const SizedBox(height: 16),
-                CategoryNetsFilterChips(selectedFilter: state.filter),
-                const SizedBox(height: 16),
+                const SliverToBoxAdapter(child: SizedBox(height: 16)),
+                SliverToBoxAdapter(
+                  child: CategoryNetsFilterChips(selectedFilter: state.filter),
+                ),
+                const SliverToBoxAdapter(child: SizedBox(height: 16)),
                 if (state.items.isEmpty)
-                  const ReportsCard(
-                    child: Center(
-                      child: CustomText(
-                        'No categories found for this filter',
-                        color: Colors.white54,
-                        style: TextStyle(fontSize: 14),
+                  const SliverToBoxAdapter(
+                    child: ReportsCard(
+                      child: Center(
+                        child: CustomText(
+                          'No categories found for this filter',
+                          color: Colors.white54,
+                          style: TextStyle(fontSize: 14),
+                        ),
                       ),
                     ),
                   )
                 else
-                  ReportsCard(
-                    child: ListView.separated(
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemCount: state.items.length,
-                      separatorBuilder: (_, _) =>
-                          const Divider(height: 22, color: AppColors.divider),
-                      itemBuilder: (_, index) => CategoryNetTile(
-                        item: state.items[index],
-                        currency: state.currency,
+                  DecoratedSliver(
+                    decoration: BoxDecoration(
+                      color: AppColors.black1,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    sliver: SliverPadding(
+                      padding: const EdgeInsets.all(20),
+                      sliver: SliverList.separated(
+                        itemCount: state.items.length,
+                        separatorBuilder: (_, _) =>
+                            const Divider(height: 22, color: AppColors.divider),
+                        itemBuilder: (_, index) => CategoryNetTile(
+                          item: state.items[index],
+                          currency: state.currency,
+                        ),
                       ),
                     ),
                   ),
               ] else if (state is CategoryNetsFailure)
-                ReportsFailureBody(message: state.message)
+                SliverToBoxAdapter(
+                  child: ReportsFailureBody(message: state.message),
+                )
               else
-                const ReportsLoadingBody(),
-              const SizedBox(height: AppDimensions.viewBottomSpace),
+                const SliverToBoxAdapter(child: ReportsLoadingBody()),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.viewBottomSpace),
+              ),
             ],
           ),
         );

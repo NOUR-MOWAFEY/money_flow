@@ -3,6 +3,7 @@ import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/environments/views/widgets/environment_card.dart';
+import 'package:sliver_tools/sliver_tools.dart';
 
 class ActiveEnvironmentsList extends StatelessWidget {
   const ActiveEnvironmentsList({
@@ -18,29 +19,32 @@ class ActiveEnvironmentsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return MultiSliver(
       children: [
-        const CustomText(
-          'Active Environments',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.bold,
-            color: AppColors.text,
+        const SliverToBoxAdapter(
+          child: CustomText(
+            'Active Environments',
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+              color: AppColors.text,
+            ),
           ),
         ),
-        const SizedBox(height: 12),
-        ...activeEnvironments.map(
-          (env) => Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: EnvironmentCard(
+        const SliverToBoxAdapter(child: SizedBox(height: 12)),
+        SliverList.separated(
+          itemCount: activeEnvironments.length,
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
+          itemBuilder: (context, index) {
+            final env = activeEnvironments[index];
+            return EnvironmentCard(
               environment: env,
               onTap: () => onTapEnvironment(env.id),
               onLongPress: onLongPressEnvironment != null
                   ? () => onLongPressEnvironment!(env)
                   : null,
-            ),
-          ),
+            );
+          },
         ),
       ],
     );

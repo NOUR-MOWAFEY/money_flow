@@ -8,6 +8,7 @@ import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/recurring_processor_service.dart';
 import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 part 'transactions_state.dart';
@@ -38,7 +39,13 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     if (isClosed) return;
     try {
       final transactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
+      emit(
+        TransactionsSuccess(
+          transactions,
+          _buildAllCategories(),
+          environments: hiveService.getEnvironmentsUnsorted(),
+        ),
+      );
     } catch (e) {
       emit(
         TransactionsFailure('Failed to load transactions, Please try again'),
@@ -51,13 +58,25 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     try {
       // Emit cached in-memory Hive data immediately so the first frame renders without a loading flash.
       final initialTransactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(initialTransactions, _buildAllCategories()));
+      emit(
+        TransactionsSuccess(
+          initialTransactions,
+          _buildAllCategories(),
+          environments: hiveService.getEnvironmentsUnsorted(),
+        ),
+      );
 
       final generatedCount = await RecurringProcessorService.instance
           .processDueRecurringTransactions(hiveService);
       if (generatedCount > 0 && !isClosed) {
         final updatedTransactions = hiveService.getTransactions();
-        emit(TransactionsSuccess(updatedTransactions, _buildAllCategories()));
+        emit(
+          TransactionsSuccess(
+            updatedTransactions,
+            _buildAllCategories(),
+            environments: hiveService.getEnvironmentsUnsorted(),
+          ),
+        );
       }
     } catch (e) {
       if (!isClosed) {
@@ -70,16 +89,16 @@ class TransactionsCubit extends Cubit<TransactionsState> {
 
   // add transaction
   Future<void> addTransaction(TransactionModel transaction) async {
-    emit(TransactionsLoading());
     try {
       await hiveService.addTransaction(transaction);
-      final transactions = hiveService.getTransactions();
-
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
-      log('Done');
-      log(transactions.toString());
+      if (isClosed) return;
+      _reload();
     } catch (e) {
-      emit(TransactionsFailure('Failed to add transaction, Please try again'));
+      if (!isClosed) {
+        emit(
+          TransactionsFailure('Failed to add transaction, Please try again'),
+        );
+      }
     }
   }
 
@@ -93,15 +112,18 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       );
       return;
     }
-    emit(TransactionsLoading());
     try {
       await hiveService.deleteTransaction(transaction);
-      final transactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
+      if (isClosed) return;
+      _reload();
     } catch (e) {
-      emit(
-        TransactionsFailure('Failed to delete transaction, Please try again'),
-      );
+      if (!isClosed) {
+        emit(
+          TransactionsFailure(
+            'Failed to delete transaction, Please try again',
+          ),
+        );
+      }
     }
   }
 
@@ -121,7 +143,6 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       );
       return;
     }
-    emit(TransactionsLoading());
     try {
       await hiveService.editTransaction(
         transaction,
@@ -130,27 +151,32 @@ class TransactionsCubit extends Cubit<TransactionsState> {
         isExpense: isExpense,
         date: date,
       );
-      final transactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
+      if (isClosed) return;
+      _reload();
     } catch (e) {
       log(e.toString());
-      emit(TransactionsFailure('Failed to edit transaction, Please try again'));
+      if (!isClosed) {
+        emit(
+          TransactionsFailure('Failed to edit transaction, Please try again'),
+        );
+      }
     }
   }
 
   // clear transactions
   Future<void> clearTransactions() async {
-    emit(TransactionsLoading());
     try {
       await hiveService.reset();
-      final transactions = hiveService.getTransactions();
-      emit(TransactionsSuccess(transactions, _buildAllCategories()));
+      if (isClosed) return;
+      _reload();
     } catch (e) {
-      emit(
-        TransactionsFailure(
-          'Failed to delete all transactions, Please try again',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          TransactionsFailure(
+            'Failed to delete all transactions, Please try again',
+          ),
+        );
+      }
     }
   }
 

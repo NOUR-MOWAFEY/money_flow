@@ -47,6 +47,14 @@ class HomeViewAppBar extends StatelessWidget {
               ),
 
               BlocBuilder<TransactionsCubit, TransactionsState>(
+                buildWhen: (prev, curr) {
+                  if (prev.runtimeType != curr.runtimeType) return true;
+                  if (prev is TransactionsSuccess &&
+                      curr is TransactionsSuccess) {
+                    return prev.balance != curr.balance;
+                  }
+                  return false;
+                },
                 builder: (context, state) {
                   if (state is TransactionsSuccess) {
                     return CurrentBalanceText(balance: state.balance);

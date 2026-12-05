@@ -29,10 +29,14 @@ class TransactionHistoryFilter {
         sortOption != TransactionSortOption.dateDesc;
   }
 
-  bool matches(TransactionModel transaction) {
+  bool matches(
+    TransactionModel transaction, {
+    String? normalizedQuery,
+    DateTime? todayOverride,
+  }) {
     // 1. Search Query
-    if (searchQuery.trim().isNotEmpty) {
-      final query = searchQuery.trim().toLowerCase();
+    final query = normalizedQuery ?? searchQuery.trim().toLowerCase();
+    if (query.isNotEmpty) {
       final titleMatches = transaction.title.toLowerCase().contains(query);
       final amountMatches = transaction.amount.toString().contains(query);
       if (!titleMatches && !amountMatches) return false;
@@ -53,7 +57,11 @@ class TransactionHistoryFilter {
     }
 
     // 4. Date Filter
-    if (!dateFilter.matches(transaction.date, customRange: customDateRange)) {
+    if (!dateFilter.matches(
+      transaction.date,
+      customRange: customDateRange,
+      todayOverride: todayOverride,
+    )) {
       return false;
     }
 

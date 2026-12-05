@@ -51,26 +51,44 @@ class EnvironmentsViewBody extends StatelessWidget {
           final activeEnvironments =
               state.environments.where((e) => !e.isClosed).toList();
 
-          return ListView(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.viewPadding,
-              vertical: 16,
-            ),
-            children: [
-              EnvironmentsSummaryCard(
-                totalBalance: state.totalIsolatedBalance,
-                activeCount: state.activeCount,
-              ),
-              const SizedBox(height: 20),
-              if (activeEnvironments.isEmpty)
-                const NoActiveEnvironmentsCard()
-              else
-                ActiveEnvironmentsList(
-                  activeEnvironments: activeEnvironments,
-                  onTapEnvironment: (id) => _openDetails(context, id),
-                  onLongPressEnvironment: (env) => _openEdit(context, env),
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppDimensions.viewPadding,
+                  16,
+                  AppDimensions.viewPadding,
+                  0,
                 ),
-              const SizedBox(height: 80),
+                sliver: SliverToBoxAdapter(
+                  child: EnvironmentsSummaryCard(
+                    totalBalance: state.totalIsolatedBalance,
+                    activeCount: state.activeCount,
+                  ),
+                ),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 20)),
+              if (activeEnvironments.isEmpty)
+                const SliverPadding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppDimensions.viewPadding,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: NoActiveEnvironmentsCard(),
+                  ),
+                )
+              else
+                SliverPadding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.viewPadding,
+                  ),
+                  sliver: ActiveEnvironmentsList(
+                    activeEnvironments: activeEnvironments,
+                    onTapEnvironment: (id) => _openDetails(context, id),
+                    onLongPressEnvironment: (env) => _openEdit(context, env),
+                  ),
+                ),
+              const SliverToBoxAdapter(child: SizedBox(height: 96)),
             ],
           );
         }

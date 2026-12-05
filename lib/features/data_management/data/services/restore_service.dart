@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:money_flow/core/services/hive_service.dart';
@@ -32,12 +33,20 @@ class RestoreService {
     if (picked == null) return null;
 
     final content = await picked.xFile.readAsString();
+    final sizeBytes = await picked.xFile.length();
 
     return PickedBackupFile(
       content: content,
       fileName: picked.name,
-      sizeBytes: picked.lengthSync(),
+      sizeBytes: sizeBytes,
     );
+  }
+
+  Future<BackupDataPayload> parseBackupJsonAsync(
+    String jsonString, {
+    String? fileName,
+  }) {
+    return Isolate.run(() => parseBackupJson(jsonString, fileName: fileName));
   }
 
   BackupDataPayload parseBackupJson(String jsonString, {String? fileName}) {
@@ -424,7 +433,7 @@ class RestoreService {
   }) async {
     if (imageBase64 != null && imageBase64.isNotEmpty) {
       try {
-        final bytes = base64Decode(imageBase64);
+        final bytes = await Isolate.run(() => base64Decode(imageBase64));
         final dir = await (documentsDirectoryProvider ??
             getApplicationDocumentsDirectory)();
         final safeExt =
@@ -441,7 +450,7 @@ class RestoreService {
 
     if (existingPath != null &&
         existingPath.isNotEmpty &&
-        File(existingPath).existsSync()) {
+        await File(existingPath).exists()) {
       return existingPath;
     }
     return null;

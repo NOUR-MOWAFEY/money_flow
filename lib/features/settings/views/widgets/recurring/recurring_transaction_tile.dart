@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_switch/flutter_switch.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/utils/get_category.dart';
 import 'package:money_flow/core/utils/string_utils.dart';
+import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
@@ -93,15 +93,9 @@ class RecurringTransactionTile extends StatelessWidget {
 
                       const Spacer(),
 
-                      FlutterSwitch(
-                        height: 30,
-                        width: 58,
-                        toggleSize: 23,
-
-                        activeColor: AppColors.primary,
-
+                      CustomSwitch(
                         value: recurringTransaction.isActive,
-                        onToggle: (_) {
+                        onChanged: (_) {
                           context
                               .read<RecurringTransactionsCubit>()
                               .toggleStatus(recurringTransaction);

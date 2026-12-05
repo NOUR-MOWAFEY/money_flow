@@ -20,6 +20,7 @@ class TransactionTile extends StatelessWidget {
     this.onEdit,
     this.onTap,
     this.isSlidableEnabled = true,
+    this.isEnvironmentActive,
     this.tilePadding,
   });
 
@@ -30,10 +31,14 @@ class TransactionTile extends StatelessWidget {
   final VoidCallback? onEdit;
   final VoidCallback? onTap;
   final bool isSlidableEnabled;
+  final bool? isEnvironmentActive;
   final EdgeInsets? tilePadding;
 
+  bool get _resolvedEnvActive =>
+      isEnvironmentActive ?? transactionModel.isEnvironmentActive();
+
   void _defaultOnTap(BuildContext context) {
-    if (transactionModel.isEnvironmentActive()) {
+    if (_resolvedEnvActive) {
       showLinkedTransactionDialog(context, transactionModel);
       return;
     }
@@ -47,6 +52,7 @@ class TransactionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isEnvActive = _resolvedEnvActive;
     final effectiveOnTap =
         onTap ?? (isSlidableEnabled ? () => _defaultOnTap(context) : null);
 
@@ -76,7 +82,7 @@ class TransactionTile extends StatelessWidget {
             DateFormatter.dmy(transactionModel.date),
             style: const TextStyle(fontSize: 12),
           ),
-          if (transactionModel.isEnvironmentActive()) ...[
+          if (isEnvActive) ...[
             const SizedBox(width: 6),
             const Icon(
               Icons.lock_outline_rounded,
@@ -98,6 +104,7 @@ class TransactionTile extends StatelessWidget {
         onDelete: onDelete,
         onEdit: onEdit ?? effectiveOnTap,
         enabled: isSlidableEnabled,
+        isEnvironmentActive: isEnvActive,
         child: effectiveOnTap != null
             ? GestureDetector(onTap: effectiveOnTap, child: tile)
             : tile,

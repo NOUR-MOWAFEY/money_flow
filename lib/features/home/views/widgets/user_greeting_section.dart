@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/environments/views/environments_view.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
-import 'package:money_flow/features/home/views/widgets/user_image.dart';
 import 'package:money_flow/features/profile/views/profile_view.dart';
 
-class UserGreetingSection extends StatelessWidget {
+class UserGreetingSection extends StatefulWidget {
   const UserGreetingSection({super.key, this.onTap});
   final void Function()? onTap;
+
+  @override
+  State<UserGreetingSection> createState() => _UserGreetingSectionState();
+}
+
+class _UserGreetingSectionState extends State<UserGreetingSection> {
+  late final Stream<BoxEvent> _userStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _userStream = HiveService.watchUserModel();
+  }
 
   void _openEnvironments(BuildContext context) {
     Navigator.of(
@@ -22,8 +36,8 @@ class UserGreetingSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: HiveService.watchUserModel(),
+    return StreamBuilder<BoxEvent>(
+      stream: _userStream,
       builder: (context, _) {
         final user = HiveService.getUserModel();
         final name = (user != null && user.name.trim().isNotEmpty)
@@ -42,7 +56,7 @@ class UserGreetingSection extends StatelessWidget {
                 Expanded(
                   child: InkWell(
                     onTap:
-                        onTap ??
+                        widget.onTap ??
                         () {
                           Navigator.of(context, rootNavigator: true).push(
                             MaterialPageRoute(
@@ -55,7 +69,11 @@ class UserGreetingSection extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Row(
                         children: [
-                          const UserImage(radius: 24),
+                          UserAvatar(
+                            radius: 24,
+                            imagePath: user?.imagePath,
+                            name: name,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(

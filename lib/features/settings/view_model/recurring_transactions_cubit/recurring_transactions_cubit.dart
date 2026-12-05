@@ -21,16 +21,21 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
   StreamSubscription? _subscription;
 
   void getRecurringTransactions() {
-    emit(RecurringTransactionsLoading());
+    if (isClosed) return;
+    if (state is RecurringTransactionsInitial) {
+      emit(RecurringTransactionsLoading());
+    }
     try {
       final transactions = hiveService.getRecurringTransactions();
       emit(RecurringTransactionsLoaded(recurringTransactions: transactions));
     } catch (_) {
-      emit(
-        RecurringTransactionsFailure(
-          'Failed to load recurring transactions, Please try again',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          RecurringTransactionsFailure(
+            'Failed to load recurring transactions, Please try again',
+          ),
+        );
+      }
     }
   }
 
@@ -42,11 +47,13 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
             .processDueRecurringTransactions(hiveService);
       }
     } catch (_) {
-      emit(
-        RecurringTransactionsFailure(
-          'Failed to update status, Please try again',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          RecurringTransactionsFailure(
+            'Failed to update status, Please try again',
+          ),
+        );
+      }
     }
   }
 
@@ -54,11 +61,13 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
     try {
       await hiveService.deleteRecurringTransaction(recurring);
     } catch (_) {
-      emit(
-        RecurringTransactionsFailure(
-          'Failed to delete recurring transaction, Please try again',
-        ),
-      );
+      if (!isClosed) {
+        emit(
+          RecurringTransactionsFailure(
+            'Failed to delete recurring transaction, Please try again',
+          ),
+        );
+      }
     }
   }
 

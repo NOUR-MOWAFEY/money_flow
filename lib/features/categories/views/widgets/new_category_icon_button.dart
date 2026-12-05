@@ -68,6 +68,7 @@ class NewCategoryIconButton extends StatelessWidget {
     }
 
     return BlocBuilder<NewCategoryCubit, NewCategoryState>(
+      buildWhen: (prev, curr) => prev.selectedIcon != curr.selectedIcon,
       builder: (context, state) => Icon(
         state.selectedIcon?.icon ?? Icons.style_rounded,
         size: 28,

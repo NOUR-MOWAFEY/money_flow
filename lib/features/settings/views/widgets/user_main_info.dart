@@ -1,32 +1,40 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
-import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/profile/views/profile_view.dart';
 
-class UserMainInfo extends StatelessWidget {
+class UserMainInfo extends StatefulWidget {
   const UserMainInfo({super.key, this.image, this.name = 'User'});
   final String? image;
   final String name;
 
   @override
+  State<UserMainInfo> createState() => _UserMainInfoState();
+}
+
+class _UserMainInfoState extends State<UserMainInfo> {
+  late final Stream<BoxEvent> _userStream;
+
+  @override
+  void initState() {
+    super.initState();
+    _userStream = HiveService.watchUserModel();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return StreamBuilder(
-      stream: HiveService.watchUserModel(),
+    return StreamBuilder<BoxEvent>(
+      stream: _userStream,
       builder: (context, snapshot) {
         final user = HiveService.getUserModel();
         final displayName = (user != null && user.name.trim().isNotEmpty)
             ? user.name.trim()
-            : name;
-        final imagePath = user?.imagePath ?? image;
-        final hasValidImage =
-            imagePath != null &&
-            imagePath.isNotEmpty &&
-            File(imagePath).existsSync();
+            : widget.name;
+        final imagePath = user?.imagePath ?? widget.image;
 
         return InkWell(
           onTap: () {
@@ -44,24 +52,12 @@ class UserMainInfo extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  backgroundColor: AppColors.primary.withAlpha(80),
+                UserAvatar(
                   radius: 28,
-                  backgroundImage: hasValidImage
-                      ? FileImage(File(imagePath))
-                      : null,
-                  child: !hasValidImage
-                      ? CustomText(
-                          displayName.isNotEmpty
-                              ? displayName[0].toUpperCase()
-                              : '?',
-                          color: AppColors.primary.categoryIconColor,
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                          ),
-                        )
-                      : null,
+                  imagePath: imagePath,
+                  name: displayName,
+                  fontSize: 18,
+                  emptyFallbackChar: '?',
                 ),
                 const SizedBox(width: 16),
                 Expanded(

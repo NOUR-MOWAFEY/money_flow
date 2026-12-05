@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentBalanceProgressBar extends StatelessWidget {
@@ -22,16 +23,11 @@ class EnvironmentBalanceProgressBar extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(6),
-          child: LinearProgressIndicator(
-            value: progress,
-            minHeight: 5,
-            backgroundColor: Colors.white.withValues(alpha: 0.08),
-            valueColor: AlwaysStoppedAnimation<Color>(
-              isClosed ? Colors.white24 : envColor,
-            ),
-          ),
+        CustomProgressBar(
+          progress: progress,
+          color: isClosed ? Colors.white24 : envColor,
+          height: 5,
+          backgroundColor: Colors.white.withValues(alpha: 0.08),
         ),
         const SizedBox(height: 8),
         Row(

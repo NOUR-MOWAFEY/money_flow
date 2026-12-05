@@ -116,9 +116,12 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
         },
       ),
       touchCallback: (event, response) {
-        setState(() {
-          touchedGroupIndex = response?.spot?.touchedBarGroupIndex ?? -1;
-        });
+        final nextIndex = response?.spot?.touchedBarGroupIndex ?? -1;
+        if (touchedGroupIndex != nextIndex) {
+          setState(() {
+            touchedGroupIndex = nextIndex;
+          });
+        }
       },
     );
   }

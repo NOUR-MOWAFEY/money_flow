@@ -13,35 +13,31 @@ class AddTransactionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<TransactionsCubit, TransactionsState>(
-      builder: (context, state) {
-        return CustomButton(
-          title: 'Add',
+    return CustomButton(
+      title: 'Add',
 
-          onTap: () {
-            Validator.checkAddTransactionFields(
-              context,
-              transactionDataModel,
-              onValid: () async {
-                final transaction = TransactionModel(
-                  title: transactionDataModel.category.value!.title,
-                  amount: double.parse(
-                    transactionDataModel.amountController.text.trim(),
-                  ),
-                  date: transactionDataModel.date.value,
-                  isExpense:
-                      transactionDataModel.transactionType.value ==
-                      CategoryType.expenses,
-                );
-                await context.read<TransactionsCubit>().addTransaction(
-                  transaction,
-                );
-
-                if (!context.mounted) return;
-
-                Navigator.pop(context);
-              },
+      onTap: () {
+        Validator.checkAddTransactionFields(
+          context,
+          transactionDataModel,
+          onValid: () async {
+            final transaction = TransactionModel(
+              title: transactionDataModel.category.value!.title,
+              amount: double.parse(
+                transactionDataModel.amountController.text.trim(),
+              ),
+              date: transactionDataModel.date.value,
+              isExpense:
+                  transactionDataModel.transactionType.value ==
+                  CategoryType.expenses,
             );
+            await context.read<TransactionsCubit>().addTransaction(
+              transaction,
+            );
+
+            if (!context.mounted) return;
+
+            Navigator.pop(context);
           },
         );
       },

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
-import 'package:money_flow/core/widgets/custom_text.dart';
+import 'package:money_flow/core/widgets/custom_section_header.dart';
 
 class SettingsSection extends StatelessWidget {
   const SettingsSection({
@@ -9,6 +9,7 @@ class SettingsSection extends StatelessWidget {
     required this.child,
     this.smallTitle = false,
   });
+
   final String title;
   final Widget child;
   final bool smallTitle;
@@ -16,19 +17,12 @@ class SettingsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: .start,
-
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CustomText(
-          title,
-          style: smallTitle
-              ? const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)
-              : const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-        ),
-
+        CustomSectionHeader(title: title, isSmall: smallTitle),
         const SizedBox(height: 12),
-
         Container(
+          width: double.infinity,
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: AppColors.black1,

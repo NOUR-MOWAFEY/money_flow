@@ -30,6 +30,9 @@ class BudgetStorageService {
     await budget.delete();
   }
 
+  /// Number of stored budgets without allocating a list.
+  int get budgetCount => _box.length;
+
   /// Retrieves budgets, optionally filtered by [BudgetPeriod].
   List<BudgetModel> getBudgets([BudgetPeriod? period]) {
     if (period == null) {
@@ -64,24 +67,27 @@ class BudgetStorageService {
 
   /// Deletes any budgets matching the given category title.
   Future<void> deleteBudgetsForCategory(String categoryTitle) async {
-    final matching = _box.values
+    final keys = _box.values
         .where((budget) => budget.categoryTitle == categoryTitle)
+        .map((budget) => budget.key)
         .toList();
 
-    for (final budget in matching) {
-      await budget.delete();
+    if (keys.isNotEmpty) {
+      await _box.deleteAll(keys);
     }
   }
 
   /// Renames the category title across matching budgets.
   Future<void> renameBudgetCategory(String oldTitle, String newTitle) async {
-    final matching = _box.values
-        .where((budget) => budget.categoryTitle == oldTitle)
-        .toList();
-
-    for (final budget in matching) {
-      budget.categoryTitle = newTitle;
-      await budget.save();
+    final updates = <dynamic, BudgetModel>{};
+    for (final budget in _box.values) {
+      if (budget.categoryTitle == oldTitle) {
+        budget.categoryTitle = newTitle;
+        updates[budget.key] = budget;
+      }
+    }
+    if (updates.isNotEmpty) {
+      await _box.putAll(updates);
     }
   }
 }

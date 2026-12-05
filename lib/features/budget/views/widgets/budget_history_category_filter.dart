@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
-import 'package:money_flow/core/utils/get_category.dart';
+import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/views/widgets/history/budget_history_category_chip.dart';
+import 'package:money_flow/features/categories/data/models/category_model.dart';
 
 class BudgetHistoryCategoryFilter extends StatelessWidget {
   const BudgetHistoryCategoryFilter({
@@ -25,6 +27,12 @@ class BudgetHistoryCategoryFilter extends StatelessWidget {
       return const SizedBox.shrink();
     }
 
+    final allCategories = <CategoryModel>[
+      ...AppCategories.expenseCategories,
+      ...AppCategories.incomeCategories,
+      ...hiveService.getCategories(),
+    ];
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
@@ -37,10 +45,10 @@ class BudgetHistoryCategoryFilter extends StatelessWidget {
             onTap: () => onSelected(null),
           ),
           ...budgets.map((budget) {
-            final category = getCategory(
-              budget.categoryTitle,
-              true,
-              hiveService,
+            final category = CategoryResolver.findCategory(
+              title: budget.categoryTitle,
+              isExpense: true,
+              allCategories: allCategories,
             );
             return Padding(
               padding: const EdgeInsets.only(left: 8),

@@ -211,6 +211,11 @@ class HiveService {
   Future<void> deleteTransaction(TransactionModel transaction) =>
       transactionStorage.deleteTransaction(transaction);
 
+  int get transactionCount => transactionStorage.transactionCount;
+
+  List<TransactionModel> getTransactionsUnsorted() =>
+      transactionStorage.getTransactionsUnsorted();
+
   List<TransactionModel> getTransactions() =>
       transactionStorage.getTransactions();
 
@@ -290,6 +295,8 @@ class HiveService {
   Future<void> deleteBudget(BudgetModel budget) =>
       budgetStorage.deleteBudget(budget);
 
+  int get budgetCount => budgetStorage.budgetCount;
+
   List<BudgetModel> getBudgets([BudgetPeriod? period]) =>
       budgetStorage.getBudgets(period);
 
@@ -333,6 +340,11 @@ class HiveService {
   ) =>
       recurringStorage.deleteRecurringTransaction(recurringTransaction);
 
+  int get recurringTransactionCount => recurringStorage.recurringCount;
+
+  List<RecurringTransactionModel> getRecurringTransactionsUnsorted() =>
+      recurringStorage.getRecurringTransactionsUnsorted();
+
   List<RecurringTransactionModel> getRecurringTransactions() =>
       recurringStorage.getRecurringTransactions();
 
@@ -374,6 +386,11 @@ class HiveService {
   // ------------------------------
   //   Environments
   // ------------------------------
+
+  int get environmentCount => environmentStorage.environmentCount;
+
+  List<EnvironmentModel> getEnvironmentsUnsorted() =>
+      environmentStorage.getEnvironmentsUnsorted();
 
   List<EnvironmentModel> getEnvironments() =>
       environmentStorage.getEnvironments();

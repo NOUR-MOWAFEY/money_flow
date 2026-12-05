@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
@@ -26,16 +24,11 @@ class CustomLineChart extends StatefulWidget {
 }
 
 class _CustomLineChartState extends State<CustomLineChart> {
-  late double maxValue;
-  late double minValue;
-
   @override
   Widget build(BuildContext context) {
     if (widget.values.isEmpty) {
       return const SizedBox.shrink();
     }
-    maxValue = widget.values.reduce(max);
-    minValue = widget.values.reduce(min);
 
     return AspectRatio(
       aspectRatio: 1.5,

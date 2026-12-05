@@ -18,38 +18,42 @@ class LockViewBody extends StatelessWidget {
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimensions.viewPadding,
       ),
-      child: ListenableBuilder(
-        listenable: controller,
-        builder: (context, _) => Column(
-          children: [
-            const Spacer(flex: 3),
+      child: Column(
+        children: [
+          const Spacer(flex: 3),
 
-            const LockHeader(),
+          const LockHeader(),
 
-            const SizedBox(height: 16),
+          const SizedBox(height: 16),
 
-            LockPinDots(
-              pinLength: LockView.pinLength,
-              filledCount: controller.pin.length,
-              isError: controller.errorMessage.isNotEmpty,
-              shakeAnimation: controller.shakeAnimation,
+          ListenableBuilder(
+            listenable: controller,
+            builder: (context, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                LockPinDots(
+                  pinLength: LockView.pinLength,
+                  filledCount: controller.pin.length,
+                  isError: controller.errorMessage.isNotEmpty,
+                  shakeAnimation: controller.shakeAnimation,
+                ),
+                PinErrorMessage(message: controller.errorMessage),
+              ],
             ),
+          ),
 
-            PinErrorMessage(message: controller.errorMessage),
+          const Spacer(flex: 2),
 
-            const Spacer(flex: 2),
+          LockKeypad(
+            biometricEnabled: controller.biometricEnabled,
+            onDigit: controller.onDigit,
+            onBackspace: controller.onBackspace,
+            onClear: controller.onClear,
+            onBiometric: controller.tryBiometric,
+          ),
 
-            LockKeypad(
-              biometricEnabled: controller.biometricEnabled,
-              onDigit: controller.onDigit,
-              onBackspace: controller.onBackspace,
-              onClear: controller.onClear,
-              onBiometric: controller.tryBiometric,
-            ),
-
-            const Spacer(flex: 2),
-          ],
-        ),
+          const Spacer(flex: 2),
+        ],
       ),
     );
   }
