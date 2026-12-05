@@ -60,79 +60,74 @@ class ExportOptionsBottomSheet extends StatelessWidget {
             const SizedBox(height: 20),
             const CustomText(
               'Export Backup',
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             CustomText(
               'Choose how you want to export your backup JSON file',
+              color: AppColors.text.withAlpha(150),
               style: TextStyle(
                 fontSize: 13,
                 color: AppColors.text.withAlpha(150),
               ),
             ),
             const SizedBox(height: 20),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(40),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  Icons.save_alt_rounded,
-                  color: AppColors.primary,
-                  size: 22,
-                ),
-              ),
-              title: const CustomText(
-                'Save to Device',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-              ),
-              subtitle: CustomText(
-                'Select a folder on your device to save the file',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.text.withAlpha(140),
-                ),
-              ),
+            _ExportOptionTile(
+              icon: Icons.save_alt_rounded,
+              title: 'Save to Device',
+              subtitle: 'Select a folder on your device to save the file',
               onTap: onSaveToDevice,
             ),
             const Divider(height: 20),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(40),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: Icon(
-                  Icons.share_rounded,
-                  color: AppColors.primary,
-                  size: 22,
-                ),
-              ),
-              title: const CustomText(
-                'Share Backup',
-                style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
-              ),
-              subtitle: CustomText(
-                'Send via WhatsApp, Google Drive, Email, etc.',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.text.withAlpha(140),
-                ),
-              ),
+            _ExportOptionTile(
+              icon: Icons.share_rounded,
+              title: 'Share Backup',
+              subtitle: 'Send via WhatsApp, Google Drive, Email, etc.',
               onTap: onShare,
             ),
             const SizedBox(height: 8),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ExportOptionTile extends StatelessWidget {
+  const _ExportOptionTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: AppColors.primary.withAlpha(40),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Icon(icon, color: AppColors.primary, size: 22),
+      ),
+      title: CustomText(
+        title,
+        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+      ),
+      subtitle: CustomText(
+        subtitle,
+        color: AppColors.text.withAlpha(140),
+        style: TextStyle(fontSize: 12, color: AppColors.text.withAlpha(140)),
+      ),
+      onTap: onTap,
     );
   }
 }

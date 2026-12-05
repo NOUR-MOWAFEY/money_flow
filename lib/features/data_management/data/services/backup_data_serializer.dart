@@ -1,7 +1,6 @@
-// ignore_for_file: non_const_argument_for_const_parameter
-
 import 'package:flutter/widgets.dart';
 import 'package:money_flow/core/services/storage/pinned_categories_storage_service.dart';
+import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -55,11 +54,7 @@ class BackupDataSerializer {
   static CategoryModel categoryFromJson(Map<String, dynamic> json) {
     return CategoryModel(
       title: json['title'] as String,
-      icon: IconData(
-        json['iconCodePoint'] as int,
-        fontFamily: json['iconFontFamily'] as String?,
-        fontPackage: json['iconFontPackage'] as String?,
-      ),
+      icon: IconResolver.resolve(json['iconCodePoint'] as int),
       color: Color(json['color'] as int),
       categoryType: CategoryType.values.byName(json['categoryType'] as String),
     );

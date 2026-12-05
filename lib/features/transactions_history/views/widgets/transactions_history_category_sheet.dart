@@ -44,14 +44,17 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
     );
   }
 
+  List<CategoryModel> get _uniqueCategories {
+    final seen = <String, CategoryModel>{};
+    for (final cat in categories) {
+      seen.putIfAbsent(cat.title, () => cat);
+    }
+    return seen.values.toList();
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Unique categories by title
-    final uniqueCategories = <String, CategoryModel>{};
-    for (final cat in categories) {
-      uniqueCategories.putIfAbsent(cat.title, () => cat);
-    }
-    final categoryList = uniqueCategories.values.toList();
+    final categoryList = _uniqueCategories;
 
     return SafeArea(
       child: Padding(
@@ -78,30 +81,12 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
             Expanded(
               child: ListView(
                 children: [
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: const CircleAvatar(
-                      radius: 20,
-                      backgroundColor: AppColors.black2,
-                      child: Icon(Icons.apps, color: Colors.white70, size: 20),
-                    ),
-                    title: CustomText(
-                      'All Categories',
-                      style: TextStyle(
-                        fontWeight: selectedCategory == null
-                            ? FontWeight.bold
-                            : FontWeight.w500,
-                        color: selectedCategory == null
-                            ? AppColors.primary
-                            : Colors.white,
-                      ),
-                    ),
-                    trailing: selectedCategory == null
-                        ? Icon(
-                            Icons.check_circle,
-                            color: AppColors.primary,
-                          )
-                        : null,
+                  _CategorySheetTile(
+                    title: 'All Categories',
+                    icon: Icons.apps,
+                    iconColor: Colors.white70,
+                    avatarColor: AppColors.black2,
+                    isSelected: selectedCategory == null,
                     onTap: () {
                       Navigator.pop(context);
                       onSelected(null);
@@ -109,33 +94,12 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                   ),
                   const Divider(color: Colors.white12),
                   ...categoryList.map((cat) {
-                    final isSelected = selectedCategory == cat.title;
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(
-                        radius: 20,
-                        backgroundColor: cat.color.categoryContainerColor,
-                        child: Icon(
-                          cat.icon,
-                          color: cat.color.categoryIconColor,
-                          size: 18,
-                        ),
-                      ),
-                      title: CustomText(
-                        cat.title,
-                        style: TextStyle(
-                          fontWeight: isSelected
-                              ? FontWeight.bold
-                              : FontWeight.w500,
-                          color: isSelected ? AppColors.primary : Colors.white,
-                        ),
-                      ),
-                      trailing: isSelected
-                          ? Icon(
-                              Icons.check_circle,
-                              color: AppColors.primary,
-                            )
-                          : null,
+                    return _CategorySheetTile(
+                      title: cat.title,
+                      icon: cat.icon,
+                      iconColor: cat.color.categoryIconColor,
+                      avatarColor: cat.color.categoryContainerColor,
+                      isSelected: selectedCategory == cat.title,
                       onTap: () {
                         Navigator.pop(context);
                         onSelected(cat.title);
@@ -148,6 +112,48 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _CategorySheetTile extends StatelessWidget {
+  const _CategorySheetTile({
+    required this.title,
+    required this.icon,
+    required this.iconColor,
+    required this.avatarColor,
+    required this.isSelected,
+    required this.onTap,
+  });
+
+  final String title;
+  final IconData icon;
+  final Color iconColor;
+  final Color avatarColor;
+  final bool isSelected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        radius: 20,
+        backgroundColor: avatarColor,
+        child: Icon(icon, color: iconColor, size: 18),
+      ),
+      title: CustomText(
+        title,
+        color: isSelected ? AppColors.primary : Colors.white,
+        style: TextStyle(
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+          color: isSelected ? AppColors.primary : Colors.white,
+        ),
+      ),
+      trailing: isSelected
+          ? Icon(Icons.check_circle, color: AppColors.primary)
+          : null,
+      onTap: onTap,
     );
   }
 }

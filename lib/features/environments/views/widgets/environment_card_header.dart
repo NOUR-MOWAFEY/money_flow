@@ -1,7 +1,6 @@
-// ignore_for_file: non_const_argument_for_const_parameter
-
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/environments/views/widgets/environment_status_badge.dart';
@@ -30,9 +29,9 @@ class EnvironmentCardHeader extends StatelessWidget {
             borderRadius: BorderRadius.circular(14),
           ),
           child: Icon(
-            IconData(
+            IconResolver.resolve(
               environment.iconCodePoint,
-              fontFamily: 'MaterialIcons',
+              fallback: Icons.layers_outlined,
             ),
             color: cardColor,
             size: 24,

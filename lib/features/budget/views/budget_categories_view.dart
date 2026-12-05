@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/core/widgets/selectable_categories_grid.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/categories/view_models/category_form_helper.dart';
 
 class BudgetCategoriesView extends StatelessWidget {
   const BudgetCategoriesView({
@@ -20,16 +20,13 @@ class BudgetCategoriesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hiveService = HiveService();
-    final excludedSet = excludedTitles.toSet();
-    final categories = [
-      ...AppCategories.expenseCategories,
-      ...hiveService.getExpenseCategories(),
-    ].where((category) => !excludedSet.contains(category.title)).toList();
+    final categories = CategoryFormHelper.getSelectableExpenseCategories(
+      HiveService.instance,
+      excludedTitles: excludedTitles,
+    );
 
     return Scaffold(
       appBar: const CustomAppBar(title: 'Select Category'),
-
       body: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.viewPadding,

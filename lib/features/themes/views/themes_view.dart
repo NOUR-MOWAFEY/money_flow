@@ -9,10 +9,7 @@ class ThemesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      appBar: CustomAppBar(
-        title: 'Themes',
-        actions: [ThemesResetAction()],
-      ),
+      appBar: CustomAppBar(title: 'Themes', actions: [ThemesResetAction()]),
       body: SafeArea(child: ThemesViewBody()),
     );
   }

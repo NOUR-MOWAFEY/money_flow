@@ -17,6 +17,37 @@ import 'package:money_flow/features/data_management/views/widgets/restore_mode_s
 class RestoreContentView extends StatelessWidget {
   const RestoreContentView({super.key});
 
+  ({
+    BackupDataPayload payload,
+    Set<BackupType> selectedTypes,
+    RestoreMode mode,
+    bool isBusy,
+  }) _resolveStateData(RestoreState state) {
+    if (state is RestoreFileLoaded) {
+      return (
+        payload: state.payload,
+        selectedTypes: state.selectedTypes,
+        mode: state.mode,
+        isBusy: false,
+      );
+    }
+    if (state is RestoreInProgress) {
+      return (
+        payload: state.payload,
+        selectedTypes: state.selectedTypes,
+        mode: state.mode,
+        isBusy: true,
+      );
+    }
+    final payload = (state as RestoreFailure).payload!;
+    return (
+      payload: payload,
+      selectedTypes: Set.from(payload.availableTypes),
+      mode: RestoreMode.merge,
+      isBusy: false,
+    );
+  }
+
   void _onRestorePressed(
     BuildContext context,
     RestoreCubit cubit,
@@ -32,10 +63,10 @@ class RestoreContentView extends StatelessWidget {
       return;
     }
 
-    int totalSelected = 0;
-    for (final type in selectedTypes) {
-      totalSelected += payload.countFor(type);
-    }
+    final totalSelected = selectedTypes.fold<int>(
+      0,
+      (sum, type) => sum + payload.countFor(type),
+    );
 
     RestoreConfirmDialog.show(
       context,
@@ -48,27 +79,7 @@ class RestoreContentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<RestoreCubit>();
-    final state = context.watch<RestoreCubit>().state;
-
-    final isBusy = state is RestoreInProgress;
-
-    final BackupDataPayload payload = state is RestoreFileLoaded
-        ? state.payload
-        : state is RestoreInProgress
-            ? state.payload
-            : (state as RestoreFailure).payload!;
-
-    final Set<BackupType> selectedTypes = state is RestoreFileLoaded
-        ? state.selectedTypes
-        : state is RestoreInProgress
-            ? state.selectedTypes
-            : Set.from(payload.availableTypes);
-
-    final RestoreMode mode = state is RestoreFileLoaded
-        ? state.mode
-        : state is RestoreInProgress
-            ? state.mode
-            : RestoreMode.merge;
+    final data = _resolveStateData(context.watch<RestoreCubit>().state);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
@@ -79,9 +90,9 @@ class RestoreContentView extends StatelessWidget {
         children: [
           const SizedBox(height: AppDimensions.topSpace),
           RestoreFileHeader(
-            payload: payload,
+            payload: data.payload,
             onChangeFile: cubit.pickFile,
-            isBusy: isBusy,
+            isBusy: data.isBusy,
           ),
           const SizedBox(height: 24),
           const CustomText(
@@ -90,33 +101,33 @@ class RestoreContentView extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           RestoreChecklist(
-            payload: payload,
-            selectedTypes: selectedTypes,
-            onToggleSelectAll: isBusy ? (_) {} : cubit.toggleSelectAll,
-            onToggleItem: isBusy ? (type, value) {} : cubit.toggleItem,
+            payload: data.payload,
+            selectedTypes: data.selectedTypes,
+            onToggleSelectAll: data.isBusy ? (_) {} : cubit.toggleSelectAll,
+            onToggleItem: data.isBusy ? (type, value) {} : cubit.toggleItem,
           ),
           const SizedBox(height: 24),
           RestoreModeSelector(
-            currentMode: mode,
+            currentMode: data.mode,
             onModeChanged: cubit.setRestoreMode,
-            isBusy: isBusy,
+            isBusy: data.isBusy,
           ),
           const SizedBox(height: 32),
           CustomButton(
             title: 'Restore Selected Data',
-            color: mode == RestoreMode.replace
+            color: data.mode == RestoreMode.replace
                 ? AppColors.error
                 : AppColors.primary,
-            onTap: isBusy
+            onTap: data.isBusy
                 ? null
                 : () => _onRestorePressed(
                       context,
                       cubit,
-                      payload,
-                      selectedTypes,
-                      mode,
+                      data.payload,
+                      data.selectedTypes,
+                      data.mode,
                     ),
-            child: isBusy
+            child: data.isBusy
                 ? const Center(
                     child: SizedBox(
                       height: 24,

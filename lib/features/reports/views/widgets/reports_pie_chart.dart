@@ -4,6 +4,7 @@ import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_pie_chart_legend.dart';
 
 class ReportsPieChart extends StatefulWidget {
   const ReportsPieChart({super.key, this.items});
@@ -75,7 +76,7 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
               ),
             ),
             const SizedBox(height: 20),
-            _PieChartLegend(items: chartItems, touchedIndex: touchedIndex),
+            ReportsPieChartLegend(items: chartItems, touchedIndex: touchedIndex),
           ],
         ],
       ),
@@ -100,62 +101,5 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
         ),
       );
     });
-  }
-}
-
-class _PieChartLegend extends StatelessWidget {
-  const _PieChartLegend({required this.items, required this.touchedIndex});
-
-  final List<PieChartItem> items;
-  final int touchedIndex;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final maxItemWidth = constraints.maxWidth;
-
-        return Wrap(
-          spacing: 16,
-          runSpacing: 10,
-          alignment: WrapAlignment.start,
-          children: items.asMap().entries.map((entry) {
-            final isSelected = entry.key == touchedIndex;
-            final item = entry.value;
-
-            return ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: maxItemWidth),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 12,
-                    height: 12,
-                    decoration: BoxDecoration(
-                      color: item.color,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Flexible(
-                    child: CustomText(
-                      item.title,
-                      maxLines: 1,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight:
-                            isSelected ? FontWeight.bold : FontWeight.w500,
-                        color: isSelected ? Colors.white : AppColors.text,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          }).toList(),
-        );
-      },
-    );
   }
 }

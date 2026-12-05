@@ -1,7 +1,6 @@
-// ignore_for_file: non_const_argument_for_const_parameter
-
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
+import 'package:money_flow/core/utils/icon_resolver.dart';
 
 class IconDataAdapter extends TypeAdapter<IconData> {
   @override
@@ -10,13 +9,9 @@ class IconDataAdapter extends TypeAdapter<IconData> {
   @override
   IconData read(BinaryReader reader) {
     final codePoint = reader.readInt();
-    final fontFamily = reader.readString();
-    final fontPackage = reader.readString();
-    return IconData(
-      codePoint,
-      fontFamily: fontFamily.isEmpty ? null : fontFamily,
-      fontPackage: fontPackage.isEmpty ? null : fontPackage,
-    );
+    reader.readString(); // fontFamily (kept for Hive binary compatibility)
+    reader.readString(); // fontPackage (kept for Hive binary compatibility)
+    return IconResolver.resolve(codePoint);
   }
 
   @override

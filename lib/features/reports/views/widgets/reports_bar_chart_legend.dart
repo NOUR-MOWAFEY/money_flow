@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:money_flow/core/widgets/custom_text.dart';
+
+class ReportsBarChartLegend extends StatelessWidget {
+  const ReportsBarChartLegend({
+    super.key,
+    required this.incomeColor,
+    required this.expenseColor,
+  });
+
+  final Color incomeColor;
+  final Color expenseColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        _LegendItem(color: incomeColor, label: 'Income'),
+        const SizedBox(width: 12),
+        _LegendItem(color: expenseColor, label: 'Expense'),
+      ],
+    );
+  }
+}
+
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({required this.color, required this.label});
+
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(3),
+          ),
+        ),
+        const SizedBox(width: 5),
+        CustomText(
+          label,
+          color: Colors.white70,
+          style: const TextStyle(fontSize: 12, color: Colors.white70),
+        ),
+      ],
+    );
+  }
+}

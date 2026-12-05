@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 
@@ -48,8 +49,10 @@ class CategoryResolver {
           if (env.name.toLowerCase() == lowerEnvName) {
             return CategoryModel(
               title: title,
-              // ignore: non_const_argument_for_const_parameter
-              icon: IconData(env.iconCodePoint, fontFamily: 'MaterialIcons'),
+              icon: IconResolver.resolve(
+                env.iconCodePoint,
+                fallback: Icons.layers_outlined,
+              ),
               color: Color(env.colorValue),
               categoryType: targetType,
             );

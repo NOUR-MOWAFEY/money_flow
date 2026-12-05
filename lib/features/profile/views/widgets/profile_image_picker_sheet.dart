@@ -60,33 +60,17 @@ class ProfileImagePickerSheet extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const CircleAvatar(
-                radius: 20,
-                backgroundColor: AppColors.black2,
-                child: Icon(Icons.photo_camera_rounded, color: Colors.white, size: 20),
-              ),
-              title: const CustomText(
-                'Take Photo',
-                style: TextStyle(fontWeight: FontWeight.w500),
-              ),
+            _ProfileImageOptionTile(
+              icon: Icons.photo_camera_rounded,
+              title: 'Take Photo',
               onTap: () {
                 Navigator.pop(context);
                 onPickImage(ImageSource.camera);
               },
             ),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const CircleAvatar(
-                radius: 20,
-                backgroundColor: AppColors.black2,
-                child: Icon(Icons.photo_library_rounded, color: Colors.white, size: 20),
-              ),
-              title: const CustomText(
-                'Choose from Gallery',
-                style: TextStyle(fontWeight: FontWeight.w500),
-              ),
+            _ProfileImageOptionTile(
+              icon: Icons.photo_library_rounded,
+              title: 'Choose from Gallery',
               onTap: () {
                 Navigator.pop(context);
                 onPickImage(ImageSource.gallery);
@@ -94,24 +78,12 @@ class ProfileImagePickerSheet extends StatelessWidget {
             ),
             if (hasImage) ...[
               const Divider(color: Colors.white12),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: CircleAvatar(
-                  radius: 20,
-                  backgroundColor: AppColors.error.withAlpha(40),
-                  child: const Icon(
-                    Icons.delete_outline_rounded,
-                    color: AppColors.error,
-                    size: 20,
-                  ),
-                ),
-                title: const CustomText(
-                  'Remove Photo',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    color: AppColors.error,
-                  ),
-                ),
+              _ProfileImageOptionTile(
+                icon: Icons.delete_outline_rounded,
+                title: 'Remove Photo',
+                iconColor: AppColors.error,
+                avatarColor: AppColors.error.withAlpha(40),
+                textColor: AppColors.error,
                 onTap: () {
                   Navigator.pop(context);
                   onRemoveImage();
@@ -121,6 +93,42 @@ class ProfileImagePickerSheet extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _ProfileImageOptionTile extends StatelessWidget {
+  const _ProfileImageOptionTile({
+    required this.icon,
+    required this.title,
+    required this.onTap,
+    this.iconColor = Colors.white,
+    this.avatarColor = AppColors.black2,
+    this.textColor = Colors.white,
+  });
+
+  final IconData icon;
+  final String title;
+  final VoidCallback onTap;
+  final Color iconColor;
+  final Color avatarColor;
+  final Color textColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: CircleAvatar(
+        radius: 20,
+        backgroundColor: avatarColor,
+        child: Icon(icon, color: iconColor, size: 20),
+      ),
+      title: CustomText(
+        title,
+        color: textColor,
+        style: TextStyle(fontWeight: FontWeight.w500, color: textColor),
+      ),
+      onTap: onTap,
     );
   }
 }

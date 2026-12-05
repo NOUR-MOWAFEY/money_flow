@@ -30,97 +30,125 @@ class RestoreFileHeader extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.black1,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: AppColors.grey.withAlpha(50),
-        ),
+        border: Border.all(color: AppColors.grey.withAlpha(50)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
+          _FileMetaRow(
+            fileName: fileName,
+            dateFormatted: dateFormatted,
+            isBusy: isBusy,
+            onChangeFile: onChangeFile,
+          ),
+          const SizedBox(height: 12),
+          _ItemCountBadge(count: payload.totalItemsCount),
+        ],
+      ),
+    );
+  }
+}
+
+class _FileMetaRow extends StatelessWidget {
+  const _FileMetaRow({
+    required this.fileName,
+    required this.dateFormatted,
+    required this.isBusy,
+    required this.onChangeFile,
+  });
+
+  final String fileName;
+  final String dateFormatted;
+  final bool isBusy;
+  final VoidCallback onChangeFile;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Container(
+          padding: const EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            color: AppColors.primary.withAlpha(35),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: FaIcon(
+            FontAwesomeIcons.fileLines,
+            size: 18,
+            color: AppColors.primary,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(35),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: FaIcon(
-                  FontAwesomeIcons.fileLines,
-                  size: 18,
-                  color: AppColors.primary,
+              CustomText(
+                fileName,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      fileName,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.bold,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    CustomText(
-                      'Exported: $dateFormatted',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: AppColors.text.withAlpha(140),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              TextButton.icon(
-                onPressed: isBusy ? null : onChangeFile,
-                style: TextButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 6,
-                  ),
-                  minimumSize: Size.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                icon: const Icon(Icons.sync_rounded, size: 16),
-                label: const Text(
-                  'Change',
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+              const SizedBox(height: 2),
+              CustomText(
+                'Exported: $dateFormatted',
+                color: AppColors.text.withAlpha(140),
+                style: TextStyle(
+                  fontSize: 12,
+                  color: AppColors.text.withAlpha(140),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Container(
+        ),
+        const SizedBox(width: 8),
+        TextButton.icon(
+          onPressed: isBusy ? null : onChangeFile,
+          style: TextButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: AppColors.primary.withAlpha(20),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.check_circle_outline_rounded,
-                  size: 15,
-                  color: AppColors.primary,
-                ),
-                const SizedBox(width: 6),
-                CustomText(
-                  '${payload.totalItemsCount} total items found in backup',
-                  color: AppColors.primary,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
+            minimumSize: Size.zero,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+          icon: const Icon(Icons.sync_rounded, size: 16),
+          label: const Text(
+            'Change',
+            style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _ItemCountBadge extends StatelessWidget {
+  const _ItemCountBadge({required this.count});
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withAlpha(20),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            Icons.check_circle_outline_rounded,
+            size: 15,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 6),
+          CustomText(
+            '$count total items found in backup',
+            color: AppColors.primary,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
           ),
         ],
       ),

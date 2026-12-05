@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/income_expense_bar_data.dart';
+import 'package:money_flow/features/reports/views/widgets/reports_bar_chart_legend.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
 
 class ReportsBarChart extends StatefulWidget {
@@ -47,7 +48,10 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
 
           const SizedBox(height: 6),
 
-          _BarChartLegend(),
+          ReportsBarChartLegend(
+            incomeColor: ReportsBarChart.incomeColor,
+            expenseColor: ReportsBarChart.expenseColor,
+          ),
 
           const SizedBox(height: 24),
 
@@ -189,48 +193,5 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
         ],
       );
     });
-  }
-}
-
-class _BarChartLegend extends StatelessWidget {
-  const _BarChartLegend();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        const _LegendItem(color: ReportsBarChart.incomeColor, label: 'Income'),
-        const SizedBox(width: 12),
-        _LegendItem(color: ReportsBarChart.expenseColor, label: 'Expense'),
-      ],
-    );
-  }
-}
-
-class _LegendItem extends StatelessWidget {
-  const _LegendItem({required this.color, required this.label});
-  final Color color;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 10,
-          height: 10,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(3),
-          ),
-        ),
-        const SizedBox(width: 5),
-        CustomText(
-          label,
-          style: const TextStyle(fontSize: 12, color: Colors.white70),
-        ),
-      ],
-    );
   }
 }
