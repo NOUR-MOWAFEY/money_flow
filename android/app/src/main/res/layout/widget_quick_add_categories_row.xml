@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:id="@+id/cat_btn_0"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/cat_bg_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_fill" />
+
+        <ImageView
+            android:id="@+id/cat_stroke_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_stroke"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/cat_icon_0"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_category_fallback" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/cat_btn_1"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/cat_bg_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_fill" />
+
+        <ImageView
+            android:id="@+id/cat_stroke_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_stroke"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/cat_icon_1"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_category_fallback" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/cat_btn_2"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="8dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/cat_bg_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_fill" />
+
+        <ImageView
+            android:id="@+id/cat_stroke_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_stroke"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/cat_icon_2"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_category_fallback" />
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/cat_btn_3"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/cat_bg_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_fill" />
+
+        <ImageView
+            android:id="@+id/cat_stroke_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/widget_tile_stroke"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/cat_icon_3"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_widget_category_fallback" />
+    </FrameLayout>
+</LinearLayout>

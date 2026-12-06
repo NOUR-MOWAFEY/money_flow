@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
 
@@ -211,4 +212,57 @@ class UserStorageService {
 
   Stream<BoxEvent> watchReminderSettings() =>
       _box.watch().where((event) => _reminderKeys.contains(event.key));
+
+  static const String _widgetQuickAmountsKey = 'homeWidgetQuickAmounts';
+  static const String _widgetAmountModeKey = 'homeWidgetAmountMode';
+
+  /// Reads persisted home screen widget customization settings.
+  HomeWidgetSettings getHomeWidgetSettings() {
+    if (!Hive.isBoxOpen(boxName)) return const HomeWidgetSettings();
+
+    final rawAmounts = _box.get(_widgetQuickAmountsKey) as List?;
+    final parsedAmounts = <double>[];
+    if (rawAmounts != null) {
+      for (final item in rawAmounts) {
+        if (item is num && item.toDouble() > 0) {
+          parsedAmounts.add(item.toDouble());
+        }
+      }
+    }
+
+    final normalized = List<double>.generate(
+      HomeWidgetSettings.quickAmountsCount,
+      (index) => index < parsedAmounts.length
+          ? parsedAmounts[index]
+          : HomeWidgetSettings.defaultQuickAmounts[index],
+    );
+
+    final modeName = _box.get(_widgetAmountModeKey) as String?;
+    final amountMode = HomeWidgetAmountMode.values.firstWhere(
+      (mode) => mode.name == modeName,
+      orElse: () => HomeWidgetAmountMode.additive,
+    );
+
+    return HomeWidgetSettings(
+      quickAmounts: normalized,
+      amountMode: amountMode,
+    );
+  }
+
+  /// Persists home screen widget customization settings.
+  Future<void> saveHomeWidgetSettings(HomeWidgetSettings settings) async {
+    await _box.putAll(<String, dynamic>{
+      _widgetQuickAmountsKey: settings.normalizedAmounts,
+      _widgetAmountModeKey: settings.amountMode.name,
+    });
+  }
+
+  static const Set<String> _homeWidgetKeys = {
+    _widgetQuickAmountsKey,
+    _widgetAmountModeKey,
+  };
+
+  /// Stream emitting whenever home screen widget customization changes.
+  Stream<BoxEvent> watchHomeWidgetSettings() =>
+      _box.watch().where((event) => _homeWidgetKeys.contains(event.key));
 }

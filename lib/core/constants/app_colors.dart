@@ -5,7 +5,8 @@ import 'package:money_flow/features/themes/data/theme_presets.dart';
 class AppColors {
   static const Color defaultPrimary = ThemePresets.defaultBlue;
   static Color primary = defaultPrimary;
-  static Color get transparentPrimary => ThemeColorHelper.transparentFor(primary);
+  static Color get transparentPrimary =>
+      ThemeColorHelper.transparentFor(primary);
   static const black1 = Color.fromARGB(255, 48, 48, 48);
   static const black2 = Color.fromARGB(255, 72, 72, 72);
   static const secondaryColorWithHeightOpacity = Color.fromARGB(

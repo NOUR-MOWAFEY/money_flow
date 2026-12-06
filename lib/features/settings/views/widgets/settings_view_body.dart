@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 import 'package:money_flow/features/settings/views/widgets/data_management_section.dart';
+import 'package:money_flow/features/settings/views/widgets/home_widgets_section.dart';
 import 'package:money_flow/features/settings/views/widgets/pinned_categories_section.dart';
 import 'package:money_flow/features/settings/views/widgets/preferences_section.dart';
 import 'package:money_flow/features/settings/views/widgets/security_section.dart';
@@ -35,6 +36,10 @@ class SettingsViewBody extends StatelessWidget {
           SizedBox(height: AppDimensions.sectionsSpacing),
 
           PinnedCategoriesSection(),
+
+          SizedBox(height: AppDimensions.sectionsSpacing),
+
+          HomeWidgetsSection(),
 
           SizedBox(height: AppDimensions.sectionsSpacing),
 

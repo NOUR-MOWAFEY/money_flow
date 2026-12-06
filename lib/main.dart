@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_theme.dart';
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
 import 'package:money_flow/features/onboarding/views/onboarding_view.dart';
@@ -31,9 +32,10 @@ Future<void> _initializeStorage() async {
     HiveService.openBoxes(),
     NotificationService.instance.init(),
   ]);
+  await HomeWidgetService.instance.init();
 
-  final reminderSettings =
-      HiveService.instance.userStorage.getReminderSettings();
+  final reminderSettings = HiveService.instance.userStorage
+      .getReminderSettings();
   if (reminderSettings.isEnabled) {
     await NotificationService.instance.syncSchedule(reminderSettings);
   }

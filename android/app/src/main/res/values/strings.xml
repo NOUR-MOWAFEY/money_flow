@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_add_label">Money Flow Quick Add</string>
+    <string name="widget_quick_add_description">Fast add transactions with pinned categories and custom quick amounts.</string>
+</resources>

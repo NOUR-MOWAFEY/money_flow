@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
+import 'package:money_flow/features/settings/data/pinned_categories_resolver.dart';
 import 'package:money_flow/features/settings/view_model/auto_keyboard_cubit/auto_keyboard_cubit.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_data_model.dart';
 import 'package:money_flow/features/transactions/views/widgets/add_transaction_view_buttons.dart';
 import 'package:money_flow/features/transactions/views/widgets/transaction_fields.dart';
 
 class AddTransactionViewBody extends StatefulWidget {
-  const AddTransactionViewBody({super.key});
+  const AddTransactionViewBody({
+    super.key,
+    this.initialCategoryTitle,
+    this.initialIsExpense,
+    this.initialAmount,
+  });
+
+  final String? initialCategoryTitle;
+  final bool? initialIsExpense;
+  final double? initialAmount;
 
   @override
   State<AddTransactionViewBody> createState() => _AddTransactionViewBodyState();
@@ -89,11 +101,36 @@ class _AddTransactionViewBodyState extends State<AddTransactionViewBody> {
   }
 
   void _initializeFieldsData() {
+    final initialType = widget.initialIsExpense == false
+        ? CategoryType.income
+        : CategoryType.expenses;
+
+    CategoryModel? preselectedCategory;
+    final rawTitle = widget.initialCategoryTitle?.trim();
+    if (rawTitle != null && rawTitle.isNotEmpty) {
+      final allCategories = PinnedCategoriesResolver.getAllCategories(
+        HiveService.instance,
+      );
+      final targetLower = rawTitle.toLowerCase();
+      for (final category in allCategories) {
+        if (category.categoryType == initialType &&
+            category.title.trim().toLowerCase() == targetLower) {
+          preselectedCategory = category;
+          break;
+        }
+      }
+    }
+
+    final initialAmountText =
+        widget.initialAmount != null && widget.initialAmount! > 0
+        ? HomeWidgetSettings.formatChipAmount(widget.initialAmount!)
+        : '';
+
     addTransactionModel = TransactionDataModel(
-      amountController: TextEditingController(),
+      amountController: TextEditingController(text: initialAmountText),
       date: ValueNotifier(DateTime.now()),
-      transactionType: ValueNotifier(CategoryType.expenses),
-      category: ValueNotifier(null),
+      transactionType: ValueNotifier(initialType),
+      category: ValueNotifier(preselectedCategory),
     );
   }
 

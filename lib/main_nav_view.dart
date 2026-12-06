@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/budget/views/budget_view.dart';
 import 'package:money_flow/features/home/views/home_view.dart';
@@ -21,17 +22,22 @@ class MainNavView extends StatefulWidget {
   State<MainNavView> createState() => _MainNavViewState();
 }
 
-class _MainNavViewState extends State<MainNavView> {
+class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
   // ---------- Colors ----------
   static const Color _inactiveColor = Colors.white24;
   static final Color _barColor = AppColors.bg;
 
   StreamSubscription<void>? _notificationSub;
+  StreamSubscription<WidgetLaunchRequest>? _widgetLaunchSub;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _notificationSub = NotificationService.instance.onOpenAddTransaction.listen(
+      (_) => _openPendingAddTransactionIfUnlocked(),
+    );
+    _widgetLaunchSub = HomeWidgetService.instance.onLaunchAddTransaction.listen(
       (_) => _openPendingAddTransactionIfUnlocked(),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -41,14 +47,40 @@ class _MainNavViewState extends State<MainNavView> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _notificationSub?.cancel();
+    _widgetLaunchSub?.cancel();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      HomeWidgetService.instance.drainPendingTransactions();
+      _openPendingAddTransactionIfUnlocked();
+    }
   }
 
   void _openPendingAddTransactionIfUnlocked() {
     if (!mounted) return;
     final appLockState = context.read<AppLockCubit>().state;
     if (appLockState is! AppLockUnlocked) return;
+
+    final widgetRequest = HomeWidgetService.instance
+        .consumePendingLaunchRequest();
+    if (widgetRequest != null) {
+      Navigator.of(context, rootNavigator: true).push(
+        MaterialPageRoute(
+          builder: (_) => AddTransactionView(
+            initialCategoryTitle: widgetRequest.categoryTitle,
+            initialIsExpense: widgetRequest.isExpense,
+            initialAmount: widgetRequest.initialAmount,
+          ),
+        ),
+      );
+      return;
+    }
+
     if (!NotificationService.instance.consumePendingAddTransaction()) return;
 
     Navigator.of(context, rootNavigator: true).push(
