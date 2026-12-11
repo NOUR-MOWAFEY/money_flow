@@ -7,7 +7,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_theme.dart';
 import 'package:money_flow/core/services/storage/user_storage_service.dart';
-import 'package:money_flow/features/settings/views/widgets/themes_section.dart';
+import 'package:money_flow/features/settings/views/widgets/themes_settings_item.dart';
 import 'package:money_flow/features/themes/data/theme_color_helper.dart';
 import 'package:money_flow/features/themes/data/theme_presets.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_cubit.dart';
@@ -199,9 +199,9 @@ void main() {
       );
     }
 
-    testWidgets('ThemesSection displays current theme and navigates to ThemesView', (tester) async {
+    testWidgets('ThemesSettingsItem displays current theme and navigates to ThemesView', (tester) async {
       await tester.pumpWidget(
-        wrapWithTheme(const Scaffold(body: ThemesSection())),
+        wrapWithTheme(const Scaffold(body: ThemesSettingsItem())),
       );
 
       expect(find.text('Themes'), findsOneWidget);

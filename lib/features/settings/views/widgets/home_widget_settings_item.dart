@@ -5,11 +5,10 @@ import 'package:money_flow/features/settings/data/models/home_widget_settings.da
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_cubit.dart';
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_state.dart';
 import 'package:money_flow/features/settings/views/home_widget_settings_view.dart';
-import 'package:money_flow/features/settings/views/widgets/settings_section.dart';
 import 'package:money_flow/features/settings/views/widgets/settings_section_item.dart';
 
-class HomeWidgetsSection extends StatelessWidget {
-  const HomeWidgetsSection({super.key});
+class HomeWidgetSettingsItem extends StatelessWidget {
+  const HomeWidgetSettingsItem({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -21,17 +20,12 @@ class HomeWidgetsSection extends StatelessWidget {
               .map(HomeWidgetSettings.formatChipAmount)
               .join(', ');
 
-          return SettingsSection(
-            title: 'Home Screen Widget',
-            child: SettingsSectionItem(
-              icon: FontAwesomeIcons.tableCellsLarge,
-              title: 'Quick Add Widget',
-              subtitle: 'Amounts: $amounts ${state.currency}',
-              onTap: () => Navigator.of(context, rootNavigator: true).push(
-                MaterialPageRoute(
-                  builder: (_) => const HomeWidgetSettingsView(),
-                ),
-              ),
+          return SettingsSectionItem(
+            icon: FontAwesomeIcons.tableCellsLarge,
+            title: 'Quick Add Widget',
+            subtitle: 'Amounts: $amounts ${state.currency}',
+            onTap: () => Navigator.of(context, rootNavigator: true).push(
+              MaterialPageRoute(builder: (_) => const HomeWidgetSettingsView()),
             ),
           );
         },

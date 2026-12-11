@@ -13,7 +13,7 @@ import 'package:money_flow/features/settings/data/models/pinned_category_ref.dar
 import 'package:money_flow/features/settings/data/pinned_categories_resolver.dart';
 import 'package:money_flow/features/settings/view_model/pinned_categories_cubit/pinned_categories_cubit.dart';
 import 'package:money_flow/features/settings/views/pinned_categories_view.dart';
-import 'package:money_flow/features/settings/views/widgets/pinned_categories_section.dart';
+import 'package:money_flow/features/settings/views/widgets/pinned_categories_settings_item.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 import 'package:money_flow/features/transactions/view_models/transactions_cubit/transactions_cubit.dart';
 import 'package:money_flow/features/transactions/views/widgets/add_transaction_view_body.dart';
@@ -371,15 +371,14 @@ void main() {
     );
 
     testWidgets(
-      'PinnedCategoriesSection and PinnedCategoriesView render correctly',
+      'PinnedCategoriesSettingsItem and PinnedCategoriesView render correctly',
       (tester) async {
         await tester.pumpWidget(
-          const MaterialApp(home: Scaffold(body: PinnedCategoriesSection())),
+          const MaterialApp(home: Scaffold(body: PinnedCategoriesSettingsItem())),
         );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
 
-        expect(find.text('Pinned Categories'), findsOneWidget);
         expect(find.text('Quick Categories'), findsOneWidget);
 
         await tester.pumpWidget(
