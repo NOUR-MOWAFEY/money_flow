@@ -28,7 +28,7 @@
             android:maxLines="1"
             android:paddingStart="20dp"
             android:paddingEnd="20dp"
-            android:text="Add Transaction"
+            android:text="Open Money Flow"
             android:textColor="#FFFFFF"
             android:textSize="14sp"
             android:textStyle="bold" />

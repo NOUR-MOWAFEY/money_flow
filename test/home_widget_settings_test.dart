@@ -143,7 +143,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Add Transaction'), findsOneWidget);
+    expect(find.text('Open Money Flow'), findsOneWidget);
     expect(find.byIcon(Icons.replay_rounded), findsOneWidget);
 
     await tester.tap(find.text('+20'));
@@ -158,7 +158,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.replay_rounded));
     await tester.pumpAndSettle();
-    expect(find.text('Add Transaction'), findsOneWidget);
+    expect(find.text('Open Money Flow'), findsOneWidget);
   });
 
   testWidgets('WidgetQuickAmountsSection edits quick amount without controller disposal error', (

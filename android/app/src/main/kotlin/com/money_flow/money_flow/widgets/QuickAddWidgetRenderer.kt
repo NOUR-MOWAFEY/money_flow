@@ -7,6 +7,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.view.View
 import android.widget.RemoteViews
+import com.money_flow.money_flow.MainActivity
 import com.money_flow.money_flow.R
 import java.io.File
 
@@ -197,15 +198,6 @@ object QuickAddWidgetRenderer {
             R.id.quick_add_reset_container,
             buildBroadcastIntent(context, QuickAddWidgetProvider.ACTION_RESET_SELECTION, 205, null)
         )
-        views.setOnClickPendingIntent(
-            R.id.quick_add_submit_container,
-            buildBroadcastIntent(
-                context,
-                QuickAddWidgetProvider.ACTION_SUBMIT_TRANSACTION,
-                203,
-                null
-            )
-        )
 
         if (pendingAmount > 0.0 && selectedCategory != null) {
             val sign = if (selectedCategory.isExpense) "-" else "+"
@@ -214,10 +206,32 @@ object QuickAddWidgetRenderer {
             views.setViewVisibility(R.id.quick_add_submit_split_row, View.VISIBLE)
             views.setTextViewText(R.id.quick_add_submit_label, "Add ${selectedCategory.title}")
             views.setTextViewText(R.id.quick_add_submit_amount, "$sign$formatted $currency")
+            views.setOnClickPendingIntent(
+                R.id.quick_add_submit_container,
+                buildBroadcastIntent(
+                    context,
+                    QuickAddWidgetProvider.ACTION_SUBMIT_TRANSACTION,
+                    203,
+                    null
+                )
+            )
         } else {
             views.setViewVisibility(R.id.quick_add_submit_label_centered, View.VISIBLE)
             views.setViewVisibility(R.id.quick_add_submit_split_row, View.GONE)
-            views.setTextViewText(R.id.quick_add_submit_label_centered, "Add Transaction")
+            views.setTextViewText(R.id.quick_add_submit_label_centered, "Open Money Flow")
+
+            val openAppIntent = Intent(context, MainActivity::class.java).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            }
+            val openAppPending = PendingIntent.getActivity(
+                context,
+                204,
+                openAppIntent,
+                WidgetConstants.PENDING_INTENT_FLAGS
+            )
+            views.setOnClickPendingIntent(R.id.quick_add_submit_container, openAppPending)
         }
     }
 

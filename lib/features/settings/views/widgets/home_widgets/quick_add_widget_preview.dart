@@ -42,7 +42,7 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
     final hasAmount = _pendingAmount > 0 && selectedCategory != null;
     final actionLabel = hasAmount
         ? 'Add ${selectedCategory.title}'
-        : 'Add Transaction';
+        : 'Open Money Flow';
     final amountText = hasAmount
         ? '${selectedCategory.categoryType == CategoryType.expenses ? '-' : '+'}${HomeWidgetSettings.formatChipAmount(_pendingAmount)} ${widget.currency}'
         : '';
