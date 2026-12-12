@@ -80,6 +80,8 @@ class HomeWidgetService {
         snapshot.quickCategories
             .take(PinnedCategoriesResolver.maxQuickCategories)
             .toList(),
+        isDark: snapshot.isDark,
+        fallbackIconColor: Color(snapshot.textColorValue),
       );
       await _channel.invokeMethod<void>(
         'syncWidgetData',
@@ -240,6 +242,7 @@ class HomeWidgetService {
       hive.pinnedCategoriesStorage.watchMode().listen(scheduleSync),
       hive.pinnedCategoriesStorage.watchPinnedRefs().listen(scheduleSync),
       hive.userStorage.watchThemePrimaryColor().listen(scheduleSync),
+      hive.userStorage.watchThemeStyle().listen(scheduleSync),
       hive.userStorage.watchHomeWidgetSettings().listen(scheduleSync),
     ]);
   }

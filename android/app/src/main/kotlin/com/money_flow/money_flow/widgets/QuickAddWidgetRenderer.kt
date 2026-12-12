@@ -41,6 +41,12 @@ object QuickAddWidgetRenderer {
     fun buildRemoteViews(context: Context): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_quick_add)
         val primaryColor = WidgetPrefsRepository.getPrimaryColor(context)
+        val surfaceColor = WidgetPrefsRepository.getSurfaceColor(context)
+        val surfaceElevatedColor = WidgetPrefsRepository.getSurfaceElevatedColor(context)
+        val borderColor = WidgetPrefsRepository.getBorderColor(context)
+        val textColor = WidgetPrefsRepository.getTextColor(context)
+        val onPrimaryColor = WidgetPrefsRepository.getOnPrimaryColor(context)
+        val isDark = WidgetPrefsRepository.isDarkTheme(context)
         val currency = WidgetPrefsRepository.getCurrency(context)
         val categories = WidgetPrefsRepository.getCategories(context)
         val amounts = WidgetPrefsRepository.getQuickAmounts(context)
@@ -58,16 +64,19 @@ object QuickAddWidgetRenderer {
             -1
         }
 
-        val unselectedTileFill = Color.parseColor("#484848")
-        bindCategoriesRow(context, views, categories, selectedCatIndex, unselectedTileFill)
+        views.setInt(R.id.quick_add_root_bg, "setColorFilter", surfaceColor)
+        views.setInt(R.id.quick_add_root_stroke, "setColorFilter", borderColor)
+
+        bindCategoriesRow(context, views, categories, selectedCatIndex, surfaceElevatedColor)
         bindAmountsRow(
             context,
             views,
             amounts,
             isAdditive,
             selectedAmtIndex,
-            unselectedTileFill,
-            primaryColor
+            surfaceElevatedColor,
+            primaryColor,
+            textColor
         )
         bindActionsRow(
             context,
@@ -75,7 +84,11 @@ object QuickAddWidgetRenderer {
             categories.getOrNull(selectedCatIndex),
             pendingAmount,
             currency,
-            primaryColor
+            primaryColor,
+            surfaceColor,
+            textColor,
+            onPrimaryColor,
+            isDark
         )
         return views
     }
@@ -144,7 +157,8 @@ object QuickAddWidgetRenderer {
         isAdditive: Boolean,
         selectedAmtIndex: Int,
         unselectedTileFill: Int,
-        primaryColor: Int
+        primaryColor: Int,
+        textColor: Int
     ) {
         val selectedAmtFill = WidgetFormatters.blendColors(unselectedTileFill, primaryColor, 0.28f)
         for (i in 0 until 4) {
@@ -152,6 +166,7 @@ object QuickAddWidgetRenderer {
             val text = WidgetFormatters.formatCompactAmount(value)
             val isSelected = i == selectedAmtIndex
             views.setTextViewText(AMOUNT_LABEL_IDS[i], if (isAdditive) "+$text" else text)
+            views.setTextColor(AMOUNT_LABEL_IDS[i], textColor)
             views.setInt(
                 AMOUNT_BG_IDS[i],
                 "setColorFilter",
@@ -182,17 +197,30 @@ object QuickAddWidgetRenderer {
         selectedCategory: WidgetCategoryItem?,
         pendingAmount: Double,
         currency: String,
-        primaryColor: Int
+        primaryColor: Int,
+        surfaceColor: Int,
+        textColor: Int,
+        onPrimaryColor: Int,
+        isDark: Boolean
     ) {
+        val errorRed = Color.parseColor("#DD3C31")
         views.setInt(R.id.quick_add_submit_bg, "setColorFilter", primaryColor)
+        views.setTextColor(R.id.quick_add_submit_label_centered, onPrimaryColor)
+        views.setTextColor(R.id.quick_add_submit_label, onPrimaryColor)
+        views.setTextColor(R.id.quick_add_submit_amount, onPrimaryColor)
         views.setInt(
             R.id.quick_add_reset_bg,
             "setColorFilter",
             WidgetFormatters.blendColors(
-                Color.parseColor("#303030"),
-                Color.parseColor("#DD3C31"),
-                0.35f
+                surfaceColor,
+                errorRed,
+                if (isDark) 0.35f else 0.16f
             )
+        )
+        views.setInt(
+            R.id.quick_add_reset_icon,
+            "setColorFilter",
+            if (isDark) textColor else errorRed
         )
         views.setOnClickPendingIntent(
             R.id.quick_add_reset_container,

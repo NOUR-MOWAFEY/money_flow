@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -12,6 +13,7 @@ import 'package:money_flow/features/settings/data/models/home_widget_settings.da
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_cubit.dart';
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_state.dart';
 import 'package:money_flow/features/settings/views/widgets/home_widgets/home_widget_preview_section.dart';
@@ -96,6 +98,47 @@ void main() {
         AppCategories.expenseCategories[0].title,
       );
       expect((categories[1] as Map)['isExpense'], isFalse);
+    });
+
+    test('buildSyncPayload resolves palette colors for all 4 theme styles', () async {
+      final hive = HiveService.instance;
+      const customPrimary = Color(0xFF00C2A8);
+      await hive.userStorage.setThemePrimaryColorValue(
+        customPrimary.toARGB32(),
+      );
+
+      final payloads = <AppThemeStyle, Map<String, dynamic>>{};
+      for (final style in AppThemeStyle.values) {
+        await hive.userStorage.setThemeStyle(style);
+        final payload = HomeWidgetService.instance.buildSyncPayload(hive);
+        payloads[style] = payload;
+
+        final expected = AppPalette.from(
+          style: style,
+          primaryColor: customPrimary,
+        );
+        expect(payload['primaryColor'], expected.primary.toARGB32());
+        expect(payload['surfaceColor'], expected.surface.toARGB32());
+        expect(
+          payload['surfaceElevatedColor'],
+          expected.surfaceElevated.toARGB32(),
+        );
+        expect(payload['textColor'], expected.text.toARGB32());
+        expect(payload['onPrimaryColor'], expected.onPrimary.toARGB32());
+        expect(payload['isDark'], expected.isDark);
+        expect(
+          payload['borderColor'],
+          Color.alphaBlend(expected.subtleBorder, expected.surface).toARGB32(),
+        );
+      }
+
+      // Every style must produce a distinct surface/container look.
+      final surfaces = payloads.values
+          .map((p) => p['surfaceColor'] as int)
+          .toSet();
+      expect(surfaces.length, AppThemeStyle.values.length);
+      expect(payloads[AppThemeStyle.light]!['isDark'], isFalse);
+      expect(payloads[AppThemeStyle.pureDark]!['surfaceColor'], 0xFF0E0E0E);
     });
   });
 

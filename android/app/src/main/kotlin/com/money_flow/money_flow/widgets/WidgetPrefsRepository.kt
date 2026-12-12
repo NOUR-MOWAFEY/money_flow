@@ -7,6 +7,12 @@ import org.json.JSONArray
 object WidgetPrefsRepository {
     private const val KEY_CURRENCY = "currency"
     private const val KEY_PRIMARY_COLOR = "primary_color"
+    private const val KEY_SURFACE_COLOR = "surface_color"
+    private const val KEY_SURFACE_ELEVATED_COLOR = "surface_elevated_color"
+    private const val KEY_BORDER_COLOR = "border_color"
+    private const val KEY_TEXT_COLOR = "text_color"
+    private const val KEY_ON_PRIMARY_COLOR = "on_primary_color"
+    private const val KEY_IS_DARK = "is_dark"
     private const val KEY_AMOUNT_MODE = "amount_mode"
     private const val KEY_QUICK_AMOUNTS = "quick_amounts_json"
     private const val KEY_CATEGORIES = "categories_json"
@@ -26,6 +32,22 @@ object WidgetPrefsRepository {
         (data["primaryColor"] as? Number)?.toInt()?.let {
             editor.putInt(KEY_PRIMARY_COLOR, it)
         }
+        (data["surfaceColor"] as? Number)?.toInt()?.let {
+            editor.putInt(KEY_SURFACE_COLOR, it)
+        }
+        (data["surfaceElevatedColor"] as? Number)?.toInt()?.let {
+            editor.putInt(KEY_SURFACE_ELEVATED_COLOR, it)
+        }
+        (data["borderColor"] as? Number)?.toInt()?.let {
+            editor.putInt(KEY_BORDER_COLOR, it)
+        }
+        (data["textColor"] as? Number)?.toInt()?.let {
+            editor.putInt(KEY_TEXT_COLOR, it)
+        }
+        (data["onPrimaryColor"] as? Number)?.toInt()?.let {
+            editor.putInt(KEY_ON_PRIMARY_COLOR, it)
+        }
+        (data["isDark"] as? Boolean)?.let { editor.putBoolean(KEY_IS_DARK, it) }
         (data["amountMode"] as? String)?.let { editor.putString(KEY_AMOUNT_MODE, it) }
 
         val quickAmounts = (data["quickAmounts"] as? List<*>)
@@ -59,6 +81,27 @@ object WidgetPrefsRepository {
 
     fun getPrimaryColor(context: Context): Int =
         prefs(context).getInt(KEY_PRIMARY_COLOR, WidgetConstants.DEFAULT_PRIMARY_COLOR)
+
+    fun getSurfaceColor(context: Context): Int =
+        prefs(context).getInt(KEY_SURFACE_COLOR, WidgetConstants.DEFAULT_SURFACE_COLOR)
+
+    fun getSurfaceElevatedColor(context: Context): Int =
+        prefs(context).getInt(
+            KEY_SURFACE_ELEVATED_COLOR,
+            WidgetConstants.DEFAULT_SURFACE_ELEVATED_COLOR
+        )
+
+    fun getBorderColor(context: Context): Int =
+        prefs(context).getInt(KEY_BORDER_COLOR, WidgetConstants.DEFAULT_BORDER_COLOR)
+
+    fun getTextColor(context: Context): Int =
+        prefs(context).getInt(KEY_TEXT_COLOR, WidgetConstants.DEFAULT_TEXT_COLOR)
+
+    fun getOnPrimaryColor(context: Context): Int =
+        prefs(context).getInt(KEY_ON_PRIMARY_COLOR, WidgetConstants.DEFAULT_ON_PRIMARY_COLOR)
+
+    fun isDarkTheme(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_IS_DARK, true)
 
     fun isAdditiveMode(context: Context): Boolean =
         prefs(context).getString(KEY_AMOUNT_MODE, "additive") == "additive"

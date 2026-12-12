@@ -6,6 +6,11 @@ object WidgetConstants {
     const val CHANNEL_NAME = "com.money_flow.money_flow/home_widget"
     const val PREFS_NAME = "money_flow_home_widget_prefs"
     const val DEFAULT_PRIMARY_COLOR = 0xFF0B6098.toInt()
+    const val DEFAULT_SURFACE_COLOR = 0xFF303030.toInt()
+    const val DEFAULT_SURFACE_ELEVATED_COLOR = 0xFF484848.toInt()
+    const val DEFAULT_BORDER_COLOR = 0xFF454545.toInt()
+    const val DEFAULT_TEXT_COLOR = 0xFFFFFFFF.toInt()
+    const val DEFAULT_ON_PRIMARY_COLOR = 0xFFFFFFFF.toInt()
     const val DEFAULT_TILE_CONTAINER = 0xFF283540.toInt()
     const val DEFAULT_ICON_COLOR = 0xFFE0E0E0.toInt()
 

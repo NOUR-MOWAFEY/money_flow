@@ -14,8 +14,10 @@ class HomeWidgetIconRenderer {
   static const double _iconFontSize = 64;
 
   static Future<List<String>> renderCategoryIcons(
-    List<CategoryModel> categories,
-  ) async {
+    List<CategoryModel> categories, {
+    bool isDark = true,
+    Color? fallbackIconColor,
+  }) async {
     try {
       final supportDir = await getApplicationSupportDirectory();
       final iconsDir = Directory('${supportDir.path}/home_widget_icons');
@@ -28,7 +30,10 @@ class HomeWidgetIconRenderer {
 
       for (final category in categories) {
         final icon = category.icon;
-        final iconColor = category.color.categoryIconColor;
+        final iconColor = category.color.iconColorFor(
+          isDark: isDark,
+          fallbackIcon: fallbackIconColor,
+        );
         final fileName =
             'icon_${icon.codePoint}_${iconColor.toARGB32()}_${_iconFontSize.toInt()}.png';
         final file = File('${iconsDir.path}/$fileName');

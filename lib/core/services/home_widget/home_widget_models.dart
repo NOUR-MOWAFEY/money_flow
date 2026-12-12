@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
@@ -12,6 +14,12 @@ class HomeWidgetSnapshot {
     required this.pinnedMode,
     required this.currency,
     required this.primaryColorValue,
+    this.surfaceColorValue = 0xFF303030,
+    this.surfaceElevatedColorValue = 0xFF484848,
+    this.borderColorValue = 0xFF454545,
+    this.textColorValue = 0xFFFFFFFF,
+    this.onPrimaryColorValue = 0xFFFFFFFF,
+    this.isDark = true,
   });
 
   final HomeWidgetSettings settings;
@@ -19,15 +27,28 @@ class HomeWidgetSnapshot {
   final PinnedCategoriesMode pinnedMode;
   final String currency;
   final int primaryColorValue;
+  final int surfaceColorValue;
+  final int surfaceElevatedColorValue;
+  final int borderColorValue;
+  final int textColorValue;
+  final int onPrimaryColorValue;
+  final bool isDark;
 
   Map<String, dynamic> toPayload({List<String> iconPaths = const []}) {
     final categories = quickCategories
         .take(PinnedCategoriesResolver.maxQuickCategories)
         .toList();
+    final fallbackIconColor = Color(textColorValue);
 
     return <String, dynamic>{
       'currency': currency,
       'primaryColor': primaryColorValue,
+      'surfaceColor': surfaceColorValue,
+      'surfaceElevatedColor': surfaceElevatedColorValue,
+      'borderColor': borderColorValue,
+      'textColor': textColorValue,
+      'onPrimaryColor': onPrimaryColorValue,
+      'isDark': isDark,
       'amountMode': settings.amountMode.name,
       'quickAmounts': settings.normalizedAmounts,
       'categories': List<Map<String, dynamic>>.generate(categories.length, (
@@ -38,8 +59,12 @@ class HomeWidgetSnapshot {
           'title': category.title,
           'isExpense': category.categoryType == CategoryType.expenses,
           'color': category.color.toARGB32(),
-          'iconColor': category.color.categoryIconColor.toARGB32(),
-          'containerColor': category.color.categoryContainerColor.toARGB32(),
+          'iconColor': category.color
+              .iconColorFor(isDark: isDark, fallbackIcon: fallbackIconColor)
+              .toARGB32(),
+          'containerColor': category.color
+              .containerColorFor(isDark: isDark)
+              .toARGB32(),
           if (index < iconPaths.length) 'iconPath': iconPaths[index],
         };
       }),

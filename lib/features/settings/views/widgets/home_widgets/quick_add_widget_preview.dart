@@ -119,11 +119,13 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
     required String amountText,
     required bool hasAmount,
   }) {
+    final palette = context.palette;
     final resetBg = Color.lerp(
-      const Color(0xFF303030),
+      palette.surface,
       AppColors.error,
-      0.45,
+      palette.isDark ? 0.35 : 0.16,
     )!;
+    final resetIconColor = palette.isDark ? palette.text : AppColors.error;
     const animDuration = Duration(milliseconds: 220);
 
     return Row(
@@ -155,9 +157,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
                         actionLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontFamily: 'Poppins',
-                          color: Colors.white,
+                          color: palette.onPrimary,
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
                         ),
@@ -179,9 +181,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
                         child: Text(
                           amountText,
                           maxLines: 1,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontFamily: 'Poppins',
-                            color: Colors.white,
+                            color: palette.onPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
                           ),
@@ -204,9 +206,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
               color: resetBg,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: const Icon(
+            child: Icon(
               Icons.replay_rounded,
-              color: Colors.white,
+              color: resetIconColor,
               size: 20,
             ),
           ),
