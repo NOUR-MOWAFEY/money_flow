@@ -286,4 +286,17 @@ class UserStorageService {
   /// Stream emitting whenever home screen widget customization changes.
   Stream<BoxEvent> watchHomeWidgetSettings() =>
       _box.watch().where((event) => _homeWidgetKeys.contains(event.key));
+
+  /// Clears home screen widget customization back to defaults.
+  Future<void> resetHomeWidgetSettings() async {
+    await _box.deleteAll(_homeWidgetKeys);
+  }
+
+  /// Clears daily reminder settings and last-logged timestamp back to defaults.
+  Future<void> resetReminderSettings() async {
+    await _box.deleteAll([
+      ..._reminderKeys,
+      _lastTransactionLoggedAtKey,
+    ]);
+  }
 }

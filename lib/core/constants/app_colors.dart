@@ -50,5 +50,5 @@ class AppColors {
   static Color get divider => _palette.divider;
   static const greyTrasparent = Color.fromARGB(170, 78, 121, 150);
   static const black = Colors.black;
-  static const error = Color.fromARGB(255, 158, 43, 35);
+  static const error = Color.fromARGB(255, 196, 57, 47);
 }

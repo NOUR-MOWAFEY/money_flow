@@ -97,15 +97,16 @@ class BackupService {
     if (selectedTypes.contains(BackupType.userProfile)) {
       final user = HiveService.getUserModel();
       if (user != null) {
-        final isBalanceHidden =
-            HiveService.instance.userStorage.isBalanceHidden;
-        final isAutoShowKeyboardEnabled =
-            HiveService.instance.userStorage.isAutoShowKeyboardEnabled;
+        final userStorage = HiveService.instance.userStorage;
         imagePath = user.imagePath;
         userMap = BackupDataSerializer.userToJson(
           user,
-          isBalanceHidden: isBalanceHidden,
-          isAutoShowKeyboardEnabled: isAutoShowKeyboardEnabled,
+          isBalanceHidden: userStorage.isBalanceHidden,
+          isAutoShowKeyboardEnabled: userStorage.isAutoShowKeyboardEnabled,
+          themeStyle: userStorage.themeStyle,
+          themePrimaryColorValue: userStorage.themePrimaryColorValue,
+          homeWidgetSettings: userStorage.getHomeWidgetSettings(),
+          reminderSettings: userStorage.getReminderSettings(),
         );
         dataMap[BackupType.userProfile.keyName] = userMap;
       }

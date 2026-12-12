@@ -6,8 +6,11 @@ import 'package:money_flow/features/data_management/data/models/backup_payload.d
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/data_management/data/services/backup_data_serializer.dart';
+import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
+import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 
 class BackupPayloadParser {
   const BackupPayloadParser();
@@ -121,6 +124,10 @@ class BackupPayloadParser {
       userProfile: userSection.userProfile,
       isBalanceHidden: userSection.isBalanceHidden,
       isAutoShowKeyboardEnabled: userSection.isAutoShowKeyboardEnabled,
+      themeStyle: userSection.themeStyle,
+      themePrimaryColorValue: userSection.themePrimaryColorValue,
+      homeWidgetSettings: userSection.homeWidgetSettings,
+      reminderSettings: userSection.reminderSettings,
       profileImageBase64: userSection.imageBase64,
       profileImageExtension: userSection.imageExtension,
       fileName: fileName,
@@ -193,6 +200,10 @@ class BackupPayloadParser {
     UserModel? userProfile,
     bool? isBalanceHidden,
     bool? isAutoShowKeyboardEnabled,
+    AppThemeStyle? themeStyle,
+    int? themePrimaryColorValue,
+    HomeWidgetSettings? homeWidgetSettings,
+    ReminderSettings? reminderSettings,
     String? imageBase64,
     String? imageExtension,
   }) _parseUserProfile({
@@ -206,6 +217,10 @@ class BackupPayloadParser {
         userProfile: null,
         isBalanceHidden: null,
         isAutoShowKeyboardEnabled: null,
+        themeStyle: null,
+        themePrimaryColorValue: null,
+        homeWidgetSettings: null,
+        reminderSettings: null,
         imageBase64: null,
         imageExtension: null,
       );
@@ -213,11 +228,25 @@ class BackupPayloadParser {
 
     availableTypes.add(BackupType.userProfile);
     itemCounts[BackupType.userProfile] = 1;
+    final rawThemeStyle = rawUser['themeStyle'] as String?;
+    final rawWidgetSettings = rawUser['homeWidgetSettings'];
+    final rawReminderSettings = rawUser['reminderSettings'];
+
     return (
       userProfile: BackupDataSerializer.userFromJson(rawUser),
       isBalanceHidden: rawUser['isBalanceHidden'] as bool?,
       isAutoShowKeyboardEnabled:
           rawUser['isAutoShowKeyboardEnabled'] as bool?,
+      themeStyle: rawThemeStyle != null
+          ? AppThemeStyle.fromStorage(rawThemeStyle)
+          : null,
+      themePrimaryColorValue: (rawUser['themePrimaryColor'] as num?)?.toInt(),
+      homeWidgetSettings: rawWidgetSettings is Map<String, dynamic>
+          ? BackupDataSerializer.homeWidgetSettingsFromJson(rawWidgetSettings)
+          : null,
+      reminderSettings: rawReminderSettings is Map<String, dynamic>
+          ? BackupDataSerializer.reminderSettingsFromJson(rawReminderSettings)
+          : null,
       imageBase64: rawUser['imageBase64'] as String?,
       imageExtension: rawUser['imageExtension'] as String?,
     );

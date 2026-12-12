@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
@@ -226,16 +227,38 @@ class RestoreService {
       isFirstTime: false,
     );
 
+    final userStorage = HiveService.instance.userStorage;
     await HiveService.saveUserModel(userToSave);
     if (payload.isBalanceHidden != null) {
-      await HiveService.instance.userStorage.setBalanceHidden(
-        payload.isBalanceHidden!,
-      );
+      await userStorage.setBalanceHidden(payload.isBalanceHidden!);
     }
     if (payload.isAutoShowKeyboardEnabled != null) {
-      await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(
+      await userStorage.setAutoShowKeyboardEnabled(
         payload.isAutoShowKeyboardEnabled!,
       );
+    }
+    if (payload.themeStyle != null) {
+      await userStorage.setThemeStyle(payload.themeStyle!);
+    }
+    if (payload.themePrimaryColorValue != null) {
+      await userStorage.setThemePrimaryColorValue(
+        payload.themePrimaryColorValue!,
+      );
+    } else if (payload.themeStyle != null) {
+      await userStorage.resetThemePrimaryColor();
+    }
+    if (payload.homeWidgetSettings != null) {
+      await userStorage.saveHomeWidgetSettings(payload.homeWidgetSettings!);
+    }
+    if (payload.reminderSettings != null) {
+      await userStorage.saveReminderSettings(payload.reminderSettings!);
+      try {
+        await NotificationService.instance.syncSchedule(
+          payload.reminderSettings!,
+        );
+      } catch (_) {
+        // Ignore if notification plugin is unavailable (e.g. unit tests).
+      }
     }
   }
 

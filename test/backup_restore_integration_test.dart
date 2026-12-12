@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
+import 'package:money_flow/core/services/app_initializer.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
@@ -13,9 +15,34 @@ import 'package:money_flow/features/data_management/data/services/restore_servic
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
+import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
+import 'package:money_flow/features/security/data/services/pin_service.dart';
+import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
+import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
+import 'package:money_flow/features/themes/data/theme_color_helper.dart';
+import 'package:money_flow/features/themes/data/theme_presets.dart';
+import 'package:money_flow/features/themes/view_models/theme_cubit/theme_cubit.dart';
+
+class _FakePinService extends PinService {
+  _FakePinService([this._pin]);
+  String? _pin;
+
+  @override
+  Future<void> setPin(String pin) async => _pin = pin;
+
+  @override
+  Future<bool> hasPin() async => _pin != null;
+
+  @override
+  Future<bool> verifyPin(String pin) async => _pin == pin;
+
+  @override
+  Future<void> clearPin() async => _pin = null;
+}
 
 void main() {
   late Directory hiveDir;
@@ -365,5 +392,172 @@ void main() {
         'Coffee',
       ]);
     });
+  });
+
+  group('Theme, Widget, Reminder & Security Settings Backup/Restore/Reset', () {
+    test(
+      'backs up, resets, and restores theme, home widget, and reminder settings',
+      () async {
+        final userStorage = HiveService.instance.userStorage;
+        await HiveService.saveUserModel(
+          UserModel(name: 'Nour', defaultCurrency: 'USD', isFirstTime: false),
+        );
+        await userStorage.setThemeStyle(AppThemeStyle.pureDark);
+        await userStorage.setThemePrimaryColorValue(0xFF10B981);
+        await userStorage.saveHomeWidgetSettings(
+          const HomeWidgetSettings(
+            quickAmounts: [15, 30, 60, 120],
+            amountMode: HomeWidgetAmountMode.exact,
+          ),
+        );
+        await userStorage.saveReminderSettings(
+          const ReminderSettings(
+            isEnabled: true,
+            mode: ReminderMode.manual,
+            autoCount: 4,
+            manualTimes: [
+              ReminderTime(hour: 9, minute: 30),
+              ReminderTime(hour: 20, minute: 15),
+            ],
+            pauseMode: ReminderPauseMode.cooldown,
+          ),
+        );
+
+        final jsonStr = backupService.generateBackupJson({
+          BackupType.userProfile,
+        });
+
+        await resetService.resetData({BackupType.userProfile});
+        expect(userStorage.themeStyle, AppThemeStyle.dark);
+        expect(userStorage.themePrimaryColorValue, isNull);
+        expect(
+          userStorage.getHomeWidgetSettings().normalizedAmounts,
+          HomeWidgetSettings.defaultQuickAmounts,
+        );
+        expect(
+          userStorage.getHomeWidgetSettings().amountMode,
+          HomeWidgetAmountMode.additive,
+        );
+        expect(userStorage.getReminderSettings().isEnabled, isFalse);
+        expect(userStorage.getReminderSettings().mode, ReminderMode.auto);
+
+        final themeCubit = ThemeCubit();
+        addTearDown(themeCubit.close);
+        expect(themeCubit.state.style, AppThemeStyle.dark);
+        expect(themeCubit.state.primaryColor, ThemePresets.defaultBlue);
+
+        final payload = restoreService.parseBackupJson(jsonStr);
+        expect(payload.themeStyle, AppThemeStyle.pureDark);
+        expect(payload.themePrimaryColorValue, 0xFF10B981);
+        expect(payload.homeWidgetSettings?.normalizedAmounts, [15, 30, 60, 120]);
+        expect(
+          payload.homeWidgetSettings?.amountMode,
+          HomeWidgetAmountMode.exact,
+        );
+        expect(payload.reminderSettings?.isEnabled, isTrue);
+        expect(payload.reminderSettings?.mode, ReminderMode.manual);
+        expect(payload.reminderSettings?.manualTimes, const [
+          ReminderTime(hour: 9, minute: 30),
+          ReminderTime(hour: 20, minute: 15),
+        ]);
+        expect(
+          payload.reminderSettings?.pauseMode,
+          ReminderPauseMode.cooldown,
+        );
+
+        await restoreService.restoreData(
+          payload: payload,
+          selectedTypes: {BackupType.userProfile},
+          mode: RestoreMode.replace,
+        );
+        await Future<void>.delayed(Duration.zero);
+
+        expect(userStorage.themeStyle, AppThemeStyle.pureDark);
+        expect(userStorage.themePrimaryColorValue, 0xFF10B981);
+        expect(themeCubit.state.style, AppThemeStyle.pureDark);
+        expect(
+          themeCubit.state.primaryColor,
+          ThemeColorHelper.normalizeForTheme(
+            const Color(0xFF10B981),
+            AppThemeStyle.pureDark.brightness,
+          ),
+        );
+        expect(
+          userStorage.getHomeWidgetSettings().normalizedAmounts,
+          [15, 30, 60, 120],
+        );
+        expect(
+          userStorage.getHomeWidgetSettings().amountMode,
+          HomeWidgetAmountMode.exact,
+        );
+        final restoredReminders = userStorage.getReminderSettings();
+        expect(restoredReminders.isEnabled, isTrue);
+        expect(restoredReminders.mode, ReminderMode.manual);
+        expect(restoredReminders.manualTimes, const [
+          ReminderTime(hour: 9, minute: 30),
+          ReminderTime(hour: 20, minute: 15),
+        ]);
+        expect(restoredReminders.pauseMode, ReminderPauseMode.cooldown);
+      },
+    );
+
+    test(
+      'resetting userProfile clears PIN and app lock settings',
+      () async {
+        await AppLockSettingsService.init();
+        final lockSettings = AppLockSettingsService();
+        final fakePinService = _FakePinService('1234');
+        await lockSettings.setAppLockEnabled(true);
+        await lockSettings.setBiometricEnabled(true);
+        await lockSettings.setPinLength(4);
+        await HiveService.saveUserModel(
+          UserModel(name: 'Nour', isFirstTime: false),
+        );
+
+        final customReset = ResetService(
+          pinService: fakePinService,
+          appLockSettingsService: lockSettings,
+        );
+        await customReset.resetData({BackupType.userProfile});
+
+        expect(HiveService.isFirstTime, isTrue);
+        expect(await fakePinService.hasPin(), isFalse);
+        expect(lockSettings.isAppLockEnabled(), isFalse);
+        expect(lockSettings.isBiometricEnabled(), isFalse);
+        expect(lockSettings.getPinLength(), 6);
+      },
+    );
+
+    test(
+      'AppInitializer.clearAppLockIfFirstTime clears stale PIN only when isFirstTime is true',
+      () async {
+        await AppLockSettingsService.init();
+        final lockSettings = AppLockSettingsService();
+        final fakePinService = _FakePinService('654321');
+        await lockSettings.setAppLockEnabled(true);
+        await lockSettings.setBiometricEnabled(true);
+
+        // When user has completed onboarding, lock & PIN stay intact.
+        await HiveService.saveUserModel(
+          UserModel(name: 'Nour', isFirstTime: false),
+        );
+        await AppInitializer.clearAppLockIfFirstTime(
+          pinService: fakePinService,
+          settingsService: lockSettings,
+        );
+        expect(await fakePinService.hasPin(), isTrue);
+        expect(lockSettings.isAppLockEnabled(), isTrue);
+
+        // When isFirstTime is true (e.g. fresh install / iOS reinstall / reset), clear them.
+        await HiveService.deleteUserModel();
+        await AppInitializer.clearAppLockIfFirstTime(
+          pinService: fakePinService,
+          settingsService: lockSettings,
+        );
+        expect(await fakePinService.hasPin(), isFalse);
+        expect(lockSettings.isAppLockEnabled(), isFalse);
+        expect(lockSettings.isBiometricEnabled(), isFalse);
+      },
+    );
   });
 }

@@ -4,6 +4,7 @@ import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
+import 'package:money_flow/features/security/data/services/pin_service.dart';
 
 /// Coordinates one-time application startup tasks in dependency order.
 abstract final class AppInitializer {
@@ -21,10 +22,29 @@ abstract final class AppInitializer {
       _runSafely('NotificationService.init', NotificationService.instance.init),
     ]);
 
+    // Clear stale Keychain/app-lock data on first launch (fresh install,
+    // iOS reinstall, or after Profile & Settings reset).
+    await _runSafely('AppInitializer.clearAppLockIfFirstTime', () async {
+      await clearAppLockIfFirstTime();
+    });
+
     // Drain any widget-queued transactions before syncing reminder schedules
     // so last-logged timestamps reflect quick-add entries.
     await _runSafely('HomeWidgetService.init', HomeWidgetService.instance.init);
     await _syncReminders();
+  }
+
+  /// Clears stored PIN and app lock preferences when [isFirstTime] is true.
+  static Future<void> clearAppLockIfFirstTime({
+    bool? isFirstTime,
+    PinService? pinService,
+    AppLockSettingsService? settingsService,
+  }) async {
+    if (!(isFirstTime ?? HiveService.isFirstTime)) return;
+    await Future.wait([
+      (settingsService ?? AppLockSettingsService()).reset(),
+      (pinService ?? PinService()).clearPin(),
+    ]);
   }
 
   static Future<void> _syncReminders() async {

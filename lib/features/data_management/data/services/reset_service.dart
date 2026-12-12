@@ -1,8 +1,17 @@
 import 'package:money_flow/core/services/hive_service.dart';
+import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
+import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
+import 'package:money_flow/features/security/data/services/pin_service.dart';
 
 class ResetService {
-  const ResetService();
+  const ResetService({
+    this.pinService,
+    this.appLockSettingsService,
+  });
+
+  final PinService? pinService;
+  final AppLockSettingsService? appLockSettingsService;
 
   int getCountForType(BackupType type) => type.count;
 
@@ -44,10 +53,32 @@ class ResetService {
     }
 
     if (selectedTypes.contains(BackupType.userProfile)) {
-      await HiveService.deleteUserModel();
-      await HiveService.instance.userStorage.setBalanceHidden(false);
-      await HiveService.instance.userStorage.setAutoShowKeyboardEnabled(true);
-      await HiveService.instance.pinnedCategoriesStorage.clearAll();
+      await _resetProfileAndSettings();
+    }
+  }
+
+  Future<void> _resetProfileAndSettings() async {
+    final userStorage = HiveService.instance.userStorage;
+    await HiveService.deleteUserModel();
+    await userStorage.setBalanceHidden(false);
+    await userStorage.setAutoShowKeyboardEnabled(true);
+    await userStorage.resetThemePrimaryColor();
+    await userStorage.resetThemeStyle();
+    await userStorage.resetHomeWidgetSettings();
+    await userStorage.resetReminderSettings();
+    await HiveService.instance.pinnedCategoriesStorage.clearAll();
+
+    try {
+      await NotificationService.instance.cancelAllReminders();
+    } catch (_) {
+      // Ignore if notification plugin is unavailable (e.g. unit tests).
+    }
+
+    await (appLockSettingsService ?? AppLockSettingsService()).reset();
+    try {
+      await (pinService ?? PinService()).clearPin();
+    } catch (_) {
+      // Ignore if secure storage channel is unavailable (e.g. unit tests).
     }
   }
 }

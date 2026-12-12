@@ -7,10 +7,13 @@ import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
+import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 class BackupDataSerializer {
@@ -180,6 +183,10 @@ class BackupDataSerializer {
     UserModel user, {
     bool? isBalanceHidden,
     bool? isAutoShowKeyboardEnabled,
+    AppThemeStyle? themeStyle,
+    int? themePrimaryColorValue,
+    HomeWidgetSettings? homeWidgetSettings,
+    ReminderSettings? reminderSettings,
     String? imageBase64,
     String? imageExtension,
   }) {
@@ -190,6 +197,18 @@ class BackupDataSerializer {
     if (isAutoShowKeyboardEnabled != null) {
       json['isAutoShowKeyboardEnabled'] = isAutoShowKeyboardEnabled;
     }
+    if (themeStyle != null) {
+      json['themeStyle'] = themeStyle.id;
+    }
+    if (themePrimaryColorValue != null) {
+      json['themePrimaryColor'] = themePrimaryColorValue;
+    }
+    if (homeWidgetSettings != null) {
+      json['homeWidgetSettings'] = homeWidgetSettingsToJson(homeWidgetSettings);
+    }
+    if (reminderSettings != null) {
+      json['reminderSettings'] = reminderSettingsToJson(reminderSettings);
+    }
     if (imageBase64 != null) {
       json['imageBase64'] = imageBase64;
     }
@@ -197,6 +216,99 @@ class BackupDataSerializer {
       json['imageExtension'] = imageExtension;
     }
     return json;
+  }
+
+  static Map<String, dynamic> homeWidgetSettingsToJson(
+    HomeWidgetSettings settings,
+  ) {
+    return {
+      'quickAmounts': settings.normalizedAmounts,
+      'amountMode': settings.amountMode.name,
+    };
+  }
+
+  static HomeWidgetSettings homeWidgetSettingsFromJson(
+    Map<String, dynamic> json,
+  ) {
+    final rawAmounts = json['quickAmounts'];
+    final parsedAmounts = <double>[];
+    if (rawAmounts is List) {
+      for (final item in rawAmounts) {
+        if (item is num && item.toDouble() > 0) {
+          parsedAmounts.add(item.toDouble());
+        }
+      }
+    }
+    final normalized = List<double>.generate(
+      HomeWidgetSettings.quickAmountsCount,
+      (index) => index < parsedAmounts.length
+          ? parsedAmounts[index]
+          : HomeWidgetSettings.defaultQuickAmounts[index],
+    );
+    final modeName = json['amountMode'] as String?;
+    final amountMode = HomeWidgetAmountMode.values.firstWhere(
+      (mode) => mode.name == modeName,
+      orElse: () => HomeWidgetAmountMode.additive,
+    );
+    return HomeWidgetSettings(
+      quickAmounts: normalized,
+      amountMode: amountMode,
+    );
+  }
+
+  static Map<String, dynamic> reminderSettingsToJson(
+    ReminderSettings settings,
+  ) {
+    return {
+      'isEnabled': settings.isEnabled,
+      'mode': settings.mode.name,
+      'autoCount': settings.autoCount.clamp(
+        ReminderSettings.minCount,
+        ReminderSettings.maxCount,
+      ),
+      'manualTimes': settings.manualTimes
+          .take(ReminderSettings.maxCount)
+          .map((t) => t.toStorageString())
+          .toList(),
+      'pauseMode': settings.pauseMode.name,
+    };
+  }
+
+  static ReminderSettings reminderSettingsFromJson(Map<String, dynamic> json) {
+    final isEnabled = (json['isEnabled'] as bool?) ?? false;
+    final modeName = json['mode'] as String?;
+    final mode = ReminderMode.values.firstWhere(
+      (m) => m.name == modeName,
+      orElse: () => ReminderMode.auto,
+    );
+    final rawAutoCount = (json['autoCount'] as num?)?.toInt() ?? 3;
+    final autoCount = rawAutoCount.clamp(
+      ReminderSettings.minCount,
+      ReminderSettings.maxCount,
+    );
+    final rawTimes = json['manualTimes'];
+    final parsedTimes = rawTimes is List
+        ? rawTimes
+              .whereType<String>()
+              .map(ReminderTime.tryParse)
+              .whereType<ReminderTime>()
+              .toList()
+        : <ReminderTime>[];
+    final manualTimes = parsedTimes.isEmpty
+        ? const [ReminderTime(hour: 21, minute: 0)]
+        : (parsedTimes..sort());
+    final pauseModeName = json['pauseMode'] as String?;
+    final pauseMode = ReminderPauseMode.values.firstWhere(
+      (m) => m.name == pauseModeName,
+      orElse: () => ReminderPauseMode.off,
+    );
+    return ReminderSettings(
+      isEnabled: isEnabled,
+      mode: mode,
+      autoCount: autoCount,
+      manualTimes: manualTimes.take(ReminderSettings.maxCount).toList(),
+      pauseMode: pauseMode,
+    );
   }
 
   static UserModel userFromJson(Map<String, dynamic> json) {

@@ -46,4 +46,10 @@ class AppLockSettingsService {
       SecurityConstants.normalizePinLength(length),
     );
   }
+
+  /// Resets all app lock preferences back to their defaults.
+  Future<void> reset() async {
+    if (!Hive.isBoxOpen(boxName)) return;
+    await _box.clear();
+  }
 }
