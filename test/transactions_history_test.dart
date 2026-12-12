@@ -1,15 +1,22 @@
 import 'dart:async';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:money_flow/core/constants/app_theme.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
+import 'package:money_flow/features/transactions/views/widgets/custom_floating_action_button.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_history_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_type_filter.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
+import 'package:money_flow/features/transactions_history/view_model/transactions_history_scroll_controller.dart';
+import 'package:money_flow/features/transactions_history/views/transactions_history_view.dart';
+import 'package:money_flow/features/transactions_history/views/widgets/scroll_to_top_button.dart';
 import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_list.dart';
 import 'package:money_flow/features/transactions_history/views/widgets/transactions_history_tile.dart';
 
@@ -339,6 +346,127 @@ void main() {
       expect(builtTiles.length, greaterThan(0));
       expect(builtTiles.length, lessThan(30));
     });
+  });
+
+  group('TransactionsHistoryView ScrollToTopButton Tests', () {
+    late Directory tempDir;
+    late FakeHiveService fakeHiveService;
+
+    setUpAll(() {
+      HiveService.registerAdapters();
+    });
+
+    setUp(() async {
+      tempDir = await Directory.systemTemp.createTemp(
+        'transactions_history_view_test_',
+      );
+      Hive.init(tempDir.path);
+      await HiveService.openBoxes();
+
+      final baseDate = DateTime(2026, 12, 4, 12);
+      fakeHiveService = FakeHiveService()
+        ..transactions = List.generate(
+          60,
+          (i) => TransactionModel(
+            id: 'tx_$i',
+            title: 'Item $i',
+            amount: 10.0 + i,
+            isExpense: true,
+            date: baseDate.subtract(Duration(hours: i)),
+          ),
+        );
+    });
+
+    tearDown(() async {
+      fakeHiveService.dispose();
+      await Hive.close();
+      if (tempDir.existsSync()) {
+        await tempDir.delete(recursive: true);
+      }
+    });
+
+    testWidgets(
+      'shows scroll-to-top button above FAB on scroll down and scrolls to top on tap',
+      (tester) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.buildTheme(
+              style: AppThemeStyle.dark,
+              primaryColor: const Color(0xFF007AFF),
+            ),
+            home: TransactionsHistoryView(hiveService: fakeHiveService),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.byTooltip('Scroll to top'), findsNothing);
+
+        final scrollableFinder = find.byType(CustomScrollView);
+        await tester.drag(scrollableFinder, const Offset(0, -600));
+        await tester.pumpAndSettle();
+
+        final scrollToTopFinder = find.byTooltip('Scroll to top');
+        expect(scrollToTopFinder, findsOneWidget);
+
+        final scrollToTopRect = tester.getRect(scrollToTopFinder);
+        final fabRect = tester.getRect(find.byType(CustomFloatingActionButton));
+        expect(scrollToTopRect.bottom, lessThan(fabRect.top));
+
+        await tester.tap(scrollToTopFinder);
+        await tester.pumpAndSettle();
+
+        final scrollView = tester.widget<CustomScrollView>(scrollableFinder);
+        expect(scrollView.controller?.offset, 0);
+        expect(find.byTooltip('Scroll to top'), findsNothing);
+        expect(find.byType(ScrollToTopButton), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'TransactionsHistoryScrollController notifies only when threshold is crossed',
+      (tester) async {
+        final controller = TransactionsHistoryScrollController(
+          showThreshold: 150,
+        );
+        addTearDown(controller.dispose);
+
+        var notifications = 0;
+        controller.addListener(() => notifications++);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            home: ListView.builder(
+              controller: controller.scrollController,
+              itemCount: 40,
+              itemBuilder: (_, index) =>
+                  SizedBox(height: 60, child: Text('Row $index')),
+            ),
+          ),
+        );
+
+        expect(controller.showScrollToTop, isFalse);
+
+        controller.scrollController.jumpTo(100);
+        expect(controller.showScrollToTop, isFalse);
+        expect(notifications, 0);
+
+        controller.scrollController.jumpTo(220);
+        expect(controller.showScrollToTop, isTrue);
+        expect(notifications, 1);
+
+        controller.scrollController.jumpTo(300);
+        expect(controller.showScrollToTop, isTrue);
+        expect(notifications, 1);
+
+        final scrollFuture = controller.scrollToTop();
+        await tester.pumpAndSettle();
+        await scrollFuture;
+
+        expect(controller.scrollController.offset, 0);
+        expect(controller.showScrollToTop, isFalse);
+        expect(notifications, 2);
+      },
+    );
   });
 }
 

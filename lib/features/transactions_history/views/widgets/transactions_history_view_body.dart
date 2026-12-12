@@ -15,7 +15,9 @@ import 'package:money_flow/features/transactions_history/views/widgets/transacti
 import 'package:sliver_tools/sliver_tools.dart';
 
 class TransactionsHistoryViewBody extends StatelessWidget {
-  const TransactionsHistoryViewBody({super.key});
+  const TransactionsHistoryViewBody({super.key, this.scrollController});
+
+  final ScrollController? scrollController;
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +26,7 @@ class TransactionsHistoryViewBody extends StatelessWidget {
         horizontal: AppDimensions.viewPadding,
       ),
       child: CustomScrollView(
+        controller: scrollController,
         slivers: [
           const SliverToBoxAdapter(
             child: Column(
@@ -79,7 +82,9 @@ class TransactionsHistoryViewBody extends StatelessWidget {
             },
           ),
           const SliverToBoxAdapter(
-            child: SizedBox(height: AppDimensions.viewBottomSpaceWithFlaoting),
+            child: SizedBox(
+              height: AppDimensions.viewBottomSpaceWithFlaoting + 30,
+            ),
           ),
         ],
       ),
