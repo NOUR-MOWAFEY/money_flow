@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
 
@@ -26,7 +27,7 @@ class PeriodTotalsRow extends StatelessWidget {
       children: [
         CustomText(
           '$currency ${period.totalSpent.toStringAsFixed(0)} / ${period.totalLimit.toStringAsFixed(0)}',
-          color: Colors.white70,
+          color: context.palette.textSecondary,
           style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500),
         ),
         CustomText(

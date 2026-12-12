@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/home/views/total_balance_view.dart';
 import 'package:money_flow/features/home/views/widgets/current_balance_text.dart';
@@ -32,16 +32,19 @@ class HomeViewAppBar extends StatelessWidget {
             children: [
               Row(
                 mainAxisSize: MainAxisSize.min,
-                children: const [
+                children: [
                   CustomText(
                     'Current Balance',
-                    style: TextStyle(fontSize: 14, color: AppColors.bg),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: context.palette.textSecondary,
+                    ),
                   ),
-                  SizedBox(width: 4),
+                  const SizedBox(width: 4),
                   Icon(
                     Icons.chevron_right_rounded,
                     size: 16,
-                    color: Colors.white70,
+                    color: context.palette.textSecondary,
                   ),
                 ],
               ),

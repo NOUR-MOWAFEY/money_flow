@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
@@ -43,10 +43,10 @@ class _CurrentBalanceTextState extends State<CurrentBalanceText> {
               fit: BoxFit.scaleDown,
               child: CustomText(
                 displayText,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.bg,
+                  color: context.palette.text,
                 ),
               ),
             );

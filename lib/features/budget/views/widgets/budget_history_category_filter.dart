@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
@@ -40,7 +40,7 @@ class BudgetHistoryCategoryFilter extends StatelessWidget {
           BudgetHistoryCategoryChip(
             label: 'All',
             icon: Icons.apps_rounded,
-            accentColor: AppColors.primary,
+            accentColor: context.palette.primary,
             isSelected: selectedCategoryTitle == null,
             onTap: () => onSelected(null),
           ),

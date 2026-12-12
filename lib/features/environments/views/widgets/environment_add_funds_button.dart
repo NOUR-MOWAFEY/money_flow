@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentAddFundsButton extends StatelessWidget {
@@ -12,6 +12,7 @@ class EnvironmentAddFundsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -21,10 +22,10 @@ class EnvironmentAddFundsButton extends StatelessWidget {
           vertical: 6,
         ),
         decoration: BoxDecoration(
-          color: AppColors.primary.withValues(alpha: 0.25),
+          color: palette.primary.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: AppColors.primary.withValues(alpha: 0.5),
+            color: palette.primary.withValues(alpha: 0.45),
             width: 1,
           ),
         ),
@@ -34,15 +35,15 @@ class EnvironmentAddFundsButton extends StatelessWidget {
             Icon(
               Icons.add_circle_outline,
               size: 15,
-              color: AppColors.primary,
+              color: palette.primary,
             ),
             const SizedBox(width: 5),
-            const CustomText(
+            CustomText(
               'Add Funds',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: palette.text,
               ),
             ),
           ],

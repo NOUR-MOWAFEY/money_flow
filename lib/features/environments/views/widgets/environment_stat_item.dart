@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentStatItem extends StatelessWidget {
@@ -16,14 +16,15 @@ class EnvironmentStatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
           label,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 11,
-            color: Colors.white54,
+            color: palette.textMuted,
           ),
         ),
         const SizedBox(height: 4),
@@ -32,7 +33,7 @@ class EnvironmentStatItem extends StatelessWidget {
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
-            color: valueColor ?? AppColors.text,
+            color: valueColor ?? palette.text,
           ),
         ),
       ],

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/currency_model.dart';
 import 'package:money_flow/features/settings/view_model/currency_picker_cubit/currency_picker_cubit.dart';
@@ -68,6 +68,7 @@ class _CurrencyListViewItemContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return InkWell(
       borderRadius: BorderRadius.circular(20),
 
@@ -79,11 +80,11 @@ class _CurrencyListViewItemContainer extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.transparentPrimary.withValues(alpha: .4)
-              : AppColors.black1,
+              ? palette.transparentPrimary.withValues(alpha: .4)
+              : palette.surface,
 
           border: Border.all(
-            color: isSelected ? AppColors.primary : Colors.transparent,
+            color: isSelected ? palette.primary : Colors.transparent,
             width: 2,
           ),
           borderRadius: BorderRadius.circular(20),
@@ -130,12 +131,13 @@ class _CurrencyFlag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return CircleAvatar(
       radius: 24,
       backgroundColor: isSelected
-          ? AppColors.transparentPrimary
-          : AppColors.black2,
-      child: Text(currency.flag, style: TextStyle(fontSize: 20)),
+          ? palette.transparentPrimary
+          : palette.surfaceElevated,
+      child: Text(currency.flag, style: const TextStyle(fontSize: 20)),
     );
   }
 }

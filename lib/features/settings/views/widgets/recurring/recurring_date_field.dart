@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
@@ -71,12 +71,12 @@ class RecurringDateField extends StatelessWidget {
                   height: 56,
                   width: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.black1,
+                    color: context.palette.surface,
                     borderRadius: BorderRadius.circular(16),
                   ),
-                  child: const Icon(
+                  child: Icon(
                     Icons.close_rounded,
-                    color: AppColors.icon,
+                    color: context.palette.icon,
                     size: 20,
                   ),
                 ),

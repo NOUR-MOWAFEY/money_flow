@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/onboarding/data/models/onboarding_slide_model.dart';
 
 class OnboardingSlideIllustration extends StatelessWidget {
@@ -14,7 +14,7 @@ class OnboardingSlideIllustration extends StatelessWidget {
       height: 180,
       decoration: BoxDecoration(
         gradient: RadialGradient(
-          colors: [slide.accentColor.withAlpha(50), AppColors.black1],
+          colors: [slide.accentColor.withAlpha(50), context.palette.surface],
           radius: 0.85,
         ),
         shape: BoxShape.circle,

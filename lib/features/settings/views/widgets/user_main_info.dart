@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/user_avatar.dart';
@@ -47,7 +47,7 @@ class _UserMainInfoState extends State<UserMainInfo> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.black1,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -72,16 +72,23 @@ class _UserMainInfoState extends State<UserMainInfo> {
                         ),
                       ),
                       const SizedBox(height: 2),
-                      const CustomText(
+                      CustomText(
                         'Tap to edit profile',
-                        style: TextStyle(fontSize: 12, color: Colors.white54),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: context.palette.textMuted,
+                        ),
                       ),
                     ],
                   ),
                 ),
                 const SizedBox(width: 4),
 
-                const FaIcon(FontAwesomeIcons.chevronRight, size: 16),
+                FaIcon(
+                  FontAwesomeIcons.chevronRight,
+                  size: 16,
+                  color: context.palette.iconMuted,
+                ),
 
                 const SizedBox(width: 16),
               ],

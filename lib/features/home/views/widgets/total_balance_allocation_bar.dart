@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class TotalBalanceAllocationBar extends StatelessWidget {
   const TotalBalanceAllocationBar({
@@ -17,18 +17,19 @@ class TotalBalanceAllocationBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return ClipRRect(
       borderRadius: BorderRadius.circular(6),
       child: Container(
         height: 8,
         width: double.infinity,
-        color: Colors.white.withValues(alpha: 0.08),
+        color: palette.subtleFill,
         child: hasPositiveFunds
             ? Row(
                 children: [
                   Flexible(
                     flex: (mainRatio * 1000).toInt().clamp(1, 1000),
-                    child: Container(color: AppColors.primary),
+                    child: Container(color: palette.primary),
                   ),
                   const SizedBox(width: 2),
                   Flexible(

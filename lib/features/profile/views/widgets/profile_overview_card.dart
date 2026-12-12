@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -8,35 +8,36 @@ class ProfileOverviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final transactionsCount = HiveService.instance.transactionCount;
     final budgetsCount = HiveService.instance.budgetCount;
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.shield_outlined, size: 18, color: AppColors.primary),
+              Icon(Icons.shield_outlined, size: 18, color: palette.primary),
               const SizedBox(width: 8),
-              const CustomText(
+              CustomText(
                 'Account & Storage',
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: palette.text,
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
-          const Divider(color: Colors.white10, height: 1),
+          Divider(color: palette.divider, height: 1),
           const SizedBox(height: 12),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -46,13 +47,13 @@ class ProfileOverviewCard extends StatelessWidget {
                 value: transactionsCount.toString(),
                 icon: Icons.receipt_long_rounded,
               ),
-              Container(width: 1, height: 36, color: Colors.white10),
+              Container(width: 1, height: 36, color: palette.divider),
               _InfoMetric(
                 label: 'Budgets',
                 value: budgetsCount.toString(),
                 icon: Icons.pie_chart_outline_rounded,
               ),
-              Container(width: 1, height: 36, color: Colors.white10),
+              Container(width: 1, height: 36, color: palette.divider),
               const _InfoMetric(
                 label: 'Storage',
                 value: 'Local / Hive',
@@ -79,22 +80,23 @@ class _InfoMetric extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       children: [
-        Icon(icon, size: 20, color: Colors.white54),
+        Icon(icon, size: 20, color: palette.textMuted),
         const SizedBox(height: 6),
         CustomText(
           value,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: palette.text,
           ),
         ),
         const SizedBox(height: 2),
         CustomText(
           label,
-          style: const TextStyle(fontSize: 11, color: Colors.white38),
+          style: TextStyle(fontSize: 11, color: palette.textSubtle),
         ),
       ],
     );

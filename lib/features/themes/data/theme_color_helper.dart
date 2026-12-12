@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 
-/// Pure color utilities for normalizing and deriving dark-theme primary colors.
+/// Pure color utilities for normalizing and deriving theme primary colors.
 class ThemeColorHelper {
   static const double maxPrimaryLuminance = 0.28;
   static const double maxPrimaryLightness = 0.62;
+
+  /// Normalizes [color] for the given [brightness] so white button text and
+  /// accent surfaces stay legible across light and dark themes.
+  static Color normalizeForTheme(Color color, Brightness brightness) {
+    return normalizeForDarkTheme(color);
+  }
 
   /// Darkens overly bright colors so white foreground text and icons remain
   /// legible on buttons, toggles, and badges in the dark theme.
@@ -30,10 +36,14 @@ class ThemeColorHelper {
 
   static Color transparentFor(Color primary) => primary.withAlpha(160);
 
-  static Color loadingIndicatorFor(Color primary) {
+  static Color loadingIndicatorFor(
+    Color primary, {
+    Brightness brightness = Brightness.dark,
+  }) {
     final hsl = HSLColor.fromColor(primary);
+    final delta = brightness == Brightness.light ? -0.06 : 0.08;
     return hsl
-        .withLightness((hsl.lightness + 0.08).clamp(0.0, 0.72))
+        .withLightness((hsl.lightness + delta).clamp(0.12, 0.72))
         .toColor();
   }
 }

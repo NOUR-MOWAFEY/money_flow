@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
@@ -21,8 +21,9 @@ class WidgetQuickAmountsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final amounts = settings.normalizedAmounts;
-    final primary = Theme.of(context).primaryColor;
+    final primary = palette.primary;
     final isAdditive = settings.amountMode == HomeWidgetAmountMode.additive;
 
     return SettingsSection(
@@ -32,11 +33,11 @@ class WidgetQuickAmountsSection extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: CustomText(
                   'Tap any chip below to customize its amount',
-                  color: AppColors.grey,
-                  style: TextStyle(fontSize: 12),
+                  color: palette.textMuted,
+                  style: const TextStyle(fontSize: 12),
                 ),
               ),
               GestureDetector(
@@ -90,7 +91,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
             current: settings.amountMode,
             values: HomeWidgetAmountMode.values,
             itemLabelBuilder: (mode) => mode.label,
-            backgroundColor: AppColors.black2,
+            backgroundColor: palette.surfaceElevated,
             onChanged: (mode) {
               context.read<HomeWidgetSettingsCubit>().setAmountMode(mode);
             },
@@ -100,7 +101,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
             isAdditive
                 ? 'Tapping a chip adds to the current widget amount (e.g. +100 then +50 = 150).'
                 : 'Tapping a chip sets the widget amount directly to that value.',
-            color: AppColors.grey,
+            color: palette.textMuted,
             style: const TextStyle(fontSize: 12, height: 1.4),
           ),
         ],

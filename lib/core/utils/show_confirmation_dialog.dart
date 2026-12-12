@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -13,7 +14,7 @@ class CustomConfirmationDialog extends StatelessWidget {
     this.confirmTitle = 'Delete',
     this.cancelTitle = 'Cancel',
     this.confirmColor = AppColors.error,
-    this.cancelColor = AppColors.black1,
+    this.cancelColor,
     this.icon = CupertinoIcons.exclamationmark_circle,
     this.iconColor = AppColors.error,
     this.descriptionColor,
@@ -28,7 +29,7 @@ class CustomConfirmationDialog extends StatelessWidget {
   final String confirmTitle;
   final String cancelTitle;
   final Color confirmColor;
-  final Color cancelColor;
+  final Color? cancelColor;
   final IconData icon;
   final Color iconColor;
   final Color? descriptionColor;
@@ -39,10 +40,11 @@ class CustomConfirmationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final descriptionText = CustomText(
       description,
       textAlign: TextAlign.center,
-      color: descriptionColor ?? Colors.white,
+      color: descriptionColor ?? palette.text,
       style: const TextStyle(
         fontSize: 14,
         height: 1.4,
@@ -50,7 +52,7 @@ class CustomConfirmationDialog extends StatelessWidget {
     );
 
     return AlertDialog(
-      backgroundColor: AppColors.bg,
+      backgroundColor: palette.bg,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: Column(
         children: [
@@ -109,7 +111,7 @@ class CustomConfirmationDialog extends StatelessWidget {
           title: cancelTitle,
           width: 100,
           height: 42,
-          color: cancelColor,
+          color: cancelColor ?? palette.surface,
           textSize: 14,
           onTap: onCancel ?? () => Navigator.pop(context, false),
         ),
@@ -134,7 +136,7 @@ class ShowConfirmationDialog {
     String confirmTitle = 'Delete',
     String cancelTitle = 'Cancel',
     Color confirmColor = AppColors.error,
-    Color cancelColor = AppColors.black1,
+    Color? cancelColor,
     IconData icon = CupertinoIcons.exclamationmark_circle,
     Color iconColor = AppColors.error,
     Color? descriptionColor,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -26,7 +27,7 @@ class PinnedSelectedPreview extends StatelessWidget {
                 count: categories.length,
                 label: '/ 4 pinned',
                 icon: Icons.push_pin_rounded,
-                color: AppColors.primary,
+                color: context.palette.primary,
               ),
               const Spacer(),
               if (categories.isNotEmpty)
@@ -48,10 +49,10 @@ class PinnedSelectedPreview extends StatelessWidget {
           const SizedBox(height: 12),
 
           if (categories.isEmpty)
-            const CustomText(
+            CustomText(
               'Tap any category below to pin it (up to 4).',
-              color: AppColors.grey,
-              style: TextStyle(fontSize: 12),
+              color: context.palette.textMuted,
+              style: const TextStyle(fontSize: 12),
             )
           else
             Wrap(
@@ -100,7 +101,7 @@ class _PinnedChip extends StatelessWidget {
               style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.close_rounded, size: 14, color: AppColors.text),
+            Icon(Icons.close_rounded, size: 14, color: context.palette.text),
           ],
         ),
       ),

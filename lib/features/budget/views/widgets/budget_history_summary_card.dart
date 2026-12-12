@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
 import 'package:money_flow/features/budget/data/models/budget_history_summary.dart';
@@ -20,6 +21,7 @@ class BudgetHistorySummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final unit = periodType == BudgetPeriod.monthly ? 'month' : 'week';
     final countText =
         '${summary.totalPeriods} ${summary.totalPeriods == 1 ? unit : '${unit}s'} tracked';
@@ -30,9 +32,9 @@ class BudgetHistorySummaryCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Column(
         children: [
@@ -41,7 +43,7 @@ class BudgetHistorySummaryCard extends StatelessWidget {
             children: [
               CustomText(
                 countText,
-                color: Colors.white70,
+                color: palette.textSecondary,
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -54,7 +56,7 @@ class BudgetHistorySummaryCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          const Divider(color: Colors.white10, height: 1),
+          Divider(color: palette.divider, height: 1),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -62,12 +64,12 @@ class BudgetHistorySummaryCard extends StatelessWidget {
                 child: StatMetricItem(
                   label: 'Avg. Spent (${summary.averagePercentage}%)',
                   value: '$currency ${summary.averageSpent.toStringAsFixed(0)}',
-                  color: AppColors.loadingIndicator,
+                  color: palette.loadingIndicator,
                   icon: Icons.bar_chart_rounded,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
                 ),
               ),
-              Container(width: 1, height: 36, color: Colors.white10),
+              Container(width: 1, height: 36, color: palette.divider),
               Expanded(
                 child: StatMetricItem(
                   label: isNetPositive ? 'Net Under Limit' : 'Net Over Limit',

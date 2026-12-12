@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class RestoreModeOptionTile extends StatelessWidget {
@@ -24,9 +25,10 @@ class RestoreModeOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final activeColor = isDestructive && isSelected
         ? AppColors.error
-        : AppColors.primary;
+        : palette.primary;
 
     return Material(
       color: Colors.transparent,
@@ -37,10 +39,10 @@ class RestoreModeOptionTile extends StatelessWidget {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: isSelected ? activeColor.withAlpha(25) : AppColors.black1,
+            color: isSelected ? activeColor.withAlpha(25) : palette.surface,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isSelected ? activeColor : AppColors.grey.withAlpha(40),
+              color: isSelected ? activeColor : palette.subtleBorder,
               width: isSelected ? 1.5 : 1,
             ),
           ),
@@ -59,7 +61,7 @@ class RestoreModeOptionTile extends StatelessWidget {
                         const SizedBox(width: 6),
                         CustomText(
                           title,
-                          color: isSelected ? activeColor : AppColors.text,
+                          color: isSelected ? activeColor : palette.text,
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
@@ -74,10 +76,10 @@ class RestoreModeOptionTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     CustomText(
                       subtitle,
-                      color: AppColors.text.withAlpha(140),
+                      color: palette.text.withAlpha(140),
                       style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.text.withAlpha(140),
+                        color: palette.text.withAlpha(140),
                         height: 1.3,
                       ),
                     ),

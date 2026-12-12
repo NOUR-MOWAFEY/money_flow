@@ -30,8 +30,8 @@ class BudgetHistoryChartHelper {
 
           return BarTooltipItem(
             '${item.label}\n',
-            const TextStyle(
-              color: Colors.white70,
+            TextStyle(
+              color: AppColors.palette.textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
@@ -77,7 +77,9 @@ class BudgetHistoryChartHelper {
               space: 8,
               child: CustomText(
                 chartPeriods[index].shortLabel,
-                color: isTouched ? Colors.white : Colors.white60,
+                color: isTouched
+                    ? AppColors.palette.text
+                    : AppColors.palette.textMuted,
                 style: TextStyle(
                   fontWeight: isTouched ? FontWeight.bold : FontWeight.normal,
                   fontSize: 12,

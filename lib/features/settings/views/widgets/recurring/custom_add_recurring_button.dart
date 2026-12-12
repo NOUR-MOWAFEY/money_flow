@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/settings/views/add_recurring_transactions_view.dart';
 
 class CustomAddRecurringButton extends StatelessWidget {
@@ -16,11 +16,11 @@ class CustomAddRecurringButton extends StatelessWidget {
             builder: (context) => const AddRecurringTransactionsView(),
           ),
         ),
-        icon: const Icon(
+        icon: Icon(
           Icons.add_rounded,
           size: 24,
           fontWeight: FontWeight.w500,
-          color: AppColors.icon,
+          color: context.palette.icon,
         ),
       ),
     );

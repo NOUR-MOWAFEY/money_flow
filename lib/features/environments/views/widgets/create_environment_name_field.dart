@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -15,17 +16,18 @@ class CreateEnvironmentNameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Row(
+        Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CustomText(
               'Environment Name',
               style: TextStyle(
                 fontSize: 14,
-                color: Colors.white70,
+                color: palette.textSecondary,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -33,7 +35,7 @@ class CreateEnvironmentNameField extends StatelessWidget {
               'Max $maxLength chars',
               style: TextStyle(
                 fontSize: 12,
-                color: Colors.white38,
+                color: palette.textSubtle,
               ),
             ),
           ],

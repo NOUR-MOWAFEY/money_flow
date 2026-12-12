@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -27,6 +27,7 @@ class _SettleEnvironmentDialogState extends State<SettleEnvironmentDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     String currency = 'EGP';
     try {
       currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
@@ -35,7 +36,7 @@ class _SettleEnvironmentDialogState extends State<SettleEnvironmentDialog> {
     final hasRemainder = remaining > 0;
 
     return AlertDialog(
-      backgroundColor: AppColors.bg,
+      backgroundColor: palette.bg,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: const SettleEnvironmentDialogHeader(),
       content: Column(
@@ -44,9 +45,9 @@ class _SettleEnvironmentDialogState extends State<SettleEnvironmentDialog> {
           CustomText(
             'Are you sure you want to complete "${widget.environment.name}"? This marks the environment as finished.',
             textAlign: TextAlign.center,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: Colors.white70,
+              color: palette.textSecondary,
               height: 1.4,
             ),
           ),
@@ -67,7 +68,7 @@ class _SettleEnvironmentDialogState extends State<SettleEnvironmentDialog> {
           title: 'Cancel',
           width: 100,
           height: 42,
-          color: AppColors.black1,
+          color: palette.surface,
           textSize: 14,
           onTap: () => Navigator.of(context).pop(),
         ),

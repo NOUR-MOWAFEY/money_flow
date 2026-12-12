@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
 
@@ -20,7 +20,7 @@ class TransactionsHistorySortSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.black1,
+      backgroundColor: context.palette.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -33,6 +33,7 @@ class TransactionsHistorySortSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -45,7 +46,7 @@ class TransactionsHistorySortSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: palette.subtleBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -62,17 +63,17 @@ class TransactionsHistorySortSheet extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
                   _getSortIcon(sortOption),
-                  color: isSelected ? AppColors.primary : Colors.white70,
+                  color: isSelected ? palette.primary : palette.textSecondary,
                 ),
                 title: CustomText(
                   sortOption.label,
                   style: TextStyle(
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                    color: isSelected ? AppColors.primary : Colors.white,
+                    color: isSelected ? palette.primary : palette.text,
                   ),
                 ),
                 trailing: isSelected
-                    ? Icon(Icons.check_circle, color: AppColors.primary)
+                    ? Icon(Icons.check_circle, color: palette.primary)
                     : null,
                 onTap: () {
                   Navigator.pop(context);

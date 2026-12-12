@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentCardBalanceRow extends StatelessWidget {
@@ -17,17 +18,18 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const CustomText(
+            CustomText(
               'Remaining',
               style: TextStyle(
                 fontSize: 11,
-                color: Colors.white54,
+                color: palette.textMuted,
               ),
             ),
             const SizedBox(height: 2),
@@ -36,7 +38,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: isClosed ? Colors.white54 : Colors.white,
+                color: isClosed ? palette.textMuted : palette.text,
               ),
             ),
           ],
@@ -44,19 +46,19 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            const CustomText(
+            CustomText(
               'Allocated',
               style: TextStyle(
                 fontSize: 11,
-                color: Colors.white54,
+                color: palette.textMuted,
               ),
             ),
             const SizedBox(height: 2),
             CustomText(
               '$currency ${initialAmount.toStringAsFixed(2)}',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 14,
-                color: Colors.white60,
+                color: palette.textSecondary,
                 fontWeight: FontWeight.w500,
               ),
             ),

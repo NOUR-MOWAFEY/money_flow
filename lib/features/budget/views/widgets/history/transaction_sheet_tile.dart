@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -24,7 +25,7 @@ class TransactionSheetTile extends StatelessWidget {
       ),
       subtitle: CustomText(
         DateFormatter.time12h(transaction.date),
-        color: Colors.white54,
+        color: context.palette.textMuted,
         style: const TextStyle(fontSize: 12),
       ),
       trailing: CustomText(

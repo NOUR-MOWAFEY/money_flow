@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_cubit.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_state.dart';
@@ -29,9 +30,12 @@ class OnboardingSetupStep extends StatelessWidget {
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
-            const CustomText(
+            CustomText(
               'Configure your profile and primary currency',
-              style: TextStyle(fontSize: 13, color: Colors.white54),
+              style: TextStyle(
+                fontSize: 13,
+                color: context.palette.textMuted,
+              ),
             ),
             const SizedBox(height: 28),
             BlocSelector<OnboardingCubit, OnboardingState, String?>(

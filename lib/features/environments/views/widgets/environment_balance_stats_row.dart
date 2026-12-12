@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/environments/views/widgets/environment_stat_item.dart';
 
@@ -35,7 +36,7 @@ class EnvironmentBalanceStatsRow extends StatelessWidget {
         EnvironmentStatItem(
           label: 'Remaining',
           value: '$currency ${environment.currentBalance.toStringAsFixed(2)}',
-          valueColor: isClosed ? Colors.white54 : cardColor,
+          valueColor: isClosed ? context.palette.textMuted : cardColor,
         ),
       ],
     );

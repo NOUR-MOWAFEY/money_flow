@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -24,7 +24,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.black1,
+      backgroundColor: context.palette.surface,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -54,6 +54,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final categoryList = _uniqueCategories;
 
     return SafeArea(
@@ -67,7 +68,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: palette.subtleBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -84,15 +85,15 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                   _CategorySheetTile(
                     title: 'All Categories',
                     icon: Icons.apps,
-                    iconColor: Colors.white70,
-                    avatarColor: AppColors.black2,
+                    iconColor: palette.textSecondary,
+                    avatarColor: palette.surfaceElevated,
                     isSelected: selectedCategory == null,
                     onTap: () {
                       Navigator.pop(context);
                       onSelected(null);
                     },
                   ),
-                  const Divider(color: Colors.white12),
+                  Divider(color: palette.divider),
                   ...categoryList.map((cat) {
                     return _CategorySheetTile(
                       title: cat.title,
@@ -135,6 +136,8 @@ class _CategorySheetTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+    final titleColor = isSelected ? palette.primary : palette.text;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
@@ -144,14 +147,14 @@ class _CategorySheetTile extends StatelessWidget {
       ),
       title: CustomText(
         title,
-        color: isSelected ? AppColors.primary : Colors.white,
+        color: titleColor,
         style: TextStyle(
           fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-          color: isSelected ? AppColors.primary : Colors.white,
+          color: titleColor,
         ),
       ),
       trailing: isSelected
-          ? Icon(Icons.check_circle, color: AppColors.primary)
+          ? Icon(Icons.check_circle, color: palette.primary)
           : null,
       onTap: onTap,
     );

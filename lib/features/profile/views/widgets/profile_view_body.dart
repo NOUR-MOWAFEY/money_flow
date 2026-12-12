@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/profile/view_model/profile_cubit/profile_cubit.dart';
 import 'package:money_flow/features/profile/view_model/profile_cubit/profile_state.dart';
@@ -63,7 +63,9 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
       builder: (context, state) {
         if (state.isLoading) {
           return Center(
-            child: CircularProgressIndicator(color: AppColors.primary),
+            child: CircularProgressIndicator(
+              color: context.palette.loadingIndicator,
+            ),
           );
         }
 

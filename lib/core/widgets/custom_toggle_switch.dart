@@ -1,6 +1,6 @@
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/string_utils.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -15,7 +15,7 @@ class CustomToggleSwitch<T> extends StatefulWidget {
     this.borderWidth = 4.0,
     this.selectedIconScale = 1.08,
     this.indicatorColor,
-    this.backgroundColor = AppColors.black1,
+    this.backgroundColor,
     this.fontSize,
   });
 
@@ -27,7 +27,7 @@ class CustomToggleSwitch<T> extends StatefulWidget {
   final double borderWidth;
   final double selectedIconScale;
   final Color? indicatorColor;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final double? fontSize;
 
   @override
@@ -88,8 +88,8 @@ class _CustomToggleSwitchState<T> extends State<CustomToggleSwitch<T>> {
                   style: TextStyle(
                     fontSize: resolvedFontSize,
                     color: _currentValue == item
-                        ? Colors.white
-                        : Colors.black54,
+                        ? context.palette.onPrimary
+                        : context.palette.textMuted,
                   ),
                 ),
               ),
@@ -106,9 +106,8 @@ class _CustomToggleSwitchState<T> extends State<CustomToggleSwitch<T>> {
           style: ToggleStyle(
             borderColor: Colors.transparent,
             borderRadius: BorderRadius.circular(32),
-            indicatorColor:
-                widget.indicatorColor ?? Theme.of(context).primaryColor,
-            backgroundColor: widget.backgroundColor,
+            indicatorColor: widget.indicatorColor ?? context.palette.primary,
+            backgroundColor: widget.backgroundColor ?? context.palette.surface,
             boxShadow: const [],
           ),
         );

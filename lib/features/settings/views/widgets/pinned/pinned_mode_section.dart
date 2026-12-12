@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
@@ -15,6 +15,7 @@ class PinnedModeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final description = mode == PinnedCategoriesMode.mostUsed
         ? 'Automatically shows your top 4 most frequently used categories when adding a transaction.'
         : 'Manually pick up to 4 categories to pin under the category field when adding a transaction.';
@@ -28,7 +29,7 @@ class PinnedModeSection extends StatelessWidget {
             current: mode,
             values: PinnedCategoriesMode.values,
             itemLabelBuilder: (item) => item.label,
-            backgroundColor: AppColors.black2,
+            backgroundColor: palette.surfaceElevated,
             onChanged: (selected) {
               context.read<PinnedCategoriesCubit>().setMode(selected);
             },
@@ -38,7 +39,7 @@ class PinnedModeSection extends StatelessWidget {
 
           CustomText(
             description,
-            color: AppColors.grey,
+            color: palette.textMuted,
             style: const TextStyle(
               fontSize: 12,
               fontWeight: FontWeight.w400,

@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
 import 'package:money_flow/features/budget/views/widgets/history/budget_history_chart_helper.dart';
@@ -38,20 +38,22 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
     );
     final maxY = max(maxVal * 1.25, 10).ceilToDouble();
 
+    final palette = context.palette;
+
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomText(
+          CustomText(
             'Spent vs Budget Limit',
-            color: AppColors.text,
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            color: palette.text,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           const BudgetHistoryChartLegend(
@@ -81,10 +83,10 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
                   show: true,
                   drawVerticalLine: false,
                   horizontalInterval: max(maxY / 4, 1.0),
-                  getDrawingHorizontalLine: (_) => const FlLine(
-                    color: Colors.white10,
+                  getDrawingHorizontalLine: (_) => FlLine(
+                    color: palette.subtleFill,
                     strokeWidth: 1,
-                    dashArray: [4, 4],
+                    dashArray: const [4, 4],
                   ),
                 ),
                 alignment: BarChartAlignment.spaceAround,

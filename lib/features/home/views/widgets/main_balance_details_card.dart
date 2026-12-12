@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
 import 'package:money_flow/features/home/views/widgets/main_balance_header.dart';
@@ -27,6 +28,7 @@ class MainBalanceDetailsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final balanceText = isHidden
         ? '$currency ••••••'
         : '${mainBalance < 0 ? '-' : ''}$currency ${mainBalance.abs().toStringAsFixed(2)}';
@@ -35,10 +37,10 @@ class MainBalanceDetailsCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(22),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.08),
+          color: palette.subtleBorder,
           width: 1,
         ),
       ),
@@ -54,12 +56,12 @@ class MainBalanceDetailsCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
-                color: mainBalance < 0 ? AppColors.error : AppColors.text,
+                color: mainBalance < 0 ? AppColors.error : palette.text,
               ),
             ),
           ),
           const SizedBox(height: 16),
-          const Divider(color: Colors.white10, height: 1),
+          Divider(color: palette.divider, height: 1),
           const SizedBox(height: 14),
           Row(
             children: [
@@ -76,7 +78,7 @@ class MainBalanceDetailsCard extends StatelessWidget {
               Container(
                 height: 36,
                 width: 1,
-                color: Colors.white10,
+                color: palette.divider,
                 margin: const EdgeInsets.symmetric(horizontal: 8),
               ),
               Expanded(
@@ -93,7 +95,7 @@ class MainBalanceDetailsCard extends StatelessWidget {
           ),
           if (onTapHistory != null) ...[
             const SizedBox(height: 14),
-            const Divider(color: Colors.white10, height: 1),
+            Divider(color: palette.divider, height: 1),
             const SizedBox(height: 10),
             MainBalanceHistoryFooter(
               transactionCount: transactionCount,

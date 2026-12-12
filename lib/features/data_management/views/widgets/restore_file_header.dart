@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 
@@ -19,6 +19,7 @@ class RestoreFileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final fileName = payload.fileName ?? 'backup.json';
     final dateFormatted = payload.exportDate != null
         ? DateFormat('MMM dd, yyyy · hh:mm a').format(payload.exportDate!)
@@ -28,9 +29,9 @@ class RestoreFileHeader extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: AppColors.grey.withAlpha(50)),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,18 +65,19 @@ class _FileMetaRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       children: [
         Container(
           padding: const EdgeInsets.all(10),
           decoration: BoxDecoration(
-            color: AppColors.primary.withAlpha(35),
+            color: palette.primary.withAlpha(35),
             borderRadius: BorderRadius.circular(12),
           ),
           child: FaIcon(
             FontAwesomeIcons.fileLines,
             size: 18,
-            color: AppColors.primary,
+            color: palette.primary,
           ),
         ),
         const SizedBox(width: 12),
@@ -95,10 +97,10 @@ class _FileMetaRow extends StatelessWidget {
               const SizedBox(height: 2),
               CustomText(
                 'Exported: $dateFormatted',
-                color: AppColors.text.withAlpha(140),
+                color: palette.text.withAlpha(140),
                 style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.text.withAlpha(140),
+                  color: palette.text.withAlpha(140),
                 ),
               ),
             ],
@@ -130,10 +132,11 @@ class _ItemCountBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.primary.withAlpha(20),
+        color: palette.primary.withAlpha(20),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(
@@ -142,12 +145,12 @@ class _ItemCountBadge extends StatelessWidget {
           Icon(
             Icons.check_circle_outline_rounded,
             size: 15,
-            color: AppColors.primary,
+            color: palette.primary,
           ),
           const SizedBox(width: 6),
           CustomText(
             '$count total items found in backup',
-            color: AppColors.primary,
+            color: palette.primary,
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
           ),
         ],

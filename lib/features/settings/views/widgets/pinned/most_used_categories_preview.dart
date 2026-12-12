@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
@@ -43,19 +43,20 @@ class _MostUsedTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final isExpense = category.categoryType == CategoryType.expenses;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
-        color: AppColors.black2,
+        color: palette.surfaceElevated,
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
         children: [
           CustomText(
             '#$rank',
-            color: AppColors.grey,
+            color: palette.textMuted,
             style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
           ),
           const SizedBox(width: 10),

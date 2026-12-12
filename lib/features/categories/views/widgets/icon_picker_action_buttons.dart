@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 /// Cancel and Use action buttons for the icon picker dialog footer.
@@ -19,7 +19,7 @@ class IconPickerActionButtons extends StatelessWidget {
       children: [
         CustomButton(
           width: 90,
-          color: AppColors.black1,
+          color: context.palette.surface,
           title: 'Cancel',
           textSize: 14,
           onTap: onCancel,

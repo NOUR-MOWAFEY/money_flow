@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/income_expense_bar_data.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_bar_chart_legend.dart';
@@ -42,7 +43,7 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.text,
+              color: context.palette.text,
             ),
           ),
 
@@ -67,10 +68,10 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
                   show: true,
                   drawVerticalLine: false,
                   horizontalInterval: (maxY / 4).clamp(50, 1000).toDouble(),
-                  getDrawingHorizontalLine: (_) => const FlLine(
-                    color: Colors.white10,
+                  getDrawingHorizontalLine: (_) => FlLine(
+                    color: context.palette.subtleFill,
                     strokeWidth: 1,
-                    dashArray: [4, 4],
+                    dashArray: const [4, 4],
                   ),
                 ),
                 alignment: BarChartAlignment.spaceAround,
@@ -87,7 +88,7 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
     return BarTouchData(
       enabled: true,
       touchTooltipData: BarTouchTooltipData(
-        getTooltipColor: (_) => AppColors.bg,
+        getTooltipColor: (_) => context.palette.bg,
         tooltipMargin: 8,
         tooltipPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         getTooltipItem: (group, _, rod, rodIndex) {
@@ -101,8 +102,8 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
 
           return BarTooltipItem(
             '${item.label}\n',
-            const TextStyle(
-              color: Colors.white70,
+            TextStyle(
+              color: context.palette.textSecondary,
               fontSize: 12,
               fontWeight: FontWeight.bold,
             ),
@@ -151,7 +152,9 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
               child: CustomText(
                 chartData[index].label,
                 style: TextStyle(
-                  color: isTouched ? Colors.white : Colors.white60,
+                  color: isTouched
+                      ? context.palette.text
+                      : context.palette.textMuted,
                   fontWeight: isTouched ? FontWeight.bold : FontWeight.normal,
                   fontSize: 12,
                 ),

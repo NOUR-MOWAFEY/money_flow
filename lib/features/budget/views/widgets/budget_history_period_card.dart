@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/budget_history_helper.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
@@ -60,18 +60,19 @@ class _BudgetHistoryPeriodCardState extends State<BudgetHistoryPeriodCard> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final period = widget.period;
     final statusColor = period.statusColor;
     final hasBreakdown = !widget.isSingleCategory && period.items.isNotEmpty;
 
     return Container(
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: period.isCurrent
-              ? AppColors.primary.withValues(alpha: 0.45)
-              : Colors.white10,
+              ? palette.primary.withValues(alpha: 0.45)
+              : palette.subtleBorder,
         ),
       ),
       child: Column(
@@ -105,10 +106,10 @@ class _BudgetHistoryPeriodCardState extends State<BudgetHistoryPeriodCard> {
                   ),
                   if (widget.isSingleCategory) ...[
                     const SizedBox(height: 8),
-                    const CustomText(
+                    CustomText(
                       'Tap to inspect expenses',
-                      color: Colors.white38,
-                      style: TextStyle(fontSize: 11),
+                      color: palette.textSubtle,
+                      style: const TextStyle(fontSize: 11),
                     ),
                   ],
                 ],

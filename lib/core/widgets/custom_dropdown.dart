@@ -1,6 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class CustomDropdown<T> extends StatelessWidget {
@@ -30,6 +30,7 @@ class CustomDropdown<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return DropdownButtonHideUnderline(
       child: DropdownButton2<T>(
         isExpanded: true,
@@ -40,7 +41,10 @@ class CustomDropdown<T> extends StatelessWidget {
                 value: item,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Text(itemLabelBuilder(item), style: itemTextStyle),
+                  child: Text(
+                    itemLabelBuilder(item),
+                    style: itemTextStyle.copyWith(color: palette.text),
+                  ),
                 ),
               ),
             )
@@ -48,19 +52,19 @@ class CustomDropdown<T> extends StatelessWidget {
 
         onChanged: onChanged,
 
-        hint: CustomText(hintText ?? '', style: TextStyle(fontWeight: .w600)),
+        hint: CustomText(hintText ?? '', style: const TextStyle(fontWeight: .w600)),
 
         buttonStyleData: ButtonStyleData(
           height: height,
           padding: const EdgeInsets.symmetric(horizontal: 16),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: AppColors.black1,
+            color: palette.surface,
           ),
         ),
 
-        iconStyleData: const IconStyleData(
-          icon: Icon(Icons.keyboard_arrow_down_rounded),
+        iconStyleData: IconStyleData(
+          icon: Icon(Icons.keyboard_arrow_down_rounded, color: palette.icon),
           iconSize: 22,
         ),
 
@@ -69,7 +73,7 @@ class CustomDropdown<T> extends StatelessWidget {
           isOverButton: true,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            color: AppColors.black1,
+            color: palette.surface,
             boxShadow: const [],
           ),
         ),

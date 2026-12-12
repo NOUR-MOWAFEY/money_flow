@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -15,12 +15,13 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -32,12 +33,12 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const CustomText(
+                      CustomText(
                         'Deduct from Main Balance',
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
-                          color: AppColors.text,
+                          color: context.palette.text,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -45,9 +46,9 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
                         value
                             ? 'Allocates this amount by recording a main transaction expense so it cannot be spent elsewhere.'
                             : 'Initializes the environment directly without touching your main balance.',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white54,
+                          color: context.palette.textMuted,
                           height: 1.3,
                         ),
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentBalanceItemAmount extends StatelessWidget {
@@ -26,23 +27,26 @@ class EnvironmentBalanceItemAmount extends StatelessWidget {
         ? '$currency ••••••'
         : '$currency ${initialAmount.toStringAsFixed(2)}';
 
+    final palette = context.palette;
+    final amountColor = isClosed ? palette.textMuted : palette.text;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         CustomText(
           balanceText,
-          color: isClosed ? Colors.white60 : Colors.white,
+          color: amountColor,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
-            color: isClosed ? Colors.white60 : Colors.white,
+            color: amountColor,
           ),
         ),
         const SizedBox(height: 2),
         CustomText(
           'of $initialText',
-          color: Colors.white38,
-          style: const TextStyle(fontSize: 11, color: Colors.white38),
+          color: palette.textSubtle,
+          style: TextStyle(fontSize: 11, color: palette.textSubtle),
         ),
       ],
     );

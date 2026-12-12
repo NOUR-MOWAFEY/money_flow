@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -15,6 +15,7 @@ class EnvironmentCardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final cardColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
 
@@ -47,7 +48,7 @@ class EnvironmentCardHeader extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: isClosed ? Colors.white54 : AppColors.text,
+                  color: isClosed ? palette.textMuted : palette.text,
                   decoration: isClosed ? TextDecoration.lineThrough : null,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -57,9 +58,9 @@ class EnvironmentCardHeader extends StatelessWidget {
                 const SizedBox(height: 4),
                 CustomText(
                   environment.description,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white54,
+                    color: palette.textMuted,
                     overflow: TextOverflow.ellipsis,
                   ),
                   maxLines: 1,

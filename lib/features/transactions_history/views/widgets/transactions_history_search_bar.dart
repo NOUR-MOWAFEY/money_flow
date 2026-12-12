@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_search_bar.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
 
@@ -80,7 +80,7 @@ class _TransactionsHistorySearchBarState
                   )
                 : null,
             filled: true,
-            fillColor: AppColors.black1,
+            fillColor: context.palette.surface,
             borderRadius: 16,
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 14,

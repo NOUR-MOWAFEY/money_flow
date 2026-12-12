@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class CustomSettingsTile extends StatelessWidget {
@@ -37,12 +37,13 @@ class CustomSettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final row = Row(
       children: [
         CircleAvatar(
           radius: 22,
-          backgroundColor: AppColors.black2,
-          child: FaIcon(icon, color: AppColors.icon, size: iconSize),
+          backgroundColor: palette.surfaceElevated,
+          child: FaIcon(icon, color: palette.icon, size: iconSize),
         ),
         SizedBox(width: iconSpacing),
         Expanded(
@@ -53,7 +54,7 @@ class CustomSettingsTile extends StatelessWidget {
               SizedBox(height: wrapInCard ? 4 : 2),
               CustomText(
                 subtitle,
-                color: AppColors.grey,
+                color: palette.textMuted,
                 maxLines: subtitleMaxLines,
                 style: const TextStyle(
                   fontSize: 12,
@@ -68,7 +69,11 @@ class CustomSettingsTile extends StatelessWidget {
           trailing!,
         ] else if (showChevronWhenNoTrailing) ...[
           const SizedBox(width: 4),
-          const FaIcon(FontAwesomeIcons.chevronRight, size: 16),
+          FaIcon(
+            FontAwesomeIcons.chevronRight,
+            size: 16,
+            color: palette.iconMuted,
+          ),
           const SizedBox(width: 12),
         ],
       ],
@@ -85,12 +90,12 @@ class CustomSettingsTile extends StatelessWidget {
     final container = Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: isActive
-              ? Theme.of(context).primaryColor.withAlpha(40)
-              : Colors.white.withAlpha(10),
+              ? palette.primary.withAlpha(40)
+              : palette.subtleBorder,
           width: 1.5,
         ),
       ),

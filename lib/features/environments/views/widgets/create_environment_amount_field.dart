@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -19,9 +20,9 @@ class CreateEnvironmentAmountField extends StatelessWidget {
       children: [
         CustomText(
           'Initial Amount ($currency)',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
-            color: Colors.white70,
+            color: context.palette.textSecondary,
             fontWeight: FontWeight.w600,
           ),
         ),

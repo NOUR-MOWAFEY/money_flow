@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/onboarding/data/models/onboarding_slide_model.dart';
 import 'package:money_flow/features/onboarding/views/widgets/onboarding_slide_illustration.dart';
@@ -10,6 +11,7 @@ class OnboardingSlideWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 28),
       child: Column(
@@ -19,10 +21,10 @@ class OnboardingSlideWidget extends StatelessWidget {
           const SizedBox(height: 44),
           CustomText(
             slide.title,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: palette.text,
               height: 1.25,
             ),
             textAlign: TextAlign.center,
@@ -30,9 +32,9 @@ class OnboardingSlideWidget extends StatelessWidget {
           const SizedBox(height: 14),
           CustomText(
             slide.description,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
-              color: Colors.white60,
+              color: palette.textMuted,
               height: 1.5,
             ),
             textAlign: TextAlign.center,

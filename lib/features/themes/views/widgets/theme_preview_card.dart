@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_state.dart';
@@ -11,14 +11,15 @@ class ThemePreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = state.primaryColor;
+    final palette = context.palette;
+    final primary = palette.primary;
 
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: palette.subtleBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,29 +27,57 @@ class ThemePreviewCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const CustomText(
+              CustomText(
                 'Preview',
-                color: Colors.white70,
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                color: palette.textSecondary,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: primary.withValues(alpha: 0.18),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: primary.withValues(alpha: 0.45)),
-                ),
-                child: CustomText(
-                  state.selectedLabel,
-                  color: Colors.white,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 9,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: palette.subtleFill,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: palette.subtleBorder),
+                    ),
+                    child: CustomText(
+                      state.styleLabel,
+                      color: palette.textSecondary,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
-                ),
+                  const SizedBox(width: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: primary.withValues(alpha: 0.18),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: primary.withValues(alpha: 0.45)),
+                    ),
+                    child: CustomText(
+                      state.selectedLabel,
+                      color: palette.text,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -58,7 +87,7 @@ class ThemePreviewCard extends StatelessWidget {
             child: LinearProgressIndicator(
               value: 0.68,
               minHeight: 7,
-              backgroundColor: Colors.white10,
+              backgroundColor: palette.subtleFill,
               valueColor: AlwaysStoppedAnimation<Color>(primary),
             ),
           ),
@@ -67,7 +96,7 @@ class ThemePreviewCard extends StatelessWidget {
             title: 'Primary Button',
             height: 44,
             color: primary,
-            textColor: Colors.white,
+            textColor: palette.onPrimary,
             onTap: () {},
           ),
         ],

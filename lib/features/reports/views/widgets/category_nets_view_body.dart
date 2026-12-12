@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/view_models/category_nets_cubit/category_nets_cubit.dart';
@@ -51,13 +51,13 @@ class CategoryNetsViewBody extends StatelessWidget {
                 ),
                 const SliverToBoxAdapter(child: SizedBox(height: 16)),
                 if (state.items.isEmpty)
-                  const SliverToBoxAdapter(
+                  SliverToBoxAdapter(
                     child: ReportsCard(
                       child: Center(
                         child: CustomText(
                           'No categories found for this filter',
-                          color: Colors.white54,
-                          style: TextStyle(fontSize: 14),
+                          color: context.palette.textMuted,
+                          style: const TextStyle(fontSize: 14),
                         ),
                       ),
                     ),
@@ -65,7 +65,7 @@ class CategoryNetsViewBody extends StatelessWidget {
                 else
                   DecoratedSliver(
                     decoration: BoxDecoration(
-                      color: AppColors.black1,
+                      color: context.palette.surface,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     sliver: SliverPadding(
@@ -73,7 +73,7 @@ class CategoryNetsViewBody extends StatelessWidget {
                       sliver: SliverList.separated(
                         itemCount: state.items.length,
                         separatorBuilder: (_, _) =>
-                            const Divider(height: 22, color: AppColors.divider),
+                            Divider(height: 22, color: context.palette.divider),
                         itemBuilder: (_, index) => CategoryNetTile(
                           item: state.items[index],
                           currency: state.currency,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class CustomButton extends StatelessWidget {
@@ -25,22 +25,22 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveColor = color ?? Theme.of(context).primaryColor;
-    final isDarkSurface =
-        effectiveColor == AppColors.black1 ||
-        effectiveColor == AppColors.bg ||
-        effectiveColor == AppColors.black;
-    final defaultTextColor = isDarkSurface
-        ? AppColors.text
+    final palette = context.palette;
+    final effectiveColor = color ?? palette.primary;
+    final isNeutralSurface =
+        effectiveColor == palette.surface ||
+        effectiveColor == palette.surfaceElevated ||
+        effectiveColor == palette.bg;
+    final defaultTextColor = isNeutralSurface
+        ? palette.text
         : (effectiveColor.computeLuminance() > 0.5
-              ? AppColors.bg
+              ? const Color(0xFF16181D)
               : Colors.white);
     final effectiveTextColor = textColor ?? defaultTextColor;
 
     return InkWell(
       borderRadius: BorderRadius.circular(20),
       onTap: onTap,
-
       child: Container(
         decoration: BoxDecoration(
           color: effectiveColor,

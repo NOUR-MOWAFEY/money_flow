@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/transactions/view_models/transactions_cubit/transactions_cubit.dart';
 import 'package:money_flow/features/transactions/views/widgets/transactions_failure_body.dart';
 import 'package:money_flow/features/transactions/views/widgets/transactions_list.dart';
@@ -13,12 +13,13 @@ class TransactionsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final surface = context.palette.surface;
     return MultiSliver(
       children: [
         DecoratedSliver(
-          decoration: const BoxDecoration(
-            color: AppColors.black1,
-            borderRadius: BorderRadius.only(
+          decoration: BoxDecoration(
+            color: surface,
+            borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(26),
               topRight: Radius.circular(26),
             ),
@@ -41,11 +42,11 @@ class TransactionsSection extends StatelessWidget {
           ),
         ),
 
-        const SliverFillRemaining(
+        SliverFillRemaining(
           hasScrollBody: false,
           child: SizedBox(
             height: AppDimensions.viewBottomSpaceWithFlaoting,
-            child: ColoredBox(color: AppColors.black1),
+            child: ColoredBox(color: surface),
           ),
         ),
       ],

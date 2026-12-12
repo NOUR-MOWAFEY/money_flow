@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
 import 'package:money_flow/features/data_management/view_model/restore_cubit/restore_cubit.dart';
@@ -34,7 +34,7 @@ class RestoreEmptyState extends StatelessWidget {
             'Import transactions, categories, budgets, and settings from a previously saved JSON file.',
             style: TextStyle(
               fontSize: 13,
-              color: AppColors.text.withAlpha(150),
+              color: context.palette.text.withAlpha(150),
               height: 1.4,
             ),
           ),

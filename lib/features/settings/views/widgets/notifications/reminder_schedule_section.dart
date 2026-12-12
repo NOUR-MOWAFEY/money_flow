@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/services/reminder_schedule_helper.dart';
@@ -40,10 +40,10 @@ class ReminderScheduleSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomText(
+          CustomText(
             'Reminders per day',
-            color: AppColors.grey,
-            style: TextStyle(fontSize: 13, color: AppColors.grey),
+            color: context.palette.textMuted,
+            style: TextStyle(fontSize: 13, color: context.palette.textMuted),
           ),
           const SizedBox(height: 10),
           ReminderCountSelector(
@@ -105,7 +105,7 @@ class _ReminderSlotTile extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            color: AppColors.black2,
+            color: context.palette.surfaceElevated,
             borderRadius: BorderRadius.circular(14),
           ),
           child: Row(
@@ -138,21 +138,21 @@ class _ReminderSlotTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     CustomText(
                       messageTitle,
-                      color: AppColors.grey,
+                      color: context.palette.textMuted,
                       maxLines: 1,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12,
-                        color: AppColors.grey,
+                        color: context.palette.textMuted,
                       ),
                     ),
                   ],
                 ),
               ),
               if (isEditable)
-                const Icon(
+                Icon(
                   Icons.access_time_rounded,
                   size: 18,
-                  color: Colors.white60,
+                  color: context.palette.textMuted,
                 ),
             ],
           ),

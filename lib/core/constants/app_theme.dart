@@ -1,50 +1,79 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 
 class AppTheme {
-  static ThemeData mainTheme({Color? primaryColor}) {
-    final effectivePrimary = primaryColor ?? AppColors.defaultPrimary;
+  /// Builds a [ThemeData] configured for the given [style] and [primaryColor].
+  static ThemeData buildTheme({
+    required AppThemeStyle style,
+    required Color primaryColor,
+  }) {
+    final palette = AppPalette.from(style: style, primaryColor: primaryColor);
+    AppColors.applyPalette(palette);
 
     return ThemeData(
+      useMaterial3: true,
       fontFamily: 'Poppins',
-      iconTheme: const IconThemeData(color: AppColors.icon),
+      brightness: palette.brightness,
+      iconTheme: IconThemeData(color: palette.icon),
       colorScheme: ColorScheme.fromSeed(
-        seedColor: effectivePrimary,
-        brightness: Brightness.dark,
-        primary: effectivePrimary,
+        seedColor: palette.primary,
+        brightness: palette.brightness,
+        primary: palette.primary,
+        onPrimary: palette.onPrimary,
+        surface: palette.surface,
+        onSurface: palette.text,
       ),
-      primaryColor: effectivePrimary,
+      primaryColor: palette.primary,
+      dividerColor: palette.divider,
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: effectivePrimary),
+        style: TextButton.styleFrom(foregroundColor: palette.primary),
       ),
       datePickerTheme: DatePickerThemeData(
         dayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return effectivePrimary;
+            return palette.primary;
           }
           return null;
         }),
         todayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return effectivePrimary;
+            return palette.primary;
           }
           return null;
         }),
-        backgroundColor: AppColors.bg,
+        backgroundColor: palette.bg,
       ),
-      scaffoldBackgroundColor: AppColors.bg,
-      appBarTheme: const AppBarTheme(
+      dialogTheme: DialogThemeData(
+        backgroundColor: palette.bg,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: palette.bg,
+      ),
+      scaffoldBackgroundColor: palette.bg,
+      appBarTheme: AppBarTheme(
         elevation: 0,
         scrolledUnderElevation: 0,
-        backgroundColor: AppColors.bg,
+        backgroundColor: palette.bg,
+        foregroundColor: palette.text,
+        iconTheme: IconThemeData(color: palette.icon),
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontFamily: 'Poppins',
           fontWeight: FontWeight.bold,
           fontSize: 18,
-          color: AppColors.black,
+          color: palette.text,
         ),
       ),
+      extensions: [palette],
+    );
+  }
+
+  static ThemeData mainTheme({Color? primaryColor}) {
+    return buildTheme(
+      style: AppThemeStyle.dark,
+      primaryColor: primaryColor ?? AppColors.defaultPrimary,
     );
   }
 }

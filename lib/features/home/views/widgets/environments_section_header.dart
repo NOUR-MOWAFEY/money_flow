@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -15,23 +15,24 @@ class EnvironmentsSectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Row(
           children: [
-            const CustomText(
+            CustomText(
               'Environments',
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: palette.text,
               ),
             ),
             const SizedBox(width: 8),
             ActiveCountBadge(
               count: activeCount,
-              color: AppColors.primary,
+              color: palette.primary,
               showIcon: false,
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -15,16 +15,17 @@ class EnvironmentsSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
 
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.06),
+          color: palette.subtleBorder,
           width: 1,
         ),
       ),
@@ -34,11 +35,11 @@ class EnvironmentsSummaryCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const CustomText(
+                CustomText(
                   'Total Isolated Balance',
                   style: TextStyle(
                     fontSize: 13,
-                    color: Colors.white60,
+                    color: palette.textMuted,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -46,10 +47,10 @@ class EnvironmentsSummaryCard extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                   child: CustomText(
                     '$currency ${totalBalance.toStringAsFixed(2)}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.text,
+                      color: palette.text,
                     ),
                   ),
                 ),
@@ -59,10 +60,10 @@ class EnvironmentsSummaryCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.2),
+              color: palette.primary.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: AppColors.primary.withValues(alpha: 0.4),
+                color: palette.primary.withValues(alpha: 0.4),
               ),
             ),
             child: Row(
@@ -71,15 +72,15 @@ class EnvironmentsSummaryCard extends StatelessWidget {
                 Icon(
                   Icons.layers_rounded,
                   size: 16,
-                  color: AppColors.primary,
+                  color: palette.primary,
                 ),
                 const SizedBox(width: 6),
                 CustomText(
                   '$activeCount Active',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
-                    color: Colors.white,
+                    color: palette.text,
                   ),
                 ),
               ],

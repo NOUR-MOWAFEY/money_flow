@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
@@ -22,24 +22,25 @@ class PinLengthTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
 
+    final palette = context.palette;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white.withAlpha(10), width: 1.5),
+        border: Border.all(color: palette.subtleBorder, width: 1.5),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              const CircleAvatar(
+              CircleAvatar(
                 radius: 22,
-                backgroundColor: AppColors.black2,
+                backgroundColor: palette.surfaceElevated,
                 child: FaIcon(
                   FontAwesomeIcons.hashtag,
-                  color: AppColors.icon,
+                  color: palette.icon,
                   size: 18,
                 ),
               ),
@@ -60,7 +61,7 @@ class PinLengthTile extends StatelessWidget {
                       isAppLockEnabled
                           ? 'Using $lengthLabel PIN (verifies current PIN to switch)'
                           : 'Choose 4 or 6 digits for your PIN',
-                      color: AppColors.grey,
+                      color: palette.textMuted,
                       style: const TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w300,
@@ -77,7 +78,7 @@ class PinLengthTile extends StatelessWidget {
             current: pinLength,
             values: SecurityConstants.supportedPinLengths,
             itemLabelBuilder: (length) => '$length Digits',
-            backgroundColor: AppColors.black2,
+            backgroundColor: palette.surfaceElevated,
             onChanged: onChanged,
           ),
         ],

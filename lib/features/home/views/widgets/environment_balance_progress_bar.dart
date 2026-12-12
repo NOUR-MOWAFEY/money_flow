@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -18,6 +19,7 @@ class EnvironmentBalanceProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final percentRemaining = (progress * 100).toStringAsFixed(0);
 
     return Column(
@@ -25,9 +27,9 @@ class EnvironmentBalanceProgressBar extends StatelessWidget {
       children: [
         CustomProgressBar(
           progress: progress,
-          color: isClosed ? Colors.white24 : envColor,
+          color: isClosed ? palette.textSubtle : envColor,
           height: 5,
-          backgroundColor: Colors.white.withValues(alpha: 0.08),
+          backgroundColor: palette.subtleFill,
         ),
         const SizedBox(height: 8),
         Row(
@@ -35,9 +37,9 @@ class EnvironmentBalanceProgressBar extends StatelessWidget {
           children: [
             CustomText(
               'Spent: $spentText',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
-                color: Colors.white38,
+                color: palette.textSubtle,
               ),
             ),
             CustomText(
@@ -45,7 +47,7 @@ class EnvironmentBalanceProgressBar extends StatelessWidget {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: isClosed ? Colors.white38 : envColor,
+                color: isClosed ? palette.textSubtle : envColor,
               ),
             ),
           ],

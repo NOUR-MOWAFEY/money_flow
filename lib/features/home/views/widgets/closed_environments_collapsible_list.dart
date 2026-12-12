@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_card.dart';
@@ -29,6 +30,7 @@ class _ClosedEnvironmentsCollapsibleListState
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     if (widget.closedEnvironments.isEmpty) {
       return const SliverToBoxAdapter(child: SizedBox.shrink());
     }
@@ -53,17 +55,17 @@ class _ClosedEnvironmentsCollapsibleListState
                   children: [
                     Row(
                       children: [
-                        const Icon(
+                        Icon(
                           Icons.archive_outlined,
                           size: 16,
-                          color: Colors.white38,
+                          color: palette.textSubtle,
                         ),
                         const SizedBox(width: 8),
                         CustomText(
                           'Closed Environments (${widget.closedEnvironments.length})',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
-                            color: Colors.white54,
+                            color: palette.textMuted,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -74,7 +76,7 @@ class _ClosedEnvironmentsCollapsibleListState
                           ? Icons.keyboard_arrow_up_rounded
                           : Icons.keyboard_arrow_down_rounded,
                       size: 20,
-                      color: Colors.white38,
+                      color: palette.textSubtle,
                     ),
                   ],
                 ),

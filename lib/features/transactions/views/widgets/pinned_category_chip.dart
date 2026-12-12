@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 
@@ -17,6 +17,7 @@ class PinnedCategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final isExpense = category.categoryType == CategoryType.expenses;
 
     return GestureDetector(
@@ -27,12 +28,12 @@ class PinnedCategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? category.color.categoryContainerColor
-              : AppColors.black1,
+              : palette.surface,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected
                 ? category.color.categoryIconColor
-                : Colors.white.withAlpha(15),
+                : palette.subtleBorder,
             width: 1.5,
           ),
         ),

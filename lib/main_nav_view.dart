@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/budget/views/budget_view.dart';
@@ -23,10 +23,6 @@ class MainNavView extends StatefulWidget {
 }
 
 class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
-  // ---------- Colors ----------
-  static const Color _inactiveColor = Colors.white24;
-  static final Color _barColor = AppColors.bg;
-
   StreamSubscription<void>? _notificationSub;
   StreamSubscription<WidgetLaunchRequest>? _widgetLaunchSub;
 
@@ -83,80 +79,103 @@ class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
 
     if (!NotificationService.instance.consumePendingAddTransaction()) return;
 
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(builder: (_) => const AddTransactionView()),
-    );
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute(builder: (_) => const AddTransactionView()));
   }
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = Theme.of(context).primaryColor;
+    final palette = context.palette;
+    final activeColor = palette.primary;
+    final inactiveColor = palette.textSubtle;
 
     return BlocListener<AppLockCubit, AppLockState>(
       listenWhen: (_, current) => current is AppLockUnlocked,
       listener: (_, _) => _openPendingAddTransactionIfUnlocked(),
       child: PersistentTabView(
-        tabs: _buildTabs(activeColor),
+        tabs: _buildTabs(activeColor, inactiveColor),
         navBarOverlap: const NavBarOverlap.full(),
         backgroundColor: Colors.transparent,
         keepNavigatorHistory: false,
         resizeToAvoidBottomInset: false,
-        navBarBuilder: (navBarConfig) => _buildNavBar(navBarConfig),
+        navBarBuilder: (navBarConfig) => _buildNavBar(navBarConfig, palette.bg),
       ),
     );
   }
 
   // ---------- Tabs ----------
-  List<PersistentTabConfig> _buildTabs(Color activeColor) {
+  List<PersistentTabConfig> _buildTabs(Color activeColor, Color inactiveColor) {
     return [
-      _homeTab(activeColor),
-      _chartsTab(activeColor),
-      _budgetTab(activeColor),
-      _transactionsHistoryTab(activeColor),
-      _settingsTab(activeColor),
+      _homeTab(activeColor, inactiveColor),
+      _chartsTab(activeColor, inactiveColor),
+      _budgetTab(activeColor, inactiveColor),
+      _transactionsHistoryTab(activeColor, inactiveColor),
+      _settingsTab(activeColor, inactiveColor),
     ];
   }
 
-  PersistentTabConfig _homeTab(Color activeColor) {
+  PersistentTabConfig _homeTab(Color activeColor, Color inactiveColor) {
     return PersistentTabConfig(
       screen: const HomeView(),
-      item: _customIconConfig(FontAwesomeIcons.solidHouse, "Home", activeColor),
+      item: _customIconConfig(
+        FontAwesomeIcons.solidHouse,
+        "Home",
+        activeColor,
+        inactiveColor,
+      ),
     );
   }
 
-  PersistentTabConfig _chartsTab(Color activeColor) {
+  PersistentTabConfig _chartsTab(Color activeColor, Color inactiveColor) {
     return PersistentTabConfig(
       screen: const ReportsView(),
       item: _customIconConfig(
         FontAwesomeIcons.chartSimple,
         "Charts",
         activeColor,
+        inactiveColor,
       ),
     );
   }
 
-  PersistentTabConfig _budgetTab(Color activeColor) {
+  PersistentTabConfig _budgetTab(Color activeColor, Color inactiveColor) {
     return PersistentTabConfig(
       screen: const BudgetView(),
-      item: _customIconConfig(FontAwesomeIcons.wallet, "Budget", activeColor),
+      item: _customIconConfig(
+        FontAwesomeIcons.wallet,
+        "Budget",
+        activeColor,
+        inactiveColor,
+      ),
     );
   }
 
-  PersistentTabConfig _transactionsHistoryTab(Color activeColor) {
+  PersistentTabConfig _transactionsHistoryTab(
+    Color activeColor,
+    Color inactiveColor,
+  ) {
     return PersistentTabConfig(
       screen: const TransactionsHistoryView(),
       item: _customIconConfig(
         FontAwesomeIcons.clockRotateLeft,
         "History",
         activeColor,
+        inactiveColor,
       ),
     );
   }
 
-  PersistentTabConfig _settingsTab(Color activeColor) {
+  PersistentTabConfig _settingsTab(Color activeColor, Color inactiveColor) {
     return PersistentTabConfig(
       screen: const SettingsView(),
-      item: _customIconConfig(FontAwesomeIcons.gear, "Settings", activeColor),
+      item: _customIconConfig(
+        FontAwesomeIcons.gear,
+        "Settings",
+        activeColor,
+        inactiveColor,
+      ),
     );
   }
 
@@ -165,31 +184,32 @@ class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
     FaIconData? activeIcon,
     String title,
     Color activeColor,
+    Color inactiveColor,
   ) {
     return ItemConfig(
       icon: FaIcon(activeIcon),
       iconSize: 22,
-      inactiveForegroundColor: _inactiveColor,
+      inactiveForegroundColor: inactiveColor,
       activeForegroundColor: activeColor,
       activeColorSecondary: activeColor,
     );
   }
 
   // ---------- Nav Bar ----------
-  Widget _buildNavBar(NavBarConfig navBarConfig) {
+  Widget _buildNavBar(NavBarConfig navBarConfig, Color barColor) {
     return ClipRRect(
       // borderRadius: BorderRadius.circular(32),
       child: Style9BottomNavBar(
         navBarConfig: navBarConfig,
-        navBarDecoration: _navBarDecoration(),
+        navBarDecoration: _navBarDecoration(barColor),
       ),
     );
   }
 
-  NavBarDecoration _navBarDecoration() {
+  NavBarDecoration _navBarDecoration(Color barColor) {
     return NavBarDecoration(
       padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 4),
-      color: _barColor,
+      color: barColor,
     );
   }
 }

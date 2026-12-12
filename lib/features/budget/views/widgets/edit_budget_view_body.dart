@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
@@ -65,9 +66,9 @@ class EditBudgetPeriodSwitch extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        const CustomText(
+        CustomText(
           'Period',
-          style: TextStyle(fontSize: 14, color: Colors.white70),
+          style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 
         const SizedBox(height: 12),
@@ -94,9 +95,9 @@ class EditBudgetAmountField extends StatelessWidget {
       crossAxisAlignment: .start,
 
       children: [
-        const CustomText(
+        CustomText(
           'Limit Amount',
-          style: TextStyle(fontSize: 14, color: Colors.white70),
+          style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 
         const SizedBox(height: 12),
@@ -118,9 +119,9 @@ class EditBudgetCategoryField extends StatelessWidget {
       crossAxisAlignment: .start,
 
       children: [
-        const CustomText(
+        CustomText(
           'Category',
-          style: TextStyle(fontSize: 14, color: Colors.white70),
+          style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 
         const SizedBox(height: 12),

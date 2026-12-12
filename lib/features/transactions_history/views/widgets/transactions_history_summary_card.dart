@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
@@ -41,13 +41,15 @@ class _TransactionsHistorySummaryCardState
       builder: (context, _) {
         final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
 
+        final palette = context.palette;
+
         return Container(
           margin: const EdgeInsets.symmetric(vertical: 14),
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.black1,
+            color: palette.surface,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: Colors.white10),
+            border: Border.all(color: palette.subtleBorder),
           ),
           child: Column(
             children: [
@@ -56,17 +58,20 @@ class _TransactionsHistorySummaryCardState
                 children: [
                   CustomText(
                     '${widget.totalCount} ${widget.totalCount == 1 ? 'transaction' : 'transactions'} found',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
-                      color: Colors.white70,
+                      color: palette.textSecondary,
                     ),
                   ),
                   Row(
                     children: [
-                      const CustomText(
+                      CustomText(
                         'Net: ',
-                        style: TextStyle(fontSize: 12, color: Colors.white54),
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: palette.textMuted,
+                        ),
                       ),
                       CustomText(
                         '${widget.netBalance >= 0 ? '+' : '-'}$currency ${widget.netBalance.abs().toStringAsFixed(2)}',
@@ -83,7 +88,7 @@ class _TransactionsHistorySummaryCardState
                 ],
               ),
               const SizedBox(height: 12),
-              const Divider(color: Colors.white10, height: 1),
+              Divider(color: palette.divider, height: 1),
               const SizedBox(height: 12),
               Row(
                 children: [
@@ -96,7 +101,7 @@ class _TransactionsHistorySummaryCardState
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                   ),
-                  Container(width: 1, height: 36, color: Colors.white10),
+                  Container(width: 1, height: 36, color: palette.divider),
                   Expanded(
                     child: StatMetricItem(
                       label: 'Expenses',

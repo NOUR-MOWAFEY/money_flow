@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
 
@@ -19,6 +19,7 @@ class PeriodCardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       children: [
         Expanded(
@@ -41,16 +42,16 @@ class PeriodCardHeader extends StatelessWidget {
                     vertical: 2,
                   ),
                   decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.22),
+                    color: palette.primary.withValues(alpha: 0.22),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: AppColors.primary.withValues(alpha: 0.5),
+                      color: palette.primary.withValues(alpha: 0.5),
                     ),
                   ),
-                  child: const CustomText(
+                  child: CustomText(
                     'Current',
-                    color: Color(0xFF64B5F6),
-                    style: TextStyle(
+                    color: palette.primary,
+                    style: const TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
                     ),
@@ -79,7 +80,7 @@ class PeriodCardHeader extends StatelessWidget {
             isExpanded
                 ? Icons.keyboard_arrow_up_rounded
                 : Icons.keyboard_arrow_down_rounded,
-            color: Colors.white54,
+            color: palette.textMuted,
             size: 20,
           ),
         ],

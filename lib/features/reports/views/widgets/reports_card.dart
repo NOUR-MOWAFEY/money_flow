@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class ReportsCard extends StatelessWidget {
   const ReportsCard({
@@ -16,7 +16,7 @@ class ReportsCard extends StatelessWidget {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(20),
       ),
       child: child,

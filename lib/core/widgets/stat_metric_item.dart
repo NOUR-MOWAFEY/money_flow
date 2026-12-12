@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 /// Reusable metric display showing a colored icon avatar, a small label,
@@ -36,9 +37,9 @@ class StatMetricItem extends StatelessWidget {
             children: [
               CustomText(
                 label,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
-                  color: Colors.white54,
+                  color: context.palette.textMuted,
                 ),
               ),
               FittedBox(

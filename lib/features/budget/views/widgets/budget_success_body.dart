@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
@@ -16,10 +17,10 @@ class BudgetSuccessBody extends StatelessWidget {
       return SliverToBoxAdapter(
         child: SizedBox(
           height: MediaQuery.sizeOf(context).height - 280,
-          child: const Center(
+          child: Center(
             child: CustomText(
               'No budgets yet.\nTap + to add your first limit.',
-              style: TextStyle(fontSize: 15, color: Colors.white54),
+              style: TextStyle(fontSize: 15, color: context.palette.textMuted),
               textAlign: TextAlign.center,
             ),
           ),

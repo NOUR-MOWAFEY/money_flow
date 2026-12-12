@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/views/widgets/history/budget_history_progress_bar.dart';
@@ -18,7 +18,8 @@ class CategoryHistoryRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = item.iconColor ?? AppColors.primary;
+    final palette = context.palette;
+    final iconColor = item.iconColor ?? palette.primary;
     final statusColor = item.statusColor;
 
     return InkWell(
@@ -52,7 +53,7 @@ class CategoryHistoryRow extends StatelessWidget {
                       ),
                       CustomText(
                         '$currency ${item.spent.toStringAsFixed(0)} / ${item.limit.toStringAsFixed(0)}',
-                        color: Colors.white54,
+                        color: palette.textMuted,
                         style: const TextStyle(fontSize: 11),
                       ),
                     ],
@@ -67,10 +68,10 @@ class CategoryHistoryRow extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
                   size: 16,
-                  color: Colors.white38,
+                  color: palette.textSubtle,
                 ),
               ],
             ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/category_net_item.dart';
 import 'package:money_flow/features/reports/data/models/report_period.dart';
@@ -23,7 +23,7 @@ class ReportsCategoryNetsCard extends StatelessWidget {
     final topThree = items.take(3).toList();
 
     return Material(
-      color: AppColors.black1,
+      color: context.palette.surface,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -41,26 +41,29 @@ class ReportsCategoryNetsCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const CustomText(
+                  CustomText(
                     'Category Nets',
-                    color: AppColors.text,
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                    color: context.palette.text,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   Row(
                     children: [
                       Text(
                         'See all (${items.length})',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
-                          color: Colors.white60,
+                          color: context.palette.textMuted,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
                       const SizedBox(width: 2),
-                      const Icon(
+                      Icon(
                         Icons.chevron_right_rounded,
                         size: 18,
-                        color: Colors.white60,
+                        color: context.palette.textMuted,
                       ),
                     ],
                   ),
@@ -68,13 +71,13 @@ class ReportsCategoryNetsCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               if (topThree.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
                   child: Center(
                     child: CustomText(
                       'No category activity for this period',
-                      color: Colors.white54,
-                      style: TextStyle(fontSize: 14),
+                      color: context.palette.textMuted,
+                      style: const TextStyle(fontSize: 14),
                     ),
                   ),
                 )
@@ -84,7 +87,7 @@ class ReportsCategoryNetsCard extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: topThree.length,
                   separatorBuilder: (_, _) =>
-                      const Divider(height: 20, color: AppColors.divider),
+                      Divider(height: 20, color: context.palette.divider),
                   itemBuilder: (_, index) => CategoryNetTile(
                     item: topThree[index],
                     currency: currency,

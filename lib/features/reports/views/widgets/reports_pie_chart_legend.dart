@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 
@@ -15,6 +15,7 @@ class ReportsPieChartLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return LayoutBuilder(
       builder: (context, constraints) {
         final maxItemWidth = constraints.maxWidth;
@@ -45,12 +46,12 @@ class ReportsPieChartLegend extends StatelessWidget {
                     child: CustomText(
                       item.title,
                       maxLines: 1,
-                      color: isSelected ? Colors.white : AppColors.text,
+                      color: isSelected ? palette.primary : palette.text,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight:
                             isSelected ? FontWeight.bold : FontWeight.w500,
-                        color: isSelected ? Colors.white : AppColors.text,
+                        color: isSelected ? palette.primary : palette.text,
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),

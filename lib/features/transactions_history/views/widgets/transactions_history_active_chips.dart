@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
@@ -102,28 +103,33 @@ class _ActiveChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Container(
       margin: const EdgeInsets.only(right: 6),
       padding: const EdgeInsets.only(left: 10, right: 4, top: 4, bottom: 4),
       decoration: BoxDecoration(
-        color: AppColors.primary.withAlpha(30),
+        color: palette.primary.withAlpha(30),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.primary.withAlpha(80)),
+        border: Border.all(color: palette.primary.withAlpha(80)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           CustomText(
             label,
-            style: const TextStyle(fontSize: 11, color: Colors.white),
+            style: TextStyle(fontSize: 11, color: palette.text),
           ),
           const SizedBox(width: 4),
           InkWell(
             onTap: onDeleted,
             borderRadius: BorderRadius.circular(10),
-            child: const Padding(
-              padding: EdgeInsets.all(2.0),
-              child: Icon(Icons.close, size: 14, color: Colors.white70),
+            child: Padding(
+              padding: const EdgeInsets.all(2.0),
+              child: Icon(
+                Icons.close,
+                size: 14,
+                color: palette.textSecondary,
+              ),
             ),
           ),
         ],

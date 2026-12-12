@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 /// A single circular digit button (0-9).
@@ -11,14 +11,15 @@ class LockKeyButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Material(
       shape: CircleBorder(
-        side: BorderSide(color: Colors.white.withAlpha(15), width: 1),
+        side: BorderSide(color: palette.subtleBorder, width: 1),
       ),
-      color: AppColors.black1,
+      color: palette.surface,
       child: InkWell(
         customBorder: const CircleBorder(),
-        splashColor: AppColors.transparentPrimary,
+        splashColor: palette.transparentPrimary,
         onTap: onTap,
         child: SizedBox(
           width: 85,
@@ -26,10 +27,10 @@ class LockKeyButton extends StatelessWidget {
           child: Center(
             child: CustomText(
               digit,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: palette.text,
               ),
             ),
           ),

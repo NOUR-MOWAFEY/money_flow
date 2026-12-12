@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -117,7 +118,7 @@ class RestoreContentView extends StatelessWidget {
             title: 'Restore Selected Data',
             color: data.mode == RestoreMode.replace
                 ? AppColors.error
-                : AppColors.primary,
+                : context.palette.primary,
             onTap: data.isBusy
                 ? null
                 : () => _onRestorePressed(

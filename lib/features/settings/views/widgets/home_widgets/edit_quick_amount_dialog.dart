@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/utils/text_input_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -41,8 +41,9 @@ class _EditQuickAmountDialogState extends State<EditQuickAmountDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return AlertDialog(
-      backgroundColor: AppColors.bg,
+      backgroundColor: palette.bg,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: CustomText(
         'Quick Amount #${widget.index + 1}',
@@ -60,13 +61,13 @@ class _EditQuickAmountDialogState extends State<EditQuickAmountDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const CustomText('Cancel', color: AppColors.grey),
+          child: CustomText('Cancel', color: palette.textMuted),
         ),
         TextButton(
           onPressed: _submit,
           child: CustomText(
             'Save',
-            color: Theme.of(context).primaryColor,
+            color: palette.primary,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),

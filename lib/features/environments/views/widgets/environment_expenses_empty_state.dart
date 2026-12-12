@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_empty_state.dart';
 
 class EnvironmentExpensesEmptyState extends StatelessWidget {
@@ -7,17 +7,18 @@ class EnvironmentExpensesEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return CustomEmptyState(
       icon: Icons.receipt_long_outlined,
       iconSize: 36,
-      iconColor: Colors.white30,
+      iconColor: palette.textSubtle,
       iconSpacing: 8,
       subtitle: 'No expenses recorded yet',
       subtitleStyle: const TextStyle(fontSize: 14),
-      subtitleColor: Colors.white60,
+      subtitleColor: palette.textMuted,
       padding: const EdgeInsets.symmetric(vertical: 80),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       wrapInCenter: false,

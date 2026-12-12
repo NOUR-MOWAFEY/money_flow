@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -21,6 +21,7 @@ class EnvironmentBalanceHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
     final cardColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
@@ -29,11 +30,11 @@ class EnvironmentBalanceHeader extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: palette.surface,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
           color: isClosed
-              ? Colors.white.withValues(alpha: 0.08)
+              ? palette.subtleBorder
               : cardColor.withValues(alpha: 0.4),
           width: 1.2,
         ),
@@ -46,9 +47,9 @@ class EnvironmentBalanceHeader extends StatelessWidget {
             children: [
               CustomText(
                 isClosed ? 'Final Balance (Closed)' : 'Current Balance',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
-                  color: Colors.white60,
+                  color: palette.textMuted,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -59,14 +60,14 @@ class EnvironmentBalanceHeader extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.08),
+                    color: palette.subtleFill,
                     borderRadius: BorderRadius.circular(10),
                   ),
-                  child: const CustomText(
+                  child: CustomText(
                     'Closed',
                     style: TextStyle(
                       fontSize: 11,
-                      color: Colors.white54,
+                      color: palette.textMuted,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -83,17 +84,17 @@ class EnvironmentBalanceHeader extends StatelessWidget {
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
-                color: isClosed ? Colors.white54 : Colors.white,
+                color: isClosed ? palette.textMuted : palette.text,
               ),
             ),
           ),
           const SizedBox(height: 16),
           CustomProgressBar(
             progress: environment.progress,
-            color: isClosed ? Colors.white24 : cardColor,
+            color: isClosed ? palette.textSubtle : cardColor,
             height: 8,
             borderRadius: 8,
-            backgroundColor: Colors.white.withValues(alpha: 0.08),
+            backgroundColor: palette.subtleFill,
           ),
           const SizedBox(height: 16),
           EnvironmentBalanceStatsRow(

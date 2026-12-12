@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 /// A circular action button used for biometric, clear, or backspace —
@@ -23,6 +23,7 @@ class LockActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -36,15 +37,15 @@ class LockActionButton extends StatelessWidget {
           child: icon != null
               ? Icon(
                   icon,
-                  color: iconColor ?? AppColors.icon,
+                  color: iconColor ?? palette.icon,
                   size: iconSize ?? 24,
                 )
               : CustomText(
                   label ?? '',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
-                    color: AppColors.grey,
+                    color: palette.textMuted,
                   ),
                 ),
         ),

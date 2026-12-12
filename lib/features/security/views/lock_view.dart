@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/view_model/app_lock_cubit/app_lock_cubit.dart';
 import 'package:money_flow/features/security/view_model/pin_input_controller.dart';
@@ -49,7 +48,7 @@ class _LockViewState extends State<LockView>
     final lengthLabel = SecurityConstants.pinLengthLabel(cubit.pinLength);
 
     return Scaffold(
-      backgroundColor: AppColors.bg,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: SafeArea(
         child: BlocListener<AppLockCubit, AppLockState>(
           listenWhen: (_, state) => state is AppLockError,

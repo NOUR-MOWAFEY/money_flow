@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class RestoreFilePickerCard extends StatelessWidget {
@@ -15,6 +15,7 @@ class RestoreFilePickerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -24,10 +25,10 @@ class RestoreFilePickerCard extends StatelessWidget {
           width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
           decoration: BoxDecoration(
-            color: AppColors.black1,
+            color: palette.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
-              color: AppColors.primary.withAlpha(60),
+              color: palette.primary.withAlpha(60),
               width: 1.5,
             ),
           ),
@@ -38,7 +39,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(35),
+                  color: palette.primary.withAlpha(35),
                   shape: BoxShape.circle,
                 ),
                 child: Center(
@@ -48,12 +49,12 @@ class RestoreFilePickerCard extends StatelessWidget {
                           height: 28,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: AppColors.primary,
+                            color: palette.primary,
                           ),
                         )
                       : FaIcon(
                           FontAwesomeIcons.fileImport,
-                          color: AppColors.primary,
+                          color: palette.primary,
                           size: 26,
                         ),
                 ),
@@ -72,7 +73,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  color: AppColors.text.withAlpha(150),
+                  color: palette.text.withAlpha(150),
                   height: 1.4,
                 ),
               ),
@@ -83,7 +84,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withAlpha(30),
+                  color: palette.primary.withAlpha(30),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Row(
@@ -92,7 +93,7 @@ class RestoreFilePickerCard extends StatelessWidget {
                     Icon(
                       Icons.folder_open_rounded,
                       size: 16,
-                      color: AppColors.primary,
+                      color: palette.primary,
                     ),
                     const SizedBox(width: 8),
                     const CustomText(

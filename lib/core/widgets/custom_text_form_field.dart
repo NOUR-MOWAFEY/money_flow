@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class CustomTextFormFiled extends StatelessWidget {
   const CustomTextFormFiled({
@@ -98,13 +98,13 @@ class CustomTextFormFiled extends StatelessWidget {
         autovalidateMode: .onUserInteraction,
 
         style: isNormalTextField
-            ? const TextStyle(
-                color: AppColors.text,
+            ? TextStyle(
+                color: context.palette.text,
                 fontSize: 16,
                 fontWeight: FontWeight.w600,
               )
-            : const TextStyle(
-                color: AppColors.text,
+            : TextStyle(
+                color: context.palette.text,
                 fontSize: 26,
                 fontWeight: FontWeight.bold,
               ),
@@ -124,17 +124,17 @@ class CustomTextFormFiled extends StatelessWidget {
           prefixIcon: showPrefixIcon
               ? Container(
                   padding: const EdgeInsets.only(left: 16, right: 8),
-                  child: Icon(icon),
+                  child: Icon(icon, color: context.palette.icon),
                 )
               : null,
 
-          fillColor: AppColors.black1,
+          fillColor: context.palette.surface,
           filled: true,
 
           hintText: hintText,
           hintStyle: isNormalTextField
-              ? const TextStyle(
-                  color: AppColors.text,
+              ? TextStyle(
+                  color: context.palette.textMuted,
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 )
@@ -142,7 +142,7 @@ class CustomTextFormFiled extends StatelessWidget {
 
           labelText: title,
           labelStyle: TextStyle(
-            color: AppColors.text,
+            color: context.palette.textSecondary,
             fontSize: isNormalTextField ? 16 : 14,
             fontWeight: isNormalTextField ? FontWeight.w600 : FontWeight.bold,
           ),

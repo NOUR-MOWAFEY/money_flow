@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class CustomProgressBar extends StatelessWidget {
   const CustomProgressBar({
@@ -7,7 +8,7 @@ class CustomProgressBar extends StatelessWidget {
     required this.color,
     this.height = 8,
     this.borderRadius = 6,
-    this.backgroundColor = Colors.white10,
+    this.backgroundColor,
     this.showShadow = false,
   });
 
@@ -15,13 +16,14 @@ class CustomProgressBar extends StatelessWidget {
   final Color color;
   final double height;
   final double borderRadius;
-  final Color backgroundColor;
+  final Color? backgroundColor;
   final bool showShadow;
 
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(borderRadius);
     final clampedProgress = progress.clamp(0.0, 1.0);
+    final effectiveBg = backgroundColor ?? context.palette.subtleFill;
 
     return Stack(
       children: [
@@ -29,7 +31,7 @@ class CustomProgressBar extends StatelessWidget {
           height: height,
           width: double.infinity,
           decoration: BoxDecoration(
-            color: backgroundColor,
+            color: effectiveBg,
             borderRadius: radius,
           ),
         ),

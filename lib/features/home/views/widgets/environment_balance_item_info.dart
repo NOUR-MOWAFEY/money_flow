@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -13,6 +14,7 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final envColor = Color(environment.colorValue);
     final subtitle = environment.description.isNotEmpty
         ? environment.description
@@ -51,10 +53,10 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
                   Flexible(
                     child: CustomText(
                       environment.name,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: palette.text,
                       ),
                       maxLines: 1,
                     ),
@@ -67,13 +69,13 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white10,
+                        color: palette.subtleFill,
                         borderRadius: BorderRadius.circular(6),
                       ),
-                      child: const CustomText(
+                      child: CustomText(
                         'Closed',
-                        color: Colors.white60,
-                        style: TextStyle(fontSize: 10, color: Colors.white60),
+                        color: palette.textMuted,
+                        style: TextStyle(fontSize: 10, color: palette.textMuted),
                       ),
                     ),
                   ],
@@ -82,8 +84,8 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
               const SizedBox(height: 3),
               CustomText(
                 subtitle,
-                color: Colors.white54,
-                style: const TextStyle(fontSize: 12, color: Colors.white54),
+                color: palette.textMuted,
+                style: TextStyle(fontSize: 12, color: palette.textMuted),
                 maxLines: 1,
               ),
             ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/categories/views/add_new_category_view.dart';
 
 class CustomAddCategoryButton extends StatelessWidget {
@@ -14,11 +14,11 @@ class CustomAddCategoryButton extends StatelessWidget {
           context,
           MaterialPageRoute(builder: (context) => const AddNewCategoryView()),
         ),
-        icon: const Icon(
+        icon: Icon(
           size: 24,
           Icons.add_rounded,
           fontWeight: FontWeight.w500,
-          color: AppColors.icon,
+          color: context.palette.icon,
         ),
       ),
     );

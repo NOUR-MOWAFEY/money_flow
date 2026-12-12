@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -71,12 +72,12 @@ class EnvironmentDetailsViewBody extends StatelessWidget {
           );
         }
 
-        return const Scaffold(
-          appBar: CustomAppBar(title: 'Environments'),
+        return Scaffold(
+          appBar: const CustomAppBar(title: 'Environments'),
           body: Center(
             child: Text(
               'Environment not found',
-              style: TextStyle(color: Colors.white70),
+              style: TextStyle(color: context.palette.textSecondary),
             ),
           ),
         );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -19,7 +20,7 @@ class TopUpAmountField extends StatelessWidget {
       children: [
         CustomText(
           'Top-Up Amount ($currency)',
-          style: const TextStyle(fontSize: 13, color: Colors.white70),
+          style: TextStyle(fontSize: 13, color: context.palette.textSecondary),
         ),
         const SizedBox(height: 6),
         CustomTextFormFiled(

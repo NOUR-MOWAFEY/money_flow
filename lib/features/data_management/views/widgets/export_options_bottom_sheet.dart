@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ExportOptionsBottomSheet extends StatelessWidget {
@@ -19,7 +19,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.bg,
+      backgroundColor: context.palette.bg,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -40,6 +40,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -52,7 +53,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: AppColors.grey.withAlpha(80),
+                  color: palette.subtleBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -65,10 +66,10 @@ class ExportOptionsBottomSheet extends StatelessWidget {
             const SizedBox(height: 6),
             CustomText(
               'Choose how you want to export your backup JSON file',
-              color: AppColors.text.withAlpha(150),
+              color: palette.text.withAlpha(150),
               style: TextStyle(
                 fontSize: 13,
-                color: AppColors.text.withAlpha(150),
+                color: palette.text.withAlpha(150),
               ),
             ),
             const SizedBox(height: 20),
@@ -108,15 +109,16 @@ class _ExportOptionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Container(
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: AppColors.primary.withAlpha(40),
+          color: palette.primary.withAlpha(40),
           borderRadius: BorderRadius.circular(14),
         ),
-        child: Icon(icon, color: AppColors.primary, size: 22),
+        child: Icon(icon, color: palette.primary, size: 22),
       ),
       title: CustomText(
         title,
@@ -124,8 +126,8 @@ class _ExportOptionTile extends StatelessWidget {
       ),
       subtitle: CustomText(
         subtitle,
-        color: AppColors.text.withAlpha(140),
-        style: TextStyle(fontSize: 12, color: AppColors.text.withAlpha(140)),
+        color: palette.text.withAlpha(140),
+        style: TextStyle(fontSize: 12, color: palette.text.withAlpha(140)),
       ),
       onTap: onTap,
     );

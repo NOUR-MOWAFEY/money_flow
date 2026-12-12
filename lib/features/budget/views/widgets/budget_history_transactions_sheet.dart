@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/views/widgets/history/transaction_sheet_tile.dart';
@@ -29,7 +29,7 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.black1,
+      backgroundColor: context.palette.surface,
       isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
@@ -45,6 +45,7 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
@@ -61,7 +62,7 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
                   width: 40,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.white24,
+                    color: palette.subtleBorder,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -73,17 +74,17 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
                 currency: currency,
               ),
               const SizedBox(height: 16),
-              const Divider(color: Colors.white10, height: 1),
+              Divider(color: palette.divider, height: 1),
               const SizedBox(height: 12),
               if (transactions.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 28),
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Center(
                     child: CustomText(
                       'No expenses recorded for this category in this period.',
-                      color: Colors.white54,
+                      color: palette.textMuted,
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 13),
+                      style: const TextStyle(fontSize: 13),
                     ),
                   ),
                 )
@@ -93,7 +94,7 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
                     shrinkWrap: true,
                     itemCount: transactions.length,
                     separatorBuilder: (_, _) =>
-                        const Divider(color: Colors.white10, height: 1),
+                        Divider(color: palette.divider, height: 1),
                     itemBuilder: (context, index) => TransactionSheetTile(
                       transaction: transactions[index],
                       currency: currency,

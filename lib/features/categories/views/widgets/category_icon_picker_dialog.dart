@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/categories/views/widgets/icon_picker_alert_dialog_footer.dart';
 import 'package:money_flow/features/categories/views/widgets/icon_picker_layout.dart';
 import 'package:money_flow/features/categories/views/widgets/icon_picker_page_view.dart';
@@ -18,7 +18,7 @@ class CategoryIconPickerDialog extends StatelessWidget {
     return AlertDialog(
       scrollable: true,
       clipBehavior: Clip.antiAlias,
-      backgroundColor: AppColors.bg,
+      backgroundColor: context.palette.bg,
       insetPadding: const EdgeInsets.symmetric(
         horizontal: IconPickerLayout.horizontalInset,
         vertical: IconPickerLayout.verticalInset,

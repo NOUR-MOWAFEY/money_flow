@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ReportsBarChartLegend extends StatelessWidget {
@@ -45,8 +46,11 @@ class _LegendItem extends StatelessWidget {
         const SizedBox(width: 5),
         CustomText(
           label,
-          color: Colors.white70,
-          style: const TextStyle(fontSize: 12, color: Colors.white70),
+          color: context.palette.textSecondary,
+          style: TextStyle(
+            fontSize: 12,
+            color: context.palette.textSecondary,
+          ),
         ),
       ],
     );

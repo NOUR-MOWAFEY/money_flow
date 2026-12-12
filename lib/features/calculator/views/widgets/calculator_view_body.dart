@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_simple_calculator/flutter_simple_calculator.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 class CalculatorViewBody extends StatelessWidget {
@@ -9,6 +10,7 @@ class CalculatorViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       children: [
         const SizedBox(height: 250),
@@ -25,8 +27,8 @@ class CalculatorViewBody extends StatelessWidget {
 
             theme: CalculatorThemeData(
               borderColor: AppColors.greyTrasparent,
-              operatorColor: AppColors.primary,
-              equalColor: AppColors.primary,
+              operatorColor: palette.primary,
+              equalColor: palette.primary,
               borderWidth: 0,
             ),
           ),

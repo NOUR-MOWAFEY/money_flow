@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class NoticeCard extends StatelessWidget {
@@ -38,10 +39,10 @@ class NoticeCard extends StatelessWidget {
               children: [
                 CustomText(
                   title,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 13,
-                    color: Colors.white,
+                    color: context.palette.text,
                   ),
                 ),
 

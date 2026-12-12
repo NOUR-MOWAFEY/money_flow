@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 
@@ -15,7 +15,8 @@ class ReminderCountSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primary = Theme.of(context).primaryColor;
+    final palette = context.palette;
+    final primary = palette.primary;
 
     return Row(
       spacing: 8,
@@ -34,22 +35,20 @@ class ReminderCountSelector extends StatelessWidget {
               decoration: BoxDecoration(
                 color: isSelected
                     ? primary.withValues(alpha: 0.22)
-                    : AppColors.black2,
+                    : palette.surfaceElevated,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: isSelected
-                      ? primary
-                      : Colors.white.withValues(alpha: 0.08),
+                  color: isSelected ? primary : palette.subtleBorder,
                   width: isSelected ? 1.5 : 1,
                 ),
               ),
               child: CustomText(
                 '$count',
-                color: isSelected ? primary : Colors.white70,
+                color: isSelected ? primary : palette.textSecondary,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                  color: isSelected ? primary : Colors.white70,
+                  color: isSelected ? primary : palette.textSecondary,
                 ),
               ),
             ),

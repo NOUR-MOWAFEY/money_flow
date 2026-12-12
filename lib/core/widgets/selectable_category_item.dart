@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -16,11 +16,12 @@ class SelectableCategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Container(
       decoration: BoxDecoration(
         color: isSelected
             ? category.color.categoryContainerColor
-            : AppColors.black1,
+            : palette.surface,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
           color: isSelected

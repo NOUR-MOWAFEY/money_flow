@@ -1,6 +1,6 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
 import 'package:money_flow/features/categories/views/widgets/icon_picker_layout.dart';
 
@@ -21,7 +21,8 @@ class PickIconItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).primaryColor;
+    final palette = context.palette;
+    final primaryColor = palette.primary;
 
     return GestureDetector(
       onTap: onTap,
@@ -33,7 +34,7 @@ class PickIconItem extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? primaryColor.withValues(alpha: .4)
-              : AppColors.black1,
+              : palette.surface,
           border: Border.all(
             color: isSelected ? primaryColor : Colors.transparent,
             width: 2,

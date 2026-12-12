@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class OnboardingSplitBackButton extends StatelessWidget {
   const OnboardingSplitBackButton({
@@ -34,7 +34,7 @@ class OnboardingSplitBackButton extends StatelessWidget {
             curve: Curves.easeInOut,
             opacity: hasBack ? 1.0 : 0.0,
             child: Material(
-              color: AppColors.black1,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(20),
               child: InkWell(
                 borderRadius: BorderRadius.circular(20),
@@ -44,12 +44,12 @@ class OnboardingSplitBackButton extends StatelessWidget {
                   height: 52,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(20),
-                    border: Border.all(color: Colors.white12),
+                    border: Border.all(color: context.palette.subtleBorder),
                   ),
-                  child: const Center(
+                  child: Center(
                     child: Icon(
                       Icons.arrow_back_ios_new_rounded,
-                      color: Colors.white,
+                      color: context.palette.icon,
                       size: 18,
                     ),
                   ),

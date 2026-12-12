@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
@@ -104,18 +104,17 @@ class _FilterChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
-          color: isActive
-              ? AppColors.primary.withAlpha(50)
-              : AppColors.black1,
+          color: isActive ? palette.primary.withAlpha(50) : palette.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isActive ? AppColors.primary : Colors.white12,
+            color: isActive ? palette.primary : palette.subtleBorder,
             width: 1,
           ),
         ),
@@ -125,7 +124,7 @@ class _FilterChip extends StatelessWidget {
             Icon(
               icon,
               size: 16,
-              color: isActive ? AppColors.primary : Colors.white70,
+              color: isActive ? palette.primary : palette.textSecondary,
             ),
             const SizedBox(width: 6),
             CustomText(
@@ -133,14 +132,14 @@ class _FilterChip extends StatelessWidget {
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isActive ? FontWeight.w600 : FontWeight.w400,
-                color: isActive ? Colors.white : Colors.white70,
+                color: isActive ? palette.text : palette.textSecondary,
               ),
             ),
             const SizedBox(width: 4),
             Icon(
               Icons.arrow_drop_down,
               size: 16,
-              color: isActive ? AppColors.primary : Colors.white54,
+              color: isActive ? palette.primary : palette.textMuted,
             ),
           ],
         ),

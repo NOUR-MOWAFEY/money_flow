@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class BudgetHistoryCategoryChip extends StatelessWidget {
@@ -20,6 +20,7 @@ class BudgetHistoryCategoryChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(12),
@@ -29,10 +30,10 @@ class BudgetHistoryCategoryChip extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected
               ? accentColor.withValues(alpha: 0.2)
-              : AppColors.black1,
+              : palette.surface,
           borderRadius: BorderRadius.circular(12),
           border: Border.all(
-            color: isSelected ? accentColor : Colors.white12,
+            color: isSelected ? accentColor : palette.subtleBorder,
             width: 1,
           ),
         ),
@@ -42,12 +43,12 @@ class BudgetHistoryCategoryChip extends StatelessWidget {
             Icon(
               icon,
               size: 15,
-              color: isSelected ? accentColor : Colors.white70,
+              color: isSelected ? accentColor : palette.textSecondary,
             ),
             const SizedBox(width: 6),
             CustomText(
               label,
-              color: isSelected ? Colors.white : Colors.white70,
+              color: isSelected ? palette.text : palette.textSecondary,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,

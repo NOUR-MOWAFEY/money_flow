@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -20,6 +20,7 @@ class EnvironmentCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
     final cardColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
@@ -33,11 +34,11 @@ class EnvironmentCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.black1,
+            color: palette.surface,
             borderRadius: BorderRadius.circular(20),
             border: Border.all(
               color: isClosed
-                  ? Colors.white.withValues(alpha: 0.05)
+                  ? palette.subtleBorder
                   : cardColor.withValues(alpha: 0.35),
               width: 1.2,
             ),
@@ -56,10 +57,10 @@ class EnvironmentCard extends StatelessWidget {
               const SizedBox(height: 12),
               CustomProgressBar(
                 progress: environment.progress,
-                color: isClosed ? Colors.white24 : cardColor,
+                color: isClosed ? palette.textSubtle : cardColor,
                 height: 6,
                 borderRadius: 8,
-                backgroundColor: Colors.white.withValues(alpha: 0.08),
+                backgroundColor: palette.subtleFill,
               ),
             ],
           ),

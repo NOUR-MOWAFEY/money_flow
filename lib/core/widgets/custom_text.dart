@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class CustomText extends StatelessWidget {
   const CustomText(
@@ -9,33 +9,35 @@ class CustomText extends StatelessWidget {
     this.textAlign,
     this.isFlexible = false,
     this.maxLines,
-    this.color = Colors.white,
+    this.color,
   });
   final String text;
   final TextStyle? style;
   final TextAlign? textAlign;
   final bool isFlexible;
   final int? maxLines;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
+    final effectiveColor = color ?? style?.color ?? context.palette.text;
+    final effectiveStyle =
+        style?.copyWith(color: effectiveColor) ??
+        TextStyle(color: effectiveColor);
+
     return isFlexible
         ? Flexible(
             child: Text(
               text,
               maxLines: maxLines,
-              style:
-                  style?.copyWith(color: color) ??
-                  TextStyle(color: AppColors.text),
+              style: effectiveStyle,
               textAlign: textAlign,
             ),
           )
         : Text(
             text,
-            style:
-                style?.copyWith(color: color) ??
-                TextStyle(color: AppColors.text),
+            maxLines: maxLines,
+            style: effectiveStyle,
             textAlign: textAlign,
           );
   }

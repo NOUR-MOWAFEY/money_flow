@@ -7,6 +7,7 @@ import 'package:money_flow/features/themes/view_models/theme_cubit/theme_state.d
 import 'package:money_flow/features/themes/views/widgets/custom_theme_color_tile.dart';
 import 'package:money_flow/features/themes/views/widgets/theme_color_grid.dart';
 import 'package:money_flow/features/themes/views/widgets/theme_preview_card.dart';
+import 'package:money_flow/features/themes/views/widgets/theme_style_grid.dart';
 
 class ThemesViewBody extends StatelessWidget {
   const ThemesViewBody({super.key});
@@ -27,6 +28,21 @@ class ThemesViewBody extends StatelessWidget {
                 child: SizedBox(height: AppDimensions.topSpace),
               ),
               SliverToBoxAdapter(child: ThemePreviewCard(state: state)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppDimensions.sectionsSpacing),
+              ),
+              const SliverToBoxAdapter(
+                child: CustomText(
+                  'Appearance',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 12)),
+              ThemeStyleGrid(
+                selectedStyle: state.style,
+                primaryColor: state.primaryColor,
+                onStyleSelected: cubit.selectStyle,
+              ),
               const SliverToBoxAdapter(
                 child: SizedBox(height: AppDimensions.sectionsSpacing),
               ),

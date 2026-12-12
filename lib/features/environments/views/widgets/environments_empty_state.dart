@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_empty_state.dart';
 
 class EnvironmentsEmptyState extends StatelessWidget {
@@ -7,11 +7,12 @@ class EnvironmentsEmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return CustomEmptyState(
       icon: Icons.layers_outlined,
       iconSize: 42,
-      iconColor: AppColors.primary,
-      iconBackgroundColor: AppColors.primary.withValues(alpha: 0.15),
+      iconColor: palette.primary,
+      iconBackgroundColor: palette.primary.withValues(alpha: 0.15),
       iconContainerSize: 80,
       iconSpacing: 20,
       title: 'No Environments Yet',
@@ -20,7 +21,7 @@ class EnvironmentsEmptyState extends StatelessWidget {
       subtitle:
           'Tap the + button below to create isolated spaces for specific spending like home shopping, vacations, or projects.',
       subtitleStyle: const TextStyle(fontSize: 14, height: 1.4),
-      subtitleColor: Colors.white60,
+      subtitleColor: palette.textMuted,
     );
   }
 }

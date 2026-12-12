@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 /// Reusable boolean on/off switch with unified sizing and theme-reactive colors.
 class CustomSwitch extends StatelessWidget {
@@ -13,7 +13,7 @@ class CustomSwitch extends StatelessWidget {
     this.width = 54,
     this.toggleSize = 22,
     this.activeColor,
-    this.inactiveColor = AppColors.black2,
+    this.inactiveColor,
   });
 
   final bool value;
@@ -23,16 +23,17 @@ class CustomSwitch extends StatelessWidget {
   final double width;
   final double toggleSize;
   final Color? activeColor;
-  final Color inactiveColor;
+  final Color? inactiveColor;
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return FlutterSwitch(
       height: height,
       width: width,
       toggleSize: toggleSize,
-      activeColor: activeColor ?? Theme.of(context).primaryColor,
-      inactiveColor: inactiveColor,
+      activeColor: activeColor ?? palette.primary,
+      inactiveColor: inactiveColor ?? palette.surfaceElevated,
       disabled: disabled,
       value: value,
       onToggle: onChanged,

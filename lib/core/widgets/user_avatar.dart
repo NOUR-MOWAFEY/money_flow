@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -119,8 +119,11 @@ class _UserAvatarState extends State<UserAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).primaryColor;
-    final bgColor = Color.lerp(primaryColor, Colors.black, .55);
+    final palette = context.palette;
+    final primaryColor = palette.primary;
+    final bgColor = palette.isDark
+        ? Color.lerp(primaryColor, Colors.black, .55)
+        : primaryColor.categoryContainerColor;
     final hasValidImage =
         widget.imagePath != null && widget.imagePath!.isNotEmpty && _pathExists;
 
@@ -167,7 +170,7 @@ class _UserAvatarState extends State<UserAvatar> {
                 color: primaryColor,
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.bg,
+                  color: context.palette.bg,
                   width: widget.badgeBorderWidth,
                 ),
               ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class PinWidgetButton extends StatelessWidget {
@@ -35,7 +35,7 @@ class PinWidgetButton extends StatelessWidget {
             Flexible(
               child: CustomText(
                 label,
-                color: AppColors.text,
+                color: context.palette.text,
                 style: const TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w600,

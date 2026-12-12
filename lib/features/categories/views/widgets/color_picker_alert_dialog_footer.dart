@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_cubit.dart';
 
@@ -18,7 +18,7 @@ class ColorPickerAlertDialogFooter extends StatelessWidget {
         children: [
           CustomButton(
             width: 90,
-            color: AppColors.black1,
+            color: context.palette.surface,
             title: 'Cancel',
             textSize: 14,
             onTap: () {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 import 'package:money_flow/features/budget/views/budget_history_view.dart';
@@ -23,10 +23,10 @@ class BudgetHeader extends StatelessWidget {
           child: IconButton(
             tooltip: 'Budget History',
             style: IconButton.styleFrom(
-              backgroundColor: AppColors.black1,
+              backgroundColor: context.palette.surface,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(14),
-                side: const BorderSide(color: Colors.white10),
+                side: BorderSide(color: context.palette.subtleBorder),
               ),
             ),
             onPressed: () {
@@ -34,7 +34,7 @@ class BudgetHeader extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => const BudgetHistoryView()),
               );
             },
-            icon: const Icon(Icons.history_rounded, color: AppColors.text),
+            icon: Icon(Icons.history_rounded, color: context.palette.text),
           ),
         ),
       ],

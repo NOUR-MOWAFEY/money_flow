@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/environments/views/widgets/environment_card.dart';
@@ -21,13 +21,13 @@ class ActiveEnvironmentsList extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiSliver(
       children: [
-        const SliverToBoxAdapter(
+        SliverToBoxAdapter(
           child: CustomText(
             'Active Environments',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: AppColors.text,
+              color: context.palette.text,
             ),
           ),
         ),

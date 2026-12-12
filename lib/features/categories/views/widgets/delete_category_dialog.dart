@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -13,8 +14,9 @@ class DeleteCategoryDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return AlertDialog(
-      backgroundColor: AppColors.bg,
+      backgroundColor: palette.bg,
 
       title: const DeleteCategoryDialogHeader(),
 
@@ -28,7 +30,7 @@ class DeleteCategoryDialog extends StatelessWidget {
           title: 'Cancel',
           width: 100,
           height: 42,
-          color: AppColors.black1,
+          color: palette.surface,
           textSize: 14,
           onTap: () => Navigator.pop(context),
         ),

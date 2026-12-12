@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/user_avatar.dart';
@@ -48,9 +49,9 @@ class OnboardingAvatarPicker extends StatelessWidget {
           badgeBorderWidth: 2.5,
         ),
         const SizedBox(height: 6),
-        const CustomText(
+        CustomText(
           'Photo (Optional)',
-          style: TextStyle(fontSize: 11, color: Colors.white38),
+          style: TextStyle(fontSize: 11, color: context.palette.textSubtle),
         ),
       ],
     );

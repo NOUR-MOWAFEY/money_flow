@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/utils/string_utils.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -73,7 +73,7 @@ class _CategoryListViewItemContainer extends StatelessWidget {
 
       child: Container(
         decoration: BoxDecoration(
-          color: AppColors.black1,
+          color: context.palette.surface,
 
           border: Border.all(color: Colors.transparent, width: 2),
 
@@ -122,6 +122,7 @@ class _CategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.palette;
     return CircleAvatar(
       radius: 24,
       backgroundColor: category.color.categoryContainerColor,

@@ -2,6 +2,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
+import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 
 /// Storage service dedicated to user profile and onboarding settings.
 class UserStorageService {
@@ -99,6 +100,7 @@ class UserStorageService {
       _box.watch(key: _autoShowKeyboardKey);
 
   static const String _themePrimaryColorKey = 'themePrimaryColor';
+  static const String _themeStyleKey = 'themeStyle';
 
   /// Returns the persisted primary color ARGB value, or null if using default.
   int? get themePrimaryColorValue {
@@ -119,6 +121,25 @@ class UserStorageService {
   /// Real-time stream of theme primary color changes.
   Stream<BoxEvent> watchThemePrimaryColor() =>
       _box.watch(key: _themePrimaryColorKey);
+
+  /// Returns the persisted appearance style, defaulting to [AppThemeStyle.dark].
+  AppThemeStyle get themeStyle {
+    if (!Hive.isBoxOpen(boxName)) return AppThemeStyle.dark;
+    return AppThemeStyle.fromStorage(_box.get(_themeStyleKey) as String?);
+  }
+
+  /// Persists the chosen appearance style.
+  Future<void> setThemeStyle(AppThemeStyle style) async {
+    await _box.put(_themeStyleKey, style.id);
+  }
+
+  /// Clears the persisted appearance style so the app falls back to default dark.
+  Future<void> resetThemeStyle() async {
+    await _box.delete(_themeStyleKey);
+  }
+
+  /// Real-time stream of theme style changes.
+  Stream<BoxEvent> watchThemeStyle() => _box.watch(key: _themeStyleKey);
 
   static const String _reminderEnabledKey = 'reminderEnabled';
   static const String _reminderModeKey = 'reminderMode';

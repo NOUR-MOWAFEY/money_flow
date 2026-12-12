@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class GreetingHeaderActionButton extends StatelessWidget {
   const GreetingHeaderActionButton({
@@ -17,6 +17,7 @@ class GreetingHeaderActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Tooltip(
       message: tooltip,
       child: Material(
@@ -30,13 +31,13 @@ class GreetingHeaderActionButton extends StatelessWidget {
             height: 40,
             decoration: BoxDecoration(
               color: isActive
-                  ? AppColors.primary.withValues(alpha: 0.25)
-                  : AppColors.black1,
+                  ? palette.primary.withValues(alpha: 0.25)
+                  : palette.surface,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
                 color: isActive
-                    ? AppColors.primary.withValues(alpha: 0.6)
-                    : Colors.white.withValues(alpha: 0.08),
+                    ? palette.primary.withValues(alpha: 0.6)
+                    : palette.subtleBorder,
                 width: 1,
               ),
             ),
@@ -49,7 +50,7 @@ class GreetingHeaderActionButton extends StatelessWidget {
                   icon,
                   key: ValueKey(icon),
                   size: 20,
-                  color: isActive ? Colors.white : AppColors.icon,
+                  color: isActive ? palette.primary : palette.icon,
                 ),
               ),
             ),

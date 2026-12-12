@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ProfileImagePickerSheet extends StatelessWidget {
@@ -23,7 +24,7 @@ class ProfileImagePickerSheet extends StatelessWidget {
   }) {
     return showModalBottomSheet(
       context: context,
-      backgroundColor: AppColors.black1,
+      backgroundColor: context.palette.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -49,7 +50,7 @@ class ProfileImagePickerSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: Colors.white24,
+                  color: context.palette.subtleBorder,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -77,7 +78,7 @@ class ProfileImagePickerSheet extends StatelessWidget {
               },
             ),
             if (hasImage) ...[
-              const Divider(color: Colors.white12),
+              Divider(color: context.palette.divider),
               _ProfileImageOptionTile(
                 icon: Icons.delete_outline_rounded,
                 title: 'Remove Photo',
@@ -102,31 +103,33 @@ class _ProfileImageOptionTile extends StatelessWidget {
     required this.icon,
     required this.title,
     required this.onTap,
-    this.iconColor = Colors.white,
-    this.avatarColor = AppColors.black2,
-    this.textColor = Colors.white,
+    this.iconColor,
+    this.avatarColor,
+    this.textColor,
   });
 
   final IconData icon;
   final String title;
   final VoidCallback onTap;
-  final Color iconColor;
-  final Color avatarColor;
-  final Color textColor;
+  final Color? iconColor;
+  final Color? avatarColor;
+  final Color? textColor;
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+    final resolvedTextColor = textColor ?? palette.text;
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: CircleAvatar(
         radius: 20,
-        backgroundColor: avatarColor,
-        child: Icon(icon, color: iconColor, size: 20),
+        backgroundColor: avatarColor ?? palette.surfaceElevated,
+        child: Icon(icon, color: iconColor ?? palette.icon, size: 20),
       ),
       title: CustomText(
         title,
-        color: textColor,
-        style: TextStyle(fontWeight: FontWeight.w500, color: textColor),
+        color: resolvedTextColor,
+        style: TextStyle(fontWeight: FontWeight.w500, color: resolvedTextColor),
       ),
       onTap: onTap,
     );

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/home/views/widgets/total_balance_allocation_bar.dart';
 import 'package:money_flow/features/home/views/widgets/total_balance_breakdown_item.dart';
@@ -27,6 +27,7 @@ class TotalBalanceHeroCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final displayText = isHidden
         ? '$currency ••••••'
         : '${totalBalance < 0 ? '-' : ''}$currency ${totalBalance.abs().toStringAsFixed(2)}';
@@ -53,18 +54,18 @@ class TotalBalanceHeroCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            AppColors.black1,
-            AppColors.black1.withValues(alpha: 0.85),
+            palette.surface,
+            palette.surface.withValues(alpha: 0.9),
           ],
         ),
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.08),
+          color: palette.subtleBorder,
           width: 1.2,
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.25),
+            color: Colors.black.withValues(alpha: palette.isDark ? 0.25 : 0.06),
             blurRadius: 16,
             offset: const Offset(0, 8),
           ),
@@ -81,10 +82,10 @@ class TotalBalanceHeroCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: CustomText(
               displayText,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: palette.text,
                 letterSpacing: 0.5,
               ),
             ),
@@ -101,7 +102,7 @@ class TotalBalanceHeroCard extends StatelessWidget {
             children: [
               Expanded(
                 child: TotalBalanceBreakdownItem(
-                  dotColor: AppColors.primary,
+                  dotColor: palette.primary,
                   title: 'Main Ledger',
                   percentage: mainPctText,
                   amount: isHidden
@@ -112,7 +113,7 @@ class TotalBalanceHeroCard extends StatelessWidget {
               Container(
                 height: 36,
                 width: 1,
-                color: Colors.white.withValues(alpha: 0.08),
+                color: palette.divider,
                 margin: const EdgeInsets.symmetric(horizontal: 12),
               ),
               Expanded(

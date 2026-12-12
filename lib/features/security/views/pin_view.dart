@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/security/data/models/pin_screen_mode.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
@@ -60,7 +59,7 @@ class _PinViewState extends State<PinView> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.bg,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: CustomAppBar(title: widget.title ?? widget.mode.appBarTitle),
       body: SafeArea(
         child: PinPadViewBody(

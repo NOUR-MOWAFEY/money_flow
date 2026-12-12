@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/get_category.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
@@ -46,12 +46,12 @@ class RecurringTransactionTile extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
-              color: AppColors.black1,
+              color: context.palette.surface,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(
                 color: recurringTransaction.isActive
                     ? category.color.withAlpha(40)
-                    : Colors.white.withAlpha(10),
+                    : context.palette.subtleBorder,
                 width: 1.5,
               ),
             ),

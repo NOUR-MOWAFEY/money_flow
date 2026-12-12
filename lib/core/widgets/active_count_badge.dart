@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 /// Reusable pill badge indicating the active count of items (such as environments).
@@ -50,7 +51,7 @@ class ActiveCountBadge extends StatelessWidget {
             style: TextStyle(
               fontSize: fontSize,
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: context.palette.text,
             ),
           ),
         ],

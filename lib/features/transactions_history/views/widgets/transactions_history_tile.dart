@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -71,14 +72,17 @@ class TransactionsHistoryTile extends StatelessWidget {
               children: [
                 CustomText(
                   DateFormatter.time12h(transactionModel.date),
-                  style: const TextStyle(fontSize: 12, color: Colors.white54),
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: context.palette.textMuted,
+                  ),
                 ),
                 if (isLinked) ...[
                   const SizedBox(width: 6),
-                  const Icon(
+                  Icon(
                     Icons.lock_outline_rounded,
                     size: 13,
-                    color: Colors.white38,
+                    color: context.palette.textSubtle,
                   ),
                 ],
               ],

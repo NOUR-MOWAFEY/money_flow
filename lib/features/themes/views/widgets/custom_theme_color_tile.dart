@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_cubit.dart';
@@ -14,6 +14,7 @@ class CustomThemeColorTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final isCustom = state.isCustom;
 
     return InkWell(
@@ -33,10 +34,10 @@ class CustomThemeColorTile extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: AppColors.black1,
+          color: palette.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isCustom ? state.primaryColor : Colors.white10,
+            color: isCustom ? state.primaryColor : palette.subtleBorder,
             width: isCustom ? 2 : 1,
           ),
         ),
@@ -47,13 +48,13 @@ class CustomThemeColorTile extends StatelessWidget {
               height: 34,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: isCustom ? state.primaryColor : AppColors.black2,
-                border: Border.all(color: Colors.white24),
+                color: isCustom ? state.primaryColor : palette.surfaceElevated,
+                border: Border.all(color: palette.subtleBorder),
               ),
-              child: const Icon(
+              child: Icon(
                 Icons.colorize_rounded,
                 size: 18,
-                color: Colors.white,
+                color: isCustom ? palette.onPrimary : palette.icon,
               ),
             ),
             const SizedBox(width: 12),
@@ -70,13 +71,13 @@ class CustomThemeColorTile extends StatelessWidget {
                     isCustom
                         ? 'Custom color active'
                         : 'Pick any primary color from the wheel',
-                    color: Colors.white54,
+                    color: palette.textMuted,
                     style: const TextStyle(fontSize: 12),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: Colors.white54),
+            Icon(Icons.chevron_right_rounded, color: palette.textMuted),
           ],
         ),
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class MainBalanceHeader extends StatelessWidget {
@@ -7,18 +7,19 @@ class MainBalanceHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       children: [
         Container(
           width: 42,
           height: 42,
           decoration: BoxDecoration(
-            color: AppColors.primary.withValues(alpha: 0.18),
+            color: palette.primary.withValues(alpha: 0.18),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Icon(
             Icons.account_balance_rounded,
-            color: AppColors.primary,
+            color: palette.primary,
             size: 22,
           ),
         ),
@@ -26,21 +27,21 @@ class MainBalanceHeader extends StatelessWidget {
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               CustomText(
                 'Main Ledger Balance',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: palette.text,
                 ),
               ),
-              SizedBox(height: 2),
+              const SizedBox(height: 2),
               CustomText(
                 'Primary account and cash transactions',
                 style: TextStyle(
                   fontSize: 12,
-                  color: Colors.white54,
+                  color: palette.textMuted,
                 ),
               ),
             ],

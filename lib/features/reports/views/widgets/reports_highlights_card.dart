@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/reports_statistics.dart';
 import 'package:money_flow/features/reports/data/reports_statistics_helper.dart';
@@ -21,10 +22,10 @@ class ReportsHighlightsCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomText(
+          CustomText(
             'Period Highlights',
-            color: AppColors.text,
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            color: context.palette.text,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 16),
           _HighlightRow(
@@ -35,7 +36,7 @@ class ReportsHighlightsCard extends StatelessWidget {
                 ? 'No expenses'
                 : '${statistics.peakDayLabel} ($currency ${ReportsStatisticsHelper.formatAmount(statistics.peakDayAmount)})',
           ),
-          const Divider(height: 22, color: AppColors.divider),
+          Divider(height: 22, color: context.palette.divider),
           _HighlightRow(
             icon: Icons.bolt_rounded,
             color: const Color(0xFFE5A93C),
@@ -44,7 +45,7 @@ class ReportsHighlightsCard extends StatelessWidget {
                 ? 'No expenses'
                 : '${statistics.largestExpenseTitle} ($currency ${ReportsStatisticsHelper.formatAmount(statistics.largestExpenseAmount)})',
           ),
-          const Divider(height: 22, color: AppColors.divider),
+          Divider(height: 22, color: context.palette.divider),
           _HighlightRow(
             icon: Icons.verified_rounded,
             color: const Color(0xFF4E9F3D),
@@ -72,6 +73,7 @@ class _HighlightRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       children: [
         CircleAvatar(
@@ -83,7 +85,7 @@ class _HighlightRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: const TextStyle(fontSize: 13, color: Colors.white70),
+            style: TextStyle(fontSize: 13, color: palette.textSecondary),
           ),
         ),
         const SizedBox(width: 8),
@@ -93,10 +95,10 @@ class _HighlightRow extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.end,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
-              color: Colors.white,
+              color: palette.text,
             ),
           ),
         ),

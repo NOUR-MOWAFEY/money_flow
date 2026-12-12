@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
@@ -17,6 +17,7 @@ class ReminderModeSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final description = mode == ReminderMode.auto
         ? 'Automatically spaces your chosen number of reminders across the day.'
         : 'Pick the exact reminder count (1–5) and custom times.';
@@ -30,16 +31,16 @@ class ReminderModeSection extends StatelessWidget {
             current: mode,
             values: ReminderMode.values,
             itemLabelBuilder: (item) => item.label,
-            backgroundColor: AppColors.black2,
+            backgroundColor: palette.surfaceElevated,
             onChanged: context.read<NotificationSettingsCubit>().setMode,
           ),
           const SizedBox(height: 12),
           CustomText(
             description,
-            color: AppColors.grey,
-            style: const TextStyle(
+            color: palette.textMuted,
+            style: TextStyle(
               fontSize: 12,
-              color: AppColors.grey,
+              color: palette.textMuted,
               height: 1.4,
             ),
           ),

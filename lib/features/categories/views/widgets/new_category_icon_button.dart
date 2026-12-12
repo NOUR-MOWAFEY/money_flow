@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_cubit.dart';
@@ -47,7 +47,7 @@ class NewCategoryIconButton extends StatelessWidget {
             width: 60,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(20),
-              color: AppColors.black1,
+              color: context.palette.surface,
             ),
             child: Center(
               child: _buildIcon(context),
@@ -59,11 +59,12 @@ class NewCategoryIconButton extends StatelessWidget {
   }
 
   Widget _buildIcon(BuildContext context) {
+    final iconColor = context.palette.icon;
     if (icon != null) {
       return Icon(
         icon,
         size: 28,
-        color: Colors.white,
+        color: iconColor,
       );
     }
 
@@ -72,7 +73,7 @@ class NewCategoryIconButton extends StatelessWidget {
       builder: (context, state) => Icon(
         state.selectedIcon?.icon ?? Icons.style_rounded,
         size: 28,
-        color: Colors.white,
+        color: iconColor,
       ),
     );
   }

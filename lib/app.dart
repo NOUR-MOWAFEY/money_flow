@@ -43,13 +43,15 @@ class MoneyFlowApp extends StatelessWidget {
         BlocProvider(create: (_) => ThemeCubit()),
       ],
       child: ToastificationWrapper(
-        child: BlocSelector<ThemeCubit, ThemeState, Color>(
-          selector: (state) => state.primaryColor,
-          builder: (context, primaryColor) {
+        child: BlocBuilder<ThemeCubit, ThemeState>(
+          builder: (context, themeState) {
             return MaterialApp(
               title: 'Money Flow',
               debugShowCheckedModeBanner: false,
-              theme: AppTheme.mainTheme(primaryColor: primaryColor),
+              theme: AppTheme.buildTheme(
+                style: themeState.style,
+                primaryColor: themeState.primaryColor,
+              ),
               home: showOnboarding
                   ? const OnboardingView()
                   : const AppLockGate(child: MainNavView()),

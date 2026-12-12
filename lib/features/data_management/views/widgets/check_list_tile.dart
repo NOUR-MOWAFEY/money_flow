@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 
 class ChecklistTile extends StatelessWidget {
@@ -22,14 +22,15 @@ class ChecklistTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primary = context.palette.primary;
     return CheckboxListTile(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      activeColor: AppColors.primary.categoryContainerColor,
-      checkColor: AppColors.primary.categoryIconColor,
+      activeColor: primary.categoryContainerColor,
+      checkColor: primary.categoryIconColor,
       value: value,
       tristate: tristate,
       onChanged: onChanged,
-      title: Text(title, style: titleStyle),
+      title: Text(title, style: titleStyle?.copyWith(color: context.palette.text) ?? TextStyle(color: context.palette.text)),
       secondary: trailing,
       controlAffinity: ListTileControlAffinity.leading,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),

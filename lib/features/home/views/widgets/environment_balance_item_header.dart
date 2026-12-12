@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_amount.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_info.dart';
@@ -30,10 +31,10 @@ class EnvironmentBalanceItemHeader extends StatelessWidget {
           isClosed: environment.isClosed,
         ),
         const SizedBox(width: 4),
-        const Icon(
+        Icon(
           Icons.chevron_right_rounded,
           size: 18,
-          color: Colors.white38,
+          color: context.palette.textSubtle,
         ),
       ],
     );

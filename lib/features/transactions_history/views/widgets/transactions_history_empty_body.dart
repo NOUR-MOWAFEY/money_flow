@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_empty_state.dart';
 import 'package:money_flow/features/transactions/views/add_transaction_view.dart';
@@ -16,13 +16,14 @@ class TransactionsHistoryEmptyBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return CustomEmptyState(
       icon: hasTransactionsInDb
           ? Icons.filter_alt_off_outlined
           : Icons.receipt_long_outlined,
       iconSize: 36,
-      iconColor: Colors.white54,
-      iconBackgroundColor: AppColors.black1,
+      iconColor: palette.textMuted,
+      iconBackgroundColor: palette.surface,
       title: hasTransactionsInDb
           ? 'No matching transactions'
           : 'No transactions yet',

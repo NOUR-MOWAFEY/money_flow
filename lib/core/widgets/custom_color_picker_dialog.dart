@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/views/widgets/custom_color_picker.dart';
 
@@ -38,7 +38,7 @@ class _CustomColorPickerDialogState extends State<CustomColorPickerDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      backgroundColor: AppColors.bg,
+      backgroundColor: context.palette.bg,
       insetPadding: const EdgeInsets.symmetric(horizontal: 12),
       title: CustomText(widget.title),
       content: SingleChildScrollView(

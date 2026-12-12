@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 /// Adds a non-interactive bottom gradient fade over [child] so scrolling
 /// content dissolves smoothly behind a floating or bottom-aligned [bottomChild].
@@ -20,7 +20,7 @@ class BottomFadeOverlay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = fadeColor ?? AppColors.bg;
+    final color = fadeColor ?? context.palette.bg;
 
     return Stack(
       children: [

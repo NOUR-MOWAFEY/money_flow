@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class QuickAmountChipTile extends StatelessWidget {
@@ -18,13 +18,14 @@ class QuickAmountChipTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return InkWell(
       borderRadius: BorderRadius.circular(14),
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
         decoration: BoxDecoration(
-          color: AppColors.black2.withValues(alpha: 0.7),
+          color: palette.surfaceElevated.withValues(alpha: 0.7),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(color: primaryColor.withValues(alpha: 0.4)),
         ),
@@ -37,7 +38,7 @@ class QuickAmountChipTile extends StatelessWidget {
             const SizedBox(height: 2),
             CustomText(
               currency,
-              color: AppColors.grey,
+              color: palette.textMuted,
               style: const TextStyle(fontSize: 10),
             ),
           ],

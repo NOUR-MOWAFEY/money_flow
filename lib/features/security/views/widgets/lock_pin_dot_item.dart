@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 /// Single circular PIN indicator dot.
 class LockPinDotItem extends StatelessWidget {
@@ -14,17 +15,18 @@ class LockPinDotItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = Theme.of(context).primaryColor;
+    final palette = context.palette;
+    final primaryColor = palette.primary;
     final activeColor = isError
         ? AppColors.error
         : isFilled
         ? primaryColor
-        : AppColors.black2;
+        : palette.surfaceElevated;
     final borderColor = isError
         ? AppColors.error
         : isFilled
         ? primaryColor
-        : Colors.white.withAlpha(40);
+        : palette.subtleBorder;
 
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),

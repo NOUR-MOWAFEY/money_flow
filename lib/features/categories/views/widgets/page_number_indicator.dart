@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class PageNumberIndicator extends StatelessWidget {
@@ -12,7 +12,7 @@ class PageNumberIndicator extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: CustomText(

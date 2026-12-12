@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/views/widgets/check_list_tile.dart';
@@ -30,6 +30,7 @@ class RestoreChecklist extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       children: [
         ChecklistTile(
@@ -52,8 +53,8 @@ class RestoreChecklist extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
                 color: isSelected
-                    ? AppColors.primary.withAlpha(35)
-                    : AppColors.grey.withAlpha(40),
+                    ? palette.primary.withAlpha(35)
+                    : palette.subtleFill,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -61,7 +62,7 @@ class RestoreChecklist extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: isSelected ? AppColors.primary : AppColors.grey,
+                  color: isSelected ? palette.primary : palette.textMuted,
                 ),
               ),
             ),

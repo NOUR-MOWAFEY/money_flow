@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ViewHeader extends StatelessWidget {
@@ -25,7 +26,10 @@ class ViewHeader extends StatelessWidget {
             ? const SizedBox()
             : CustomText(
                 subtitle!,
-                style: const TextStyle(fontSize: 14, color: Colors.white54),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: context.palette.textMuted,
+                ),
               ),
 
         SizedBox(height: 24),

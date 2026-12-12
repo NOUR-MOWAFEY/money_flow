@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class TotalBalanceBreakdownItem extends StatelessWidget {
@@ -17,6 +18,7 @@ class TotalBalanceBreakdownItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -34,19 +36,19 @@ class TotalBalanceBreakdownItem extends StatelessWidget {
             Expanded(
               child: CustomText(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: Colors.white60,
+                  color: palette.textMuted,
                 ),
                 maxLines: 1,
               ),
             ),
             CustomText(
               percentage,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: Colors.white38,
+                color: palette.textSubtle,
               ),
             ),
           ],
@@ -56,10 +58,10 @@ class TotalBalanceBreakdownItem extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: CustomText(
             amount,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: palette.text,
             ),
           ),
         ),

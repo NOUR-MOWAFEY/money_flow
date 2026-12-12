@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 
@@ -17,7 +17,8 @@ class TransactionsSheetHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accentColor = item.iconColor ?? AppColors.primary;
+    final palette = context.palette;
+    final accentColor = item.iconColor ?? palette.primary;
 
     return Row(
       children: [
@@ -44,7 +45,7 @@ class TransactionsSheetHeader extends StatelessWidget {
               const SizedBox(height: 2),
               CustomText(
                 '$periodLabel • $currency ${item.spent.toStringAsFixed(0)} / ${item.limit.toStringAsFixed(0)}',
-                color: Colors.white60,
+                color: palette.textMuted,
                 style: const TextStyle(fontSize: 12),
               ),
             ],

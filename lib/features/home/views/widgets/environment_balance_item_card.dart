@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_header.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_progress_bar.dart';
@@ -20,6 +20,7 @@ class EnvironmentBalanceItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final envColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
 
@@ -35,11 +36,11 @@ class EnvironmentBalanceItemCard extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: AppColors.black1,
+            color: palette.surface,
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
               color: isClosed
-                  ? Colors.white.withValues(alpha: 0.05)
+                  ? palette.subtleBorder
                   : envColor.withValues(alpha: 0.28),
               width: 1.1,
             ),

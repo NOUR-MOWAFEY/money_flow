@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/reports/data/models/reports_statistics.dart';
 import 'package:money_flow/features/reports/data/reports_statistics_helper.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_stat_tile.dart';
@@ -19,6 +20,7 @@ class ReportsSummaryGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final change = statistics.spendingChangePercent;
     final savings = statistics.savingsRate;
     final isNetPositive = statistics.netCashFlow >= 0;
@@ -33,12 +35,12 @@ class ReportsSummaryGrid extends StatelessWidget {
                 value:
                     '$currency ${ReportsStatisticsHelper.formatAmount(statistics.averageDailySpend)}',
                 icon: Icons.calendar_today_rounded,
-                accentColor: AppColors.primary,
+                accentColor: palette.primary,
                 subtitle: change == null
                     ? 'Over ${statistics.totalDays} days'
                     : '${change > 0 ? '↑' : '↓'} ${change.abs().toStringAsFixed(0)}% vs prev',
                 subtitleColor: change == null
-                    ? Colors.white54
+                    ? palette.textMuted
                     : (change > 0 ? AppColors.error : _positiveColor),
               ),
             ),
@@ -55,7 +57,7 @@ class ReportsSummaryGrid extends StatelessWidget {
                     : 'Savings: ${savings.toStringAsFixed(0)}%',
                 subtitleColor: savings != null && savings >= 0
                     ? _positiveColor
-                    : Colors.white54,
+                    : palette.textMuted,
               ),
             ),
           ],

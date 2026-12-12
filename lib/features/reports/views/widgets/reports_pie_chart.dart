@@ -1,6 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
@@ -27,22 +27,25 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const CustomText(
+          CustomText(
             'Spending Breakdown',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
-              color: AppColors.text,
+              color: context.palette.text,
             ),
           ),
           const SizedBox(height: 20),
           if (!hasData)
-            const SizedBox(
+            SizedBox(
               height: 180,
               child: Center(
                 child: CustomText(
                   'No expenses for this period',
-                  style: TextStyle(color: Colors.white54, fontSize: 14),
+                  style: TextStyle(
+                    color: context.palette.textMuted,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             )

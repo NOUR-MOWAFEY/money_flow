@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -51,9 +52,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.black1,
+        color: context.palette.surface,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        border: Border.all(color: context.palette.subtleBorder),
       ),
       child: Column(
         children: [
@@ -118,7 +119,11 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
     required String amountText,
     required bool hasAmount,
   }) {
-    final resetBg = Color.lerp(AppColors.black1, AppColors.error, 0.35)!;
+    final resetBg = Color.lerp(
+      const Color(0xFF303030),
+      AppColors.error,
+      0.45,
+    )!;
     const animDuration = Duration(milliseconds: 220);
 
     return Row(
@@ -266,7 +271,7 @@ class _CategoryPreviewTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected
                 ? category.color.categoryContainerColor
-                : AppColors.black2,
+                : context.palette.surfaceElevated,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected
@@ -311,7 +316,7 @@ class _AmountPreviewTile extends StatelessWidget {
           decoration: BoxDecoration(
             color: isSelected
                 ? primaryColor.withValues(alpha: 0.25)
-                : AppColors.black2,
+                : context.palette.surfaceElevated,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected ? primaryColor : Colors.transparent,

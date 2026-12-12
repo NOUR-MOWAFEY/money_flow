@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/data/models/theme_color_option.dart';
 
@@ -17,6 +17,8 @@ class ThemeColorSwatch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
+
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
@@ -24,10 +26,10 @@ class ThemeColorSwatch extends StatelessWidget {
         duration: const Duration(milliseconds: 180),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         decoration: BoxDecoration(
-          color: AppColors.black1,
+          color: palette.surface,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected ? option.color : Colors.white10,
+            color: isSelected ? option.color : palette.subtleBorder,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -39,7 +41,7 @@ class ThemeColorSwatch extends StatelessWidget {
               decoration: BoxDecoration(
                 color: option.color,
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.white24, width: 1),
+                border: Border.all(color: palette.subtleBorder, width: 1),
               ),
               child: isSelected
                   ? const Icon(
@@ -64,10 +66,10 @@ class ThemeColorSwatch extends StatelessWidget {
                     ),
                   ),
                   if (option.isDefault)
-                    const CustomText(
+                    CustomText(
                       'Default',
-                      color: Colors.white54,
-                      style: TextStyle(fontSize: 11),
+                      color: palette.textMuted,
+                      style: const TextStyle(fontSize: 11),
                     ),
                 ],
               ),

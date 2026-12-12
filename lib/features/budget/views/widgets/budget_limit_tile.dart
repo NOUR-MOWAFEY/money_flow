@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -65,7 +65,7 @@ class _CategoryIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final iconColor = color ?? AppColors.primary;
+    final iconColor = color ?? context.palette.primary;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -94,6 +94,7 @@ class _CategoryInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final effectiveCurrency =
         currency ?? (HiveService.getUserModel()?.defaultCurrency ?? 'EGP');
     return Column(
@@ -101,18 +102,18 @@ class _CategoryInfo extends StatelessWidget {
       children: [
         CustomText(
           title,
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: Colors.white,
+            color: palette.text,
           ),
         ),
         const SizedBox(height: 2),
         CustomText(
           '$effectiveCurrency ${spent.toStringAsFixed(0)} / ${limit.toStringAsFixed(0)} • ${period.title}',
-          style: const TextStyle(
+          style: TextStyle(
             fontSize: 12,
-            color: Colors.white60,
+            color: palette.textMuted,
           ),
         ),
       ],

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
@@ -96,7 +96,7 @@ class BudgetHistorySuccessContent extends StatelessWidget {
                     count: state.periods.length,
                     label: periodLabel,
                     icon: Icons.calendar_month_rounded,
-                    color: AppColors.primary,
+                    color: context.palette.primary,
                   ),
                 ],
               ),

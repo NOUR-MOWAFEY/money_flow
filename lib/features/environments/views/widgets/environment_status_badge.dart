@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentStatusBadge extends StatelessWidget {
@@ -11,6 +12,7 @@ class EnvironmentStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: 10,
@@ -18,7 +20,7 @@ class EnvironmentStatusBadge extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: isClosed
-            ? Colors.white.withValues(alpha: 0.08)
+            ? palette.subtleFill
             : const Color(0xFF4CAF50).withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(10),
       ),
@@ -27,7 +29,7 @@ class EnvironmentStatusBadge extends StatelessWidget {
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
-          color: isClosed ? Colors.white54 : const Color(0xFF4CAF50),
+          color: isClosed ? palette.textMuted : const Color(0xFF4CAF50),
         ),
       ),
     );

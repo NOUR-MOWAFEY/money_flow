@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_palette.dart';
 
 class OnboardingDotsIndicator extends StatelessWidget {
   const OnboardingDotsIndicator({
@@ -13,6 +13,7 @@ class OnboardingDotsIndicator extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(count, (index) {
@@ -24,7 +25,7 @@ class OnboardingDotsIndicator extends StatelessWidget {
           width: isActive ? 24 : 8,
           height: 8,
           decoration: BoxDecoration(
-            color: isActive ? AppColors.primary : Colors.white24,
+            color: isActive ? palette.primary : palette.subtleBorder,
             borderRadius: BorderRadius.circular(4),
           ),
         );
