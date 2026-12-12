@@ -44,11 +44,15 @@ class _FakeAppLockSettingsService extends AppLockSettingsService {
   _FakeAppLockSettingsService({
     bool appLockEnabled = false,
     bool biometricEnabled = false,
+    int pinLength = 6,
   }) : _lock = appLockEnabled,
-       _bio = biometricEnabled;
+       _bio = biometricEnabled {
+    _pinLength = pinLength;
+  }
 
   bool _lock;
   bool _bio;
+  late int _pinLength;
 
   @override
   bool isAppLockEnabled() => _lock;
@@ -61,6 +65,12 @@ class _FakeAppLockSettingsService extends AppLockSettingsService {
 
   @override
   Future<void> setBiometricEnabled(bool value) async => _bio = value;
+
+  @override
+  int getPinLength() => _pinLength;
+
+  @override
+  Future<void> setPinLength(int length) async => _pinLength = length;
 }
 
 void main() {
@@ -219,6 +229,43 @@ void main() {
       expect(controller.pin, isEmpty);
       controller.dispose();
     });
+
+    testWidgets(
+      'PinScreenController changePin switches from 6-digit verify to 4-digit new PIN',
+      (tester) async {
+        String? updatedPin;
+        final controller = PinScreenController(
+          vsync: tester,
+          mode: PinScreenMode.changePin,
+          pinLength: 6,
+          targetPinLength: 4,
+          pinService: _FakePinService('123456'),
+          onSuccessCallback: (pin) => updatedPin = pin,
+        );
+
+        expect(controller.pinLength, 6);
+        for (final d in ['1', '2', '3', '4', '5', '6']) {
+          controller.onDigit(d);
+        }
+        await tester.pump();
+
+        expect(controller.currentStep, 1);
+        expect(controller.pinLength, 4);
+
+        for (final d in ['2', '4', '6', '8']) {
+          controller.onDigit(d);
+        }
+        await tester.pump();
+        expect(controller.currentStep, 2);
+
+        for (final d in ['2', '4', '6', '8']) {
+          controller.onDigit(d);
+        }
+        await tester.pump();
+        expect(updatedPin, '2468');
+        controller.dispose();
+      },
+    );
   });
 
   group('Security views', () {
@@ -245,6 +292,42 @@ void main() {
       expect(find.text('Clear'), findsOneWidget);
 
       for (final d in ['1', '2', '3', '4', '5', '6']) {
+        await tester.tap(find.text(d));
+      }
+      await tester.pumpAndSettle();
+
+      expect(cubit.state, isA<AppLockUnlocked>());
+      await cubit.close();
+    });
+
+    testWidgets('LockView unlocks on valid 4-digit PIN tap when configured', (
+      tester,
+    ) async {
+      final cubit = AppLockCubit(
+        pinService: _FakePinService('4321'),
+        biometricService: _FakeBiometricService(),
+        settingsService: _FakeAppLockSettingsService(
+          appLockEnabled: true,
+          biometricEnabled: false,
+          pinLength: 4,
+        ),
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: BlocProvider.value(
+            value: cubit,
+            child: const LockView(),
+          ),
+        ),
+      );
+
+      expect(
+        find.text('Enter your 4-digit PIN to access Money Flow'),
+        findsOneWidget,
+      );
+
+      for (final d in ['4', '3', '2', '1']) {
         await tester.tap(find.text(d));
       }
       await tester.pumpAndSettle();
@@ -293,10 +376,47 @@ void main() {
 
       expect(find.text('Authentication'), findsOneWidget);
       expect(find.text('PIN Management'), findsOneWidget);
+      expect(find.text('PIN Length'), findsOneWidget);
+      expect(find.text('4 Digits'), findsOneWidget);
+      expect(find.text('6 Digits'), findsOneWidget);
       expect(find.text('App Lock'), findsOneWidget);
       expect(find.text('Fingerprint / Biometrics'), findsOneWidget);
       expect(find.text('Change PIN'), findsOneWidget);
+
+      await tester.scrollUntilVisible(
+        find.text('End-to-End Local Security'),
+        200,
+      );
       expect(find.text('End-to-End Local Security'), findsOneWidget);
+    });
+
+    testWidgets('SecuritySettingsView switches PIN length to 4 digits when lock is off', (
+      tester,
+    ) async {
+      final settings = _FakeAppLockSettingsService(
+        appLockEnabled: false,
+        pinLength: 6,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SecuritySettingsView(
+            pinService: _FakePinService(),
+            biometricService: _FakeBiometricService(),
+            settingsService: settings,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('4 Digits'));
+      await tester.pumpAndSettle();
+
+      expect(settings.getPinLength(), 4);
+      expect(
+        find.text('Enable 4-digit PIN to secure the app'),
+        findsOneWidget,
+      );
     });
   });
 }

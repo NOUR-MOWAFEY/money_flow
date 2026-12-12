@@ -24,6 +24,7 @@ class AppLockCubit extends Cubit<AppLockState> {
   bool _isAuthenticatingWithBiometrics = false;
 
   bool get isBiometricEnabled => settingsService.isBiometricEnabled();
+  int get pinLength => settingsService.getPinLength();
 
   /// Attempts biometric unlock if no biometric prompt is already active.
   Future<void> unlockWithBiometrics() async {

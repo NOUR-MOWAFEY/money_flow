@@ -20,6 +20,8 @@ class SecuritySettingsViewBody extends StatelessWidget {
           return const Center(child: CustomLoading());
         }
 
+        final lengthLabel = SecurityConstants.pinLengthLabel(state.pinLength);
+
         return ListView(
           padding: const EdgeInsets.symmetric(
             horizontal: AppDimensions.viewPadding,
@@ -30,10 +32,10 @@ class SecuritySettingsViewBody extends StatelessWidget {
             SizedBox(height: AppDimensions.sectionsSpacing),
             SecurityPinSection(state: state),
             const SizedBox(height: 32),
-            const NoticeCard(
+            NoticeCard(
               title: 'End-to-End Local Security',
               description:
-                  'Your ${SecurityConstants.pinLengthLabel} PIN is cryptographically hashed with SHA-256 and stored exclusively inside your device secure enclave/keychain.',
+                  'Your $lengthLabel PIN is cryptographically hashed with SHA-256 and stored exclusively inside your device secure enclave/keychain.',
             ),
           ],
         );

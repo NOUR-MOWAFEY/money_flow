@@ -46,6 +46,7 @@ class FakeBiometricService extends BiometricService {
 class FakeAppLockSettingsService extends AppLockSettingsService {
   bool _lock = false;
   bool _bio = false;
+  int _pinLength = 6;
 
   @override
   bool isAppLockEnabled() => _lock;
@@ -61,6 +62,14 @@ class FakeAppLockSettingsService extends AppLockSettingsService {
   @override
   Future<void> setBiometricEnabled(bool value) async {
     _bio = value;
+  }
+
+  @override
+  int getPinLength() => _pinLength;
+
+  @override
+  Future<void> setPinLength(int length) async {
+    _pinLength = length;
   }
 }
 
@@ -120,5 +129,20 @@ void main() {
     expect(cubit.state.isBiometricEnabled, false);
     expect(cubit.state.hasPin, false);
     expect(await fakePin.hasPin(), false);
+  });
+
+  test('setPinLength and updatePin switch between 4 and 6 digits', () async {
+    expect(cubit.state.pinLength, 6);
+
+    await cubit.setPinLength(4);
+    expect(cubit.state.pinLength, 4);
+
+    await cubit.enableAppLock('1234', pinLength: 4);
+    expect(cubit.state.pinLength, 4);
+    expect(await fakePin.verifyPin('1234'), true);
+
+    await cubit.updatePin('654321', pinLength: 6);
+    expect(cubit.state.pinLength, 6);
+    expect(await fakePin.verifyPin('654321'), true);
   });
 }

@@ -13,16 +13,18 @@ import 'package:money_flow/features/security/view_model/lock_shake_animation.dar
 class PinInputController extends ChangeNotifier {
   PinInputController({
     required TickerProvider vsync,
-    this.pinLength = SecurityConstants.pinLength,
+    int pinLength = SecurityConstants.defaultPinLength,
     this.onPinCompleted,
-  }) : _shakeController = AnimationController(
+  }) : _pinLength = SecurityConstants.normalizePinLength(pinLength),
+       _shakeController = AnimationController(
          duration: const Duration(milliseconds: 400),
          vsync: vsync,
        ) {
     _shakeAnimation = buildShakeAnimation(_shakeController);
   }
 
-  final int pinLength;
+  int _pinLength;
+  int get pinLength => _pinLength;
   final FutureOr<void> Function(String pin)? onPinCompleted;
 
   final AnimationController _shakeController;
@@ -82,6 +84,13 @@ class PinInputController extends ChangeNotifier {
     _pin = '';
     _errorMessage = '';
     notifyListeners();
+  }
+
+  /// Updates the active PIN digit count (e.g. switching from current to new
+  /// PIN length inside [PinScreenMode.changePin]).
+  @protected
+  void updatePinLength(int length) {
+    _pinLength = length;
   }
 
   /// Hook invoked when [pinLength] digits have been entered.

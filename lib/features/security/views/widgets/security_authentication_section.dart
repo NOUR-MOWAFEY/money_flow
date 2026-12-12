@@ -19,6 +19,7 @@ class SecurityAuthenticationSection extends StatelessWidget {
         const SizedBox(height: 12),
         AppLockTile(
           isAppLockEnabled: state.isAppLockEnabled,
+          pinLength: state.pinLength,
           onToggle: (val) =>
               SecuritySettingsActions.handleAppLockToggle(context, val),
         ),

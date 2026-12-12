@@ -9,22 +9,25 @@ class ChangePinTile extends StatelessWidget {
     super.key,
     required this.isAppLockEnabled,
     required this.hasPin,
+    required this.pinLength,
     required this.onTap,
   });
 
   final bool isAppLockEnabled;
   final bool hasPin;
+  final int pinLength;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final bool isEnabled = isAppLockEnabled && hasPin;
+    final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
 
     return SecuritySettingsTile(
       icon: FontAwesomeIcons.key,
       title: 'Change PIN',
       subtitle: isEnabled
-          ? 'Update your current ${SecurityConstants.pinLengthLabel} PIN'
+          ? 'Update your current $lengthLabel PIN'
           : 'Enable App Lock to set a PIN',
       isEnabled: isEnabled,
       onTap: onTap,

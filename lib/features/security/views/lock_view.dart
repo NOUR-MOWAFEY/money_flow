@@ -25,7 +25,7 @@ class _LockViewState extends State<LockView>
     final cubit = context.read<AppLockCubit>();
     _controller = PinInputController(
       vsync: this,
-      pinLength: SecurityConstants.pinLength,
+      pinLength: cubit.pinLength,
       onPinCompleted: cubit.unlockWithPin,
     );
 
@@ -46,6 +46,7 @@ class _LockViewState extends State<LockView>
   @override
   Widget build(BuildContext context) {
     final cubit = context.read<AppLockCubit>();
+    final lengthLabel = SecurityConstants.pinLengthLabel(cubit.pinLength);
 
     return Scaffold(
       backgroundColor: AppColors.bg,
@@ -59,7 +60,9 @@ class _LockViewState extends State<LockView>
           },
           child: PinPadViewBody(
             controller: _controller,
-            header: const LockHeader(),
+            header: LockHeader(
+              subtitle: 'Enter your $lengthLabel PIN to access Money Flow',
+            ),
             biometricEnabled: cubit.isBiometricEnabled,
             onBiometric: cubit.unlockWithBiometrics,
           ),

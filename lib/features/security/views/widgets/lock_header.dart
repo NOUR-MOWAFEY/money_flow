@@ -6,13 +6,14 @@ import 'package:money_flow/features/security/data/security_constants.dart';
 
 /// Header shown at the top of lock and PIN screens: icon, title, and subtitle.
 class LockHeader extends StatelessWidget {
-  const LockHeader({
+  LockHeader({
     super.key,
     this.icon = FontAwesomeIcons.lock,
     this.title = 'Welcome Back',
-    this.subtitle =
-        'Enter your ${SecurityConstants.pinLengthLabel} PIN to access Money Flow',
-  });
+    String? subtitle,
+  }) : subtitle =
+           subtitle ??
+           'Enter your ${SecurityConstants.pinLengthLabel(SecurityConstants.defaultPinLength)} PIN to access Money Flow';
 
   final FaIconData icon;
   final String title;

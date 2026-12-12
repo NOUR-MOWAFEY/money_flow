@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
 import 'package:money_flow/features/security/data/services/biometric_service.dart';
 import 'package:money_flow/features/security/data/services/pin_service.dart';
@@ -24,6 +25,7 @@ class SecuritySettingsCubit extends Cubit<SecuritySettingsState> {
 
     final isLockEnabled = settingsService.isAppLockEnabled();
     final isBioEnabled = settingsService.isBiometricEnabled();
+    final pinLength = settingsService.getPinLength();
     final isBioSupported = await biometricService.isDeviceSupported();
     final hasPin = await pinService.hasPin();
     if (isClosed) return;
@@ -34,19 +36,31 @@ class SecuritySettingsCubit extends Cubit<SecuritySettingsState> {
         isBiometricEnabled: isBioEnabled,
         isBiometricSupported: isBioSupported,
         hasPin: hasPin,
+        pinLength: pinLength,
         isLoading: false,
       ),
     );
   }
 
-  Future<void> enableAppLock(String pin) async {
+  Future<void> setPinLength(int length) async {
+    await settingsService.setPinLength(
+      SecurityConstants.normalizePinLength(length),
+    );
+    await loadSettings();
+  }
+
+  Future<void> enableAppLock(String pin, {int? pinLength}) async {
     await pinService.setPin(pin);
+    await settingsService.setPinLength(pinLength ?? pin.length);
     await settingsService.setAppLockEnabled(true);
     await loadSettings();
   }
 
-  Future<void> updatePin(String newPin) async {
+  Future<void> updatePin(String newPin, {int? pinLength}) async {
     await pinService.setPin(newPin);
+    if (pinLength != null) {
+      await settingsService.setPinLength(pinLength);
+    }
     await loadSettings();
   }
 

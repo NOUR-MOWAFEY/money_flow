@@ -11,13 +11,16 @@ class PinScreenController extends PinInputController {
     required super.vsync,
     required this.mode,
     this.customTitle,
-    super.pinLength = SecurityConstants.pinLength,
+    super.pinLength = SecurityConstants.defaultPinLength,
+    int? targetPinLength,
     required this.onSuccessCallback,
     PinService? pinService,
-  }) : _pinService = pinService ?? PinService();
+  }) : _targetPinLength = targetPinLength ?? pinLength,
+       _pinService = pinService ?? PinService();
 
   final PinScreenMode mode;
   final String? customTitle;
+  final int _targetPinLength;
   final ValueChanged<String> onSuccessCallback;
   final PinService _pinService;
 
@@ -64,6 +67,7 @@ class PinScreenController extends PinInputController {
       final isCorrect = await _pinService.verifyPin(pin);
       if (isCorrect) {
         _currentStep = 1;
+        updatePinLength(_targetPinLength);
         resetPin();
       } else {
         await triggerError('Current PIN is incorrect');
@@ -105,32 +109,36 @@ class PinScreenController extends PinInputController {
     onSuccessCallback(pin);
   }
 
-  String get stepTitle => switch (mode) {
-    PinScreenMode.createPin =>
-      _currentStep == 0
-          ? 'Create ${SecurityConstants.pinLengthLabel} PIN'
-          : 'Confirm Your PIN',
-    PinScreenMode.changePin => switch (_currentStep) {
-      0 => 'Enter Current PIN',
-      1 => 'Enter New ${SecurityConstants.pinLengthLabel} PIN',
-      _ => 'Confirm New PIN',
-    },
-    PinScreenMode.verifyPin => customTitle ?? 'Enter Your PIN',
-  };
+  String get stepTitle {
+    final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
+    return switch (mode) {
+      PinScreenMode.createPin =>
+        _currentStep == 0 ? 'Create $lengthLabel PIN' : 'Confirm Your PIN',
+      PinScreenMode.changePin => switch (_currentStep) {
+        0 => 'Enter Current PIN',
+        1 => 'Enter New $lengthLabel PIN',
+        _ => 'Confirm New PIN',
+      },
+      PinScreenMode.verifyPin => customTitle ?? 'Enter Your PIN',
+    };
+  }
 
-  String get stepSubtitle => switch (mode) {
-    PinScreenMode.createPin =>
-      _currentStep == 0
-          ? 'Set a ${SecurityConstants.pinLengthLabel} PIN to secure your financial data'
-          : 'Re-enter your ${SecurityConstants.pinLengthLabel} PIN to confirm',
-    PinScreenMode.changePin => switch (_currentStep) {
-      0 => 'Enter your existing PIN to continue',
-      1 => 'Choose a new ${SecurityConstants.pinLengthLabel} security PIN',
-      _ => 'Re-enter your new ${SecurityConstants.pinLengthLabel} PIN to confirm',
-    },
-    PinScreenMode.verifyPin =>
-      'Enter your ${SecurityConstants.pinLengthLabel} PIN to authorize this action',
-  };
+  String get stepSubtitle {
+    final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
+    return switch (mode) {
+      PinScreenMode.createPin =>
+        _currentStep == 0
+            ? 'Set a $lengthLabel PIN to secure your financial data'
+            : 'Re-enter your $lengthLabel PIN to confirm',
+      PinScreenMode.changePin => switch (_currentStep) {
+        0 => 'Enter your existing $lengthLabel PIN to continue',
+        1 => 'Choose a new $lengthLabel security PIN',
+        _ => 'Re-enter your new $lengthLabel PIN to confirm',
+      },
+      PinScreenMode.verifyPin =>
+        'Enter your $lengthLabel PIN to authorize this action',
+    };
+  }
 
   FaIconData get stepIcon => switch (mode) {
     PinScreenMode.createPin =>

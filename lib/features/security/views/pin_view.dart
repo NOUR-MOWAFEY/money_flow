@@ -14,12 +14,16 @@ class PinView extends StatefulWidget {
     super.key,
     required this.mode,
     this.title,
+    this.pinLength = SecurityConstants.defaultPinLength,
+    this.targetPinLength,
     this.onSuccess,
     this.pinService,
   });
 
   final PinScreenMode mode;
   final String? title;
+  final int pinLength;
+  final int? targetPinLength;
   final ValueChanged<String>? onSuccess;
   final PinService? pinService;
 
@@ -37,7 +41,8 @@ class _PinViewState extends State<PinView> with SingleTickerProviderStateMixin {
       vsync: this,
       mode: widget.mode,
       customTitle: widget.title,
-      pinLength: SecurityConstants.pinLength,
+      pinLength: widget.pinLength,
+      targetPinLength: widget.targetPinLength,
       pinService: widget.pinService,
       onSuccessCallback: (pin) {
         widget.onSuccess?.call(pin);
