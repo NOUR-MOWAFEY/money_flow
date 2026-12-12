@@ -37,6 +37,7 @@ class SecuritySettingsViewBody extends StatelessWidget {
               description:
                   'Your $lengthLabel PIN is cryptographically hashed with SHA-256 and stored exclusively inside your device secure enclave/keychain.',
             ),
+            const SizedBox(height: AppDimensions.viewBottomSpace),
           ],
         );
       },

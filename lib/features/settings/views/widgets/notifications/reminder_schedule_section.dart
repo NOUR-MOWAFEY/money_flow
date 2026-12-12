@@ -9,10 +9,7 @@ import 'package:money_flow/features/settings/views/widgets/notifications/reminde
 import 'package:money_flow/features/settings/views/widgets/settings_section.dart';
 
 class ReminderScheduleSection extends StatelessWidget {
-  const ReminderScheduleSection({
-    super.key,
-    required this.settings,
-  });
+  const ReminderScheduleSection({super.key, required this.settings});
 
   final ReminderSettings settings;
 
@@ -28,9 +25,9 @@ class ReminderScheduleSection extends StatelessWidget {
     if (picked == null || !context.mounted) return;
 
     await context.read<NotificationSettingsCubit>().updateManualTime(
-          index,
-          ReminderTime(hour: picked.hour, minute: picked.minute),
-        );
+      index,
+      ReminderTime(hour: picked.hour, minute: picked.minute),
+    );
   }
 
   @override
@@ -63,7 +60,9 @@ class ReminderScheduleSection extends StatelessWidget {
             );
 
             return Padding(
-              padding: EdgeInsets.only(bottom: index == times.length - 1 ? 0 : 10),
+              padding: EdgeInsets.only(
+                bottom: index == times.length - 1 ? 0 : 10,
+              ),
               child: _ReminderSlotTile(
                 index: index,
                 time: time,

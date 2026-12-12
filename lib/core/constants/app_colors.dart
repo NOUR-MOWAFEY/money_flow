@@ -26,5 +26,5 @@ class AppColors {
   static const divider = Color.fromARGB(95, 127, 144, 157);
   static const greyTrasparent = Color.fromARGB(170, 78, 121, 150);
   static const black = Colors.black;
-  static const error = Color.fromARGB(255, 221, 60, 49);
+  static const error = Color.fromARGB(255, 158, 43, 35);
 }

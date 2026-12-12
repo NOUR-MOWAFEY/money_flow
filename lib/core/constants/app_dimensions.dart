@@ -3,6 +3,7 @@ abstract final class AppDimensions {
 
   static const double viewBottomSpace = 30;
   static const double viewBottomSpaceWithFlaoting = 90;
+  static const double viewBottomSpaceWithFlaotingbutton = 100;
 
   static const double mainViewsTopSpace = 30;
 

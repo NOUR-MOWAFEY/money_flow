@@ -13,9 +13,10 @@ class CustomToggleSwitch<T> extends StatefulWidget {
     this.itemLabelBuilder,
     this.indicatorSize,
     this.borderWidth = 4.0,
-    this.selectedIconScale = 1.05,
+    this.selectedIconScale = 1.08,
     this.indicatorColor,
     this.backgroundColor = AppColors.black1,
+    this.fontSize,
   });
 
   final List<T> values;
@@ -27,6 +28,7 @@ class CustomToggleSwitch<T> extends StatefulWidget {
   final double selectedIconScale;
   final Color? indicatorColor;
   final Color backgroundColor;
+  final double? fontSize;
 
   @override
   State<CustomToggleSwitch<T>> createState() => _CustomToggleSwitchState<T>();
@@ -64,6 +66,8 @@ class _CustomToggleSwitchState<T> extends State<CustomToggleSwitch<T>> {
         final effectiveSize =
             widget.indicatorSize ??
             Size.fromWidth(calculatedWidth > 0 ? calculatedWidth : 170.0);
+        final resolvedFontSize =
+            widget.fontSize ?? (effectiveSize.width * 0.09).clamp(11.0, 14.0);
 
         return AnimatedToggleSwitch<T>.size(
           current: _currentValue,
@@ -74,17 +78,27 @@ class _CustomToggleSwitchState<T> extends State<CustomToggleSwitch<T>> {
                 : (item is Enum
                       ? StringUtils.capitalizeFirstLetter(item.name)
                       : item.toString());
-            return CustomText(
-              label,
-              style: TextStyle(
-                fontSize: 14,
-                color: _currentValue == item ? Colors.white : Colors.black54,
+            return Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: CustomText(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: resolvedFontSize,
+                    color: _currentValue == item
+                        ? Colors.white
+                        : Colors.black54,
+                  ),
+                ),
               ),
             );
           }).toList(),
           indicatorSize: effectiveSize,
           borderWidth: widget.borderWidth,
           selectedIconScale: widget.selectedIconScale,
+
           onChanged: (value) {
             setState(() => _currentValue = value);
             widget.onChanged(value);

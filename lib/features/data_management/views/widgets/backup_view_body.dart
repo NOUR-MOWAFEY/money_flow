@@ -6,7 +6,6 @@ import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
 import 'package:money_flow/features/data_management/view_model/backup_cubit/backup_cubit.dart';
 import 'package:money_flow/features/data_management/views/widgets/backup_checklist.dart';
-import 'package:money_flow/features/data_management/views/widgets/backup_export_button.dart';
 
 class BackupViewBody extends StatelessWidget {
   const BackupViewBody({super.key});
@@ -30,9 +29,7 @@ class BackupViewBody extends StatelessWidget {
         }
       },
       child: const SingleChildScrollView(
-        padding: EdgeInsets.symmetric(
-          horizontal: AppDimensions.viewPadding,
-        ),
+        padding: EdgeInsets.symmetric(horizontal: AppDimensions.viewPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -47,12 +44,9 @@ class BackupViewBody extends StatelessWidget {
             NoticeCard(
               icon: Icons.shield_outlined,
               title: 'Safe & Offline',
-              description:
-                  'Your backup is generated directly on your device as a JSON file. No data is sent to external servers.',
+              description: 'Your backup is generated directly on your device as a JSON file. No data is sent to external servers.',
             ),
-            SizedBox(height: 32),
-            BackupExportButton(),
-            SizedBox(height: 32),
+            SizedBox(height: AppDimensions.viewBottomSpaceWithFlaotingbutton),
           ],
         ),
       ),

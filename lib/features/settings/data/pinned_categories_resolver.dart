@@ -26,7 +26,7 @@ class PinnedCategoriesResolver {
   }) {
     final resolved = <CategoryModel>[];
     for (final ref in refs) {
-      final match = _findMatch(
+      final match = findMatch(
         title: ref.title,
         type: ref.categoryType,
         allCategories: allCategories,
@@ -54,7 +54,7 @@ class PinnedCategoriesResolver {
       final type = transaction.isExpense
           ? CategoryType.expenses
           : CategoryType.income;
-      final category = _findMatch(
+      final category = findMatch(
         title: transaction.title,
         type: type,
         allCategories: allCategories,
@@ -87,7 +87,8 @@ class PinnedCategoriesResolver {
     return sorted.take(limit).map((usage) => usage.category).toList();
   }
 
-  static CategoryModel? _findMatch({
+  /// Finds a category in [allCategories] matching [title] (case-insensitive) and [type].
+  static CategoryModel? findMatch({
     required String title,
     required CategoryType type,
     required List<CategoryModel> allCategories,

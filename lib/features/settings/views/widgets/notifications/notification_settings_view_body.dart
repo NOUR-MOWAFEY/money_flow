@@ -40,7 +40,7 @@ class NotificationSettingsViewBody extends StatelessWidget {
               const SizedBox(height: 20),
               ReminderPauseSection(pauseMode: settings.pauseMode),
             ],
-            const SizedBox(height: 24),
+            const SizedBox(height: AppDimensions.viewBottomSpace),
           ],
         );
       },
