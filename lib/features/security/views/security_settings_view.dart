@@ -7,16 +7,26 @@ import 'package:money_flow/features/security/data/services/pin_service.dart';
 import 'package:money_flow/features/security/view_model/security_settings_cubit/security_settings_cubit.dart';
 import 'package:money_flow/features/security/views/widgets/security_settings_view_body.dart';
 
+/// Settings screen for configuring App Lock, biometrics, and PIN management.
 class SecuritySettingsView extends StatelessWidget {
-  const SecuritySettingsView({super.key});
+  const SecuritySettingsView({
+    super.key,
+    this.pinService,
+    this.biometricService,
+    this.settingsService,
+  });
+
+  final PinService? pinService;
+  final BiometricService? biometricService;
+  final AppLockSettingsService? settingsService;
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => SecuritySettingsCubit(
-        pinService: PinService(),
-        biometricService: BiometricService(),
-        settingsService: AppLockSettingsService(),
+      create: (_) => SecuritySettingsCubit(
+        pinService: pinService ?? PinService(),
+        biometricService: biometricService ?? BiometricService(),
+        settingsService: settingsService ?? AppLockSettingsService(),
       ),
       child: const Scaffold(
         appBar: CustomAppBar(title: 'Security'),

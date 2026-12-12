@@ -1,147 +1,102 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:money_flow/features/security/data/models/pin_screen_mode.dart';
+import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/data/services/pin_service.dart';
-import 'package:money_flow/features/security/view_model/lock_shake_animation.dart';
-import 'package:money_flow/features/security/views/pin_view.dart';
+import 'package:money_flow/features/security/view_model/pin_input_controller.dart';
 
-/// Manages PIN entry state, steps, animations, and validation for PinScreen.
-class PinScreenController extends ChangeNotifier {
+/// Multi-step PIN controller for creating, changing, or verifying a PIN.
+class PinScreenController extends PinInputController {
   PinScreenController({
-    required TickerProvider vsync,
+    required super.vsync,
     required this.mode,
     this.customTitle,
-    this.pinLength = 6,
+    super.pinLength = SecurityConstants.pinLength,
     required this.onSuccessCallback,
     PinService? pinService,
-  }) : _pinService = pinService ?? PinService(),
-       _shakeController = AnimationController(
-         duration: const Duration(milliseconds: 400),
-         vsync: vsync,
-       ) {
-    _shakeAnimation = buildShakeAnimation(_shakeController);
-  }
+  }) : _pinService = pinService ?? PinService();
 
   final PinScreenMode mode;
   final String? customTitle;
-  final int pinLength;
   final ValueChanged<String> onSuccessCallback;
   final PinService _pinService;
-
-  final AnimationController _shakeController;
-  late final Animation<double> _shakeAnimation;
-  Animation<double> get shakeAnimation => _shakeAnimation;
 
   int _currentStep = 0;
   int get currentStep => _currentStep;
 
-  String _enteredPin = '';
-  String get enteredPin => _enteredPin;
-
   String _firstNewPin = '';
-  String get firstNewPin => _firstNewPin;
 
-  String _errorMessage = '';
-  String get errorMessage => _errorMessage;
-
-  void triggerError(String message) {
-    HapticFeedback.vibrate();
-    _errorMessage = message;
-    notifyListeners();
-
-    _shakeController.forward(from: 0.0).then((_) {
-      Future.delayed(const Duration(milliseconds: 300), () {
-        _enteredPin = '';
-        _errorMessage = '';
-        notifyListeners();
-      });
-    });
-  }
-
-  void onDigit(String digit) {
-    if (_enteredPin.length >= pinLength) return;
-
-    HapticFeedback.lightImpact();
-    _errorMessage = '';
-    _enteredPin += digit;
-    notifyListeners();
-
-    if (_enteredPin.length == pinLength) {
-      _handlePinComplete(_enteredPin);
+  @override
+  Future<void> handlePinCompleted(String pin) async {
+    switch (mode) {
+      case PinScreenMode.createPin:
+        await _handleCreatePin(pin);
+      case PinScreenMode.changePin:
+        await _handleChangePin(pin);
+      case PinScreenMode.verifyPin:
+        await _handleVerifyPin(pin);
     }
   }
 
-  void onBackspace() {
-    if (_enteredPin.isEmpty) return;
-    HapticFeedback.selectionClick();
-    _errorMessage = '';
-    _enteredPin = _enteredPin.substring(0, _enteredPin.length - 1);
-    notifyListeners();
+  Future<void> _handleCreatePin(String pin) async {
+    if (_currentStep == 0) {
+      _firstNewPin = pin;
+      _currentStep = 1;
+      resetPin();
+      return;
+    }
+
+    if (pin == _firstNewPin) {
+      _finishSuccess(pin);
+    } else {
+      await triggerError(
+        'PINs do not match. Try again.',
+        onCleared: () {
+          _firstNewPin = '';
+          _currentStep = 0;
+        },
+      );
+    }
   }
 
-  void onClear() {
-    if (_enteredPin.isEmpty) return;
-    HapticFeedback.selectionClick();
-    _errorMessage = '';
-    _enteredPin = '';
-    notifyListeners();
-  }
+  Future<void> _handleChangePin(String pin) async {
+    if (_currentStep == 0) {
+      final isCorrect = await _pinService.verifyPin(pin);
+      if (isCorrect) {
+        _currentStep = 1;
+        resetPin();
+      } else {
+        await triggerError('Current PIN is incorrect');
+      }
+      return;
+    }
 
-  Future<void> _handlePinComplete(String pin) async {
-    switch (mode) {
-      case PinScreenMode.createPin:
-        if (_currentStep == 0) {
-          _firstNewPin = pin;
-          _enteredPin = '';
+    if (_currentStep == 1) {
+      _firstNewPin = pin;
+      _currentStep = 2;
+      resetPin();
+      return;
+    }
+
+    if (pin == _firstNewPin) {
+      _finishSuccess(pin);
+    } else {
+      await triggerError(
+        'PINs do not match. Try again.',
+        onCleared: () {
+          _firstNewPin = '';
           _currentStep = 1;
-          notifyListeners();
-        } else {
-          if (pin == _firstNewPin) {
-            _finishSuccess(pin);
-          } else {
-            triggerError('PINs do not match. Try again.');
-            _firstNewPin = '';
-            _currentStep = 0;
-            notifyListeners();
-          }
-        }
-        break;
+        },
+      );
+    }
+  }
 
-      case PinScreenMode.changePin:
-        if (_currentStep == 0) {
-          final isCorrect = await _pinService.verifyPin(pin);
-          if (isCorrect) {
-            _enteredPin = '';
-            _currentStep = 1;
-            notifyListeners();
-          } else {
-            triggerError('Current PIN is incorrect');
-          }
-        } else if (_currentStep == 1) {
-          _firstNewPin = pin;
-          _enteredPin = '';
-          _currentStep = 2;
-          notifyListeners();
-        } else {
-          if (pin == _firstNewPin) {
-            _finishSuccess(pin);
-          } else {
-            triggerError('PINs do not match. Try again.');
-            _firstNewPin = '';
-            _currentStep = 1;
-            notifyListeners();
-          }
-        }
-        break;
-
-      case PinScreenMode.verifyPin:
-        final isCorrect = await _pinService.verifyPin(pin);
-        if (isCorrect) {
-          _finishSuccess(pin);
-        } else {
-          triggerError('Incorrect PIN');
-        }
-        break;
+  Future<void> _handleVerifyPin(String pin) async {
+    final isCorrect = await _pinService.verifyPin(pin);
+    if (isCorrect) {
+      _finishSuccess(pin);
+    } else {
+      await triggerError('Incorrect PIN');
     }
   }
 
@@ -150,52 +105,43 @@ class PinScreenController extends ChangeNotifier {
     onSuccessCallback(pin);
   }
 
-  String get stepTitle {
-    switch (mode) {
-      case PinScreenMode.createPin:
-        return _currentStep == 0 ? 'Create 6-Digit PIN' : 'Confirm Your PIN';
-      case PinScreenMode.changePin:
-        if (_currentStep == 0) return 'Enter Current PIN';
-        if (_currentStep == 1) return 'Enter New 6-Digit PIN';
-        return 'Confirm New PIN';
-      case PinScreenMode.verifyPin:
-        return customTitle ?? 'Enter Your PIN';
-    }
-  }
+  String get stepTitle => switch (mode) {
+    PinScreenMode.createPin =>
+      _currentStep == 0
+          ? 'Create ${SecurityConstants.pinLengthLabel} PIN'
+          : 'Confirm Your PIN',
+    PinScreenMode.changePin => switch (_currentStep) {
+      0 => 'Enter Current PIN',
+      1 => 'Enter New ${SecurityConstants.pinLengthLabel} PIN',
+      _ => 'Confirm New PIN',
+    },
+    PinScreenMode.verifyPin => customTitle ?? 'Enter Your PIN',
+  };
 
-  String get stepSubtitle {
-    switch (mode) {
-      case PinScreenMode.createPin:
-        return _currentStep == 0
-            ? 'Set a 6-digit PIN to secure your financial data'
-            : 'Re-enter your 6-digit PIN to confirm';
-      case PinScreenMode.changePin:
-        if (_currentStep == 0) return 'Enter your existing PIN to continue';
-        if (_currentStep == 1) return 'Choose a new 6-digit security PIN';
-        return 'Re-enter your new 6-digit PIN to confirm';
-      case PinScreenMode.verifyPin:
-        return 'Enter your 6-digit PIN to authorize this action';
-    }
-  }
+  String get stepSubtitle => switch (mode) {
+    PinScreenMode.createPin =>
+      _currentStep == 0
+          ? 'Set a ${SecurityConstants.pinLengthLabel} PIN to secure your financial data'
+          : 'Re-enter your ${SecurityConstants.pinLengthLabel} PIN to confirm',
+    PinScreenMode.changePin => switch (_currentStep) {
+      0 => 'Enter your existing PIN to continue',
+      1 => 'Choose a new ${SecurityConstants.pinLengthLabel} security PIN',
+      _ => 'Re-enter your new ${SecurityConstants.pinLengthLabel} PIN to confirm',
+    },
+    PinScreenMode.verifyPin =>
+      'Enter your ${SecurityConstants.pinLengthLabel} PIN to authorize this action',
+  };
 
-  FaIconData get stepIcon {
-    switch (mode) {
-      case PinScreenMode.createPin:
-        return _currentStep == 0
-            ? FontAwesomeIcons.shieldHalved
-            : FontAwesomeIcons.circleCheck;
-      case PinScreenMode.changePin:
-        if (_currentStep == 0) return FontAwesomeIcons.lock;
-        if (_currentStep == 1) return FontAwesomeIcons.key;
-        return FontAwesomeIcons.circleCheck;
-      case PinScreenMode.verifyPin:
-        return FontAwesomeIcons.shieldHalved;
-    }
-  }
-
-  @override
-  void dispose() {
-    _shakeController.dispose();
-    super.dispose();
-  }
+  FaIconData get stepIcon => switch (mode) {
+    PinScreenMode.createPin =>
+      _currentStep == 0
+          ? FontAwesomeIcons.shieldHalved
+          : FontAwesomeIcons.circleCheck,
+    PinScreenMode.changePin => switch (_currentStep) {
+      0 => FontAwesomeIcons.lock,
+      1 => FontAwesomeIcons.key,
+      _ => FontAwesomeIcons.circleCheck,
+    },
+    PinScreenMode.verifyPin => FontAwesomeIcons.shieldHalved,
+  };
 }

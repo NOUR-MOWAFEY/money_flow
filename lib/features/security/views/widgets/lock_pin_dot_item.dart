@@ -14,6 +14,18 @@ class LockPinDotItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final primaryColor = Theme.of(context).primaryColor;
+    final activeColor = isError
+        ? AppColors.error
+        : isFilled
+        ? primaryColor
+        : AppColors.black2;
+    final borderColor = isError
+        ? AppColors.error
+        : isFilled
+        ? primaryColor
+        : Colors.white.withAlpha(40);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 150),
       margin: const EdgeInsets.symmetric(horizontal: 8),
@@ -21,23 +33,12 @@ class LockPinDotItem extends StatelessWidget {
       height: isFilled ? 16 : 12,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        color: isError
-            ? AppColors.error
-            : isFilled
-            ? AppColors.primary
-            : AppColors.black2,
-        border: Border.all(
-          color: isError
-              ? AppColors.error
-              : isFilled
-              ? AppColors.primary
-              : Colors.white.withAlpha(40),
-          width: 1.5,
-        ),
+        color: activeColor,
+        border: Border.all(color: borderColor, width: 1.5),
         boxShadow: isFilled && !isError
             ? [
                 BoxShadow(
-                  color: AppColors.primary.withAlpha(120),
+                  color: primaryColor.withAlpha(120),
                   blurRadius: 8,
                   spreadRadius: 1,
                 ),

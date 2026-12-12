@@ -6,7 +6,10 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 /// only its SHA-256 hash, in the device's encrypted secure storage
 /// (Keychain on iOS, Keystore-backed on Android).
 class PinService {
-  final _storage = const FlutterSecureStorage();
+  PinService({FlutterSecureStorage? storage})
+    : _storage = storage ?? const FlutterSecureStorage();
+
+  final FlutterSecureStorage _storage;
   static const _pinKey = 'app_lock_pin_hash';
 
   String _hash(String pin) {

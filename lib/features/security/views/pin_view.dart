@@ -1,19 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
+import 'package:money_flow/features/security/data/models/pin_screen_mode.dart';
+import 'package:money_flow/features/security/data/security_constants.dart';
+import 'package:money_flow/features/security/data/services/pin_service.dart';
 import 'package:money_flow/features/security/view_model/pin_screen_controller.dart';
-import 'package:money_flow/features/security/views/widgets/pin_screen_body.dart';
+import 'package:money_flow/features/security/views/widgets/pin_pad_view_body.dart';
+import 'package:money_flow/features/security/views/widgets/pin_step_header.dart';
 
-enum PinScreenMode { createPin, changePin, verifyPin }
-
+/// Screen for creating, changing, or verifying the user's PIN.
 class PinView extends StatefulWidget {
-  const PinView({super.key, required this.mode, this.title, this.onSuccess});
+  const PinView({
+    super.key,
+    required this.mode,
+    this.title,
+    this.onSuccess,
+    this.pinService,
+  });
 
   final PinScreenMode mode;
   final String? title;
   final ValueChanged<String>? onSuccess;
-
-  static const int pinLength = 6;
+  final PinService? pinService;
 
   @override
   State<PinView> createState() => _PinViewState();
@@ -29,11 +37,10 @@ class _PinViewState extends State<PinView> with SingleTickerProviderStateMixin {
       vsync: this,
       mode: widget.mode,
       customTitle: widget.title,
-      pinLength: PinView.pinLength,
+      pinLength: SecurityConstants.pinLength,
+      pinService: widget.pinService,
       onSuccessCallback: (pin) {
-        if (widget.onSuccess != null) {
-          widget.onSuccess!(pin);
-        }
+        widget.onSuccess?.call(pin);
         Navigator.of(context).pop(pin);
       },
     );
@@ -49,16 +56,13 @@ class _PinViewState extends State<PinView> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      appBar: CustomAppBar(
-        title:
-            widget.title ??
-            (widget.mode == PinScreenMode.changePin
-                ? 'Change PIN'
-                : widget.mode == PinScreenMode.createPin
-                ? 'Set Up PIN'
-                : 'Verify PIN'),
+      appBar: CustomAppBar(title: widget.title ?? widget.mode.appBarTitle),
+      body: SafeArea(
+        child: PinPadViewBody(
+          controller: _controller,
+          header: PinStepHeader(controller: _controller),
+        ),
       ),
-      body: SafeArea(child: PinScreenBody(controller: _controller)),
     );
   }
 }

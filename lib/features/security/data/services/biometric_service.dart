@@ -3,7 +3,10 @@ import 'package:local_auth/local_auth.dart';
 /// Thin wrapper around local_auth. Keeps biometric-specific logic in one
 /// place so the rest of the app doesn't touch the plugin directly.
 class BiometricService {
-  final LocalAuthentication _auth = LocalAuthentication();
+  BiometricService({LocalAuthentication? auth})
+    : _auth = auth ?? LocalAuthentication();
+
+  final LocalAuthentication _auth;
 
   /// Whether this device HAS biometric hardware set up (fingerprint/Face ID
   /// enrolled). Use this to decide whether to even show the "Use

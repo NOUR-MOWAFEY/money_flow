@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/views/widgets/security_settings_tile.dart';
 
 class ChangePinTile extends StatelessWidget {
@@ -23,7 +24,7 @@ class ChangePinTile extends StatelessWidget {
       icon: FontAwesomeIcons.key,
       title: 'Change PIN',
       subtitle: isEnabled
-          ? 'Update your current 6-digit PIN'
+          ? 'Update your current ${SecurityConstants.pinLengthLabel} PIN'
           : 'Enable App Lock to set a PIN',
       isEnabled: isEnabled,
       onTap: onTap,

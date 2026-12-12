@@ -39,10 +39,6 @@ class SecuritySettingsCubit extends Cubit<SecuritySettingsState> {
     );
   }
 
-  Future<bool> verifyCurrentPin(String pin) async {
-    return await pinService.verifyPin(pin);
-  }
-
   Future<void> enableAppLock(String pin) async {
     await pinService.setPin(pin);
     await settingsService.setAppLockEnabled(true);
