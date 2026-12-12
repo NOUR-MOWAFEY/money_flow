@@ -1,101 +1,78 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/navigation/add_transaction_launch_listener.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/budget/views/budget_view.dart';
 import 'package:money_flow/features/home/views/home_view.dart';
 import 'package:money_flow/features/reports/views/reports_view.dart';
-import 'package:money_flow/features/security/view_model/app_lock_cubit/app_lock_cubit.dart';
 import 'package:money_flow/features/settings/views/settings_view.dart';
-import 'package:money_flow/features/transactions/views/add_transaction_view.dart';
 import 'package:money_flow/features/transactions_history/views/transactions_history_view.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class MainNavView extends StatefulWidget {
-  const MainNavView({super.key});
+/// Root bottom-navigation shell hosting the primary app tabs.
+class MainNavView extends StatelessWidget {
+  const MainNavView({
+    super.key,
+    this.notificationService,
+    this.homeWidgetService,
+  });
 
-  @override
-  State<MainNavView> createState() => _MainNavViewState();
-}
+  final NotificationService? notificationService;
+  final HomeWidgetService? homeWidgetService;
 
-class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
-  StreamSubscription<void>? _notificationSub;
-  StreamSubscription<WidgetLaunchRequest>? _widgetLaunchSub;
+  static const double _navIconSize = 22;
+  static const EdgeInsets _navBarPadding = EdgeInsets.symmetric(
+    vertical: 20,
+    horizontal: 4,
+  );
 
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addObserver(this);
-    _notificationSub = NotificationService.instance.onOpenAddTransaction.listen(
-      (_) => _openPendingAddTransactionIfUnlocked(),
-    );
-    _widgetLaunchSub = HomeWidgetService.instance.onLaunchAddTransaction.listen(
-      (_) => _openPendingAddTransactionIfUnlocked(),
-    );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _openPendingAddTransactionIfUnlocked();
-    });
-  }
-
-  @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    _notificationSub?.cancel();
-    _widgetLaunchSub?.cancel();
-    super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      HomeWidgetService.instance.drainPendingTransactions();
-      _openPendingAddTransactionIfUnlocked();
-    }
-  }
-
-  void _openPendingAddTransactionIfUnlocked() {
-    if (!mounted) return;
-    final appLockState = context.read<AppLockCubit>().state;
-    if (appLockState is! AppLockUnlocked) return;
-
-    final widgetRequest = HomeWidgetService.instance
-        .consumePendingLaunchRequest();
-    if (widgetRequest != null) {
-      Navigator.of(context, rootNavigator: true).push(
-        MaterialPageRoute(
-          builder: (_) => AddTransactionView(
-            initialCategoryTitle: widgetRequest.categoryTitle,
-            initialIsExpense: widgetRequest.isExpense,
-            initialAmount: widgetRequest.initialAmount,
-          ),
-        ),
-      );
-      return;
-    }
-
-    if (!NotificationService.instance.consumePendingAddTransaction()) return;
-
-    Navigator.of(
-      context,
-      rootNavigator: true,
-    ).push(MaterialPageRoute(builder: (_) => const AddTransactionView()));
-  }
+  static const List<_MainNavTab> _tabs = [
+    _MainNavTab(
+      label: 'Home',
+      icon: FontAwesomeIcons.solidHouse,
+      screen: HomeView(),
+    ),
+    _MainNavTab(
+      label: 'Charts',
+      icon: FontAwesomeIcons.chartSimple,
+      screen: ReportsView(),
+    ),
+    _MainNavTab(
+      label: 'Budget',
+      icon: FontAwesomeIcons.wallet,
+      screen: BudgetView(),
+    ),
+    _MainNavTab(
+      label: 'History',
+      icon: FontAwesomeIcons.clockRotateLeft,
+      screen: TransactionsHistoryView(),
+    ),
+    _MainNavTab(
+      label: 'Settings',
+      icon: FontAwesomeIcons.gear,
+      screen: SettingsView(),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final activeColor = palette.primary;
-    final inactiveColor = palette.textSubtle;
 
-    return BlocListener<AppLockCubit, AppLockState>(
-      listenWhen: (_, current) => current is AppLockUnlocked,
-      listener: (_, _) => _openPendingAddTransactionIfUnlocked(),
+    return AddTransactionLaunchListener(
+      notificationService: notificationService,
+      homeWidgetService: homeWidgetService,
       child: PersistentTabView(
-        tabs: _buildTabs(activeColor, inactiveColor),
+        tabs: _tabs
+            .map(
+              (tab) => _buildTabConfig(
+                tab,
+                activeColor: palette.primary,
+                inactiveColor: palette.textSubtle,
+              ),
+            )
+            .toList(),
         navBarOverlap: const NavBarOverlap.full(),
         backgroundColor: Colors.transparent,
         keepNavigatorHistory: false,
@@ -105,111 +82,39 @@ class _MainNavViewState extends State<MainNavView> with WidgetsBindingObserver {
     );
   }
 
-  // ---------- Tabs ----------
-  List<PersistentTabConfig> _buildTabs(Color activeColor, Color inactiveColor) {
-    return [
-      _homeTab(activeColor, inactiveColor),
-      _chartsTab(activeColor, inactiveColor),
-      _budgetTab(activeColor, inactiveColor),
-      _transactionsHistoryTab(activeColor, inactiveColor),
-      _settingsTab(activeColor, inactiveColor),
-    ];
-  }
-
-  PersistentTabConfig _homeTab(Color activeColor, Color inactiveColor) {
+  PersistentTabConfig _buildTabConfig(
+    _MainNavTab tab, {
+    required Color activeColor,
+    required Color inactiveColor,
+  }) {
     return PersistentTabConfig(
-      screen: const HomeView(),
-      item: _customIconConfig(
-        FontAwesomeIcons.solidHouse,
-        "Home",
-        activeColor,
-        inactiveColor,
+      screen: tab.screen,
+      item: ItemConfig(
+        icon: FaIcon(tab.icon, semanticLabel: tab.label),
+        iconSize: _navIconSize,
+        inactiveForegroundColor: inactiveColor,
+        activeForegroundColor: activeColor,
+        activeColorSecondary: activeColor,
       ),
     );
   }
 
-  PersistentTabConfig _chartsTab(Color activeColor, Color inactiveColor) {
-    return PersistentTabConfig(
-      screen: const ReportsView(),
-      item: _customIconConfig(
-        FontAwesomeIcons.chartSimple,
-        "Charts",
-        activeColor,
-        inactiveColor,
-      ),
-    );
-  }
-
-  PersistentTabConfig _budgetTab(Color activeColor, Color inactiveColor) {
-    return PersistentTabConfig(
-      screen: const BudgetView(),
-      item: _customIconConfig(
-        FontAwesomeIcons.wallet,
-        "Budget",
-        activeColor,
-        inactiveColor,
-      ),
-    );
-  }
-
-  PersistentTabConfig _transactionsHistoryTab(
-    Color activeColor,
-    Color inactiveColor,
-  ) {
-    return PersistentTabConfig(
-      screen: const TransactionsHistoryView(),
-      item: _customIconConfig(
-        FontAwesomeIcons.clockRotateLeft,
-        "History",
-        activeColor,
-        inactiveColor,
-      ),
-    );
-  }
-
-  PersistentTabConfig _settingsTab(Color activeColor, Color inactiveColor) {
-    return PersistentTabConfig(
-      screen: const SettingsView(),
-      item: _customIconConfig(
-        FontAwesomeIcons.gear,
-        "Settings",
-        activeColor,
-        inactiveColor,
-      ),
-    );
-  }
-
-  // ---------- Shared Item Config ----------
-  ItemConfig _customIconConfig(
-    FaIconData? activeIcon,
-    String title,
-    Color activeColor,
-    Color inactiveColor,
-  ) {
-    return ItemConfig(
-      icon: FaIcon(activeIcon),
-      iconSize: 22,
-      inactiveForegroundColor: inactiveColor,
-      activeForegroundColor: activeColor,
-      activeColorSecondary: activeColor,
-    );
-  }
-
-  // ---------- Nav Bar ----------
   Widget _buildNavBar(NavBarConfig navBarConfig, Color barColor) {
-    return ClipRRect(
-      // borderRadius: BorderRadius.circular(32),
-      child: Style9BottomNavBar(
-        navBarConfig: navBarConfig,
-        navBarDecoration: _navBarDecoration(barColor),
-      ),
+    return Style9BottomNavBar(
+      navBarConfig: navBarConfig,
+      navBarDecoration: NavBarDecoration(padding: _navBarPadding, color: barColor),
     );
   }
+}
 
-  NavBarDecoration _navBarDecoration(Color barColor) {
-    return NavBarDecoration(
-      padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 4),
-      color: barColor,
-    );
-  }
+class _MainNavTab {
+  const _MainNavTab({
+    required this.label,
+    required this.icon,
+    required this.screen,
+  });
+
+  final String label;
+  final FaIconData icon;
+  final Widget screen;
 }

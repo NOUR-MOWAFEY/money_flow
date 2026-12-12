@@ -8,6 +8,7 @@ import 'package:money_flow/features/security/data/services/pin_service.dart';
 import 'package:money_flow/features/security/view_model/app_lock_cubit/app_lock_cubit.dart';
 import 'package:money_flow/features/security/view_model/pin_input_controller.dart';
 import 'package:money_flow/features/security/view_model/pin_screen_controller.dart';
+import 'package:money_flow/features/security/views/app_lock_gate.dart';
 import 'package:money_flow/features/security/views/lock_view.dart';
 import 'package:money_flow/features/security/views/pin_view.dart';
 import 'package:money_flow/features/security/views/security_settings_view.dart';
@@ -417,6 +418,55 @@ void main() {
         find.text('Enable 4-digit PIN to secure the app'),
         findsOneWidget,
       );
+    });
+
+    testWidgets('AppLockGate provides AppLockCubit and unlocks child on valid PIN', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: AppLockGate(
+            pinService: _FakePinService('123456'),
+            biometricService: _FakeBiometricService(),
+            settingsService: _FakeAppLockSettingsService(
+              appLockEnabled: true,
+              biometricEnabled: false,
+            ),
+            child: const Scaffold(body: Text('Protected Content')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(LockView), findsOneWidget);
+      expect(find.text('Protected Content'), findsNothing);
+
+      for (final d in ['1', '2', '3', '4', '5', '6']) {
+        await tester.tap(find.text(d));
+      }
+      await tester.pumpAndSettle();
+
+      expect(find.text('Protected Content'), findsOneWidget);
+      expect(find.byType(LockView), findsNothing);
+    });
+
+    testWidgets('AppLockGate renders child immediately when App Lock is disabled', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: AppLockGate(
+            pinService: _FakePinService('123456'),
+            biometricService: _FakeBiometricService(),
+            settingsService: _FakeAppLockSettingsService(appLockEnabled: false),
+            child: const Scaffold(body: Text('Protected Content')),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Protected Content'), findsOneWidget);
+      expect(find.byType(LockView), findsNothing);
     });
   });
 }
