@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 import 'package:money_flow/features/reports/view_models/reports_cubit/reports_cubit.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_animated_toggle.dart';
@@ -17,7 +18,7 @@ class ReportsViewBody extends StatelessWidget {
       ),
       child: ListView(
         children: [
-          const ViewHeader(title: 'Reports'),
+          ViewHeader(title: context.l10n.reportsTitle),
 
           BlocBuilder<ReportsCubit, ReportsState>(
             builder: (context, state) {

@@ -1,4 +1,5 @@
 import 'package:local_auth/local_auth.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 
 /// Thin wrapper around local_auth. Keeps biometric-specific logic in one
 /// place so the rest of the app doesn't touch the plugin directly.
@@ -26,7 +27,7 @@ class BiometricService {
   Future<bool> authenticate() async {
     try {
       return await _auth.authenticate(
-        localizedReason: 'Authenticate to access Money Flow',
+        localizedReason: currentAppLocalizations().secBiometricReason,
         biometricOnly: true,
       );
     } catch (_) {

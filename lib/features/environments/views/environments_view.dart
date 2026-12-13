@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_cubit.dart';
@@ -21,11 +22,11 @@ class EnvironmentsView extends StatelessWidget {
 
           return Scaffold(
             appBar: CustomAppBar(
-              title: 'Environments',
+              title: context.l10n.envTitle,
               actions: [
                 IconButton(
                   icon: const Icon(Icons.history_rounded),
-                  tooltip: 'Closed Environments',
+                  tooltip: context.l10n.envClosedTitle,
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(

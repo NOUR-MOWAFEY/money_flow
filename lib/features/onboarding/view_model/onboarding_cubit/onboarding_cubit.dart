@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_state.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
@@ -45,7 +46,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
     } catch (_) {
       emit(
         state.copyWith(
-          errorMessage: 'Failed to select image. Please try again.',
+          errorMessage: currentAppLocalizations().onboardingPickImageError,
         ),
       );
     }
@@ -62,7 +63,11 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   Future<bool> completeOnboarding() async {
     final trimmedName = state.name.trim();
     if (trimmedName.isEmpty) {
-      emit(state.copyWith(errorMessage: 'Please enter your name to get started'));
+      emit(
+        state.copyWith(
+          errorMessage: currentAppLocalizations().onboardingEmptyNameError,
+        ),
+      );
       return false;
     }
 
@@ -83,7 +88,7 @@ class OnboardingCubit extends Cubit<OnboardingState> {
       emit(
         state.copyWith(
           isSubmitting: false,
-          errorMessage: 'Failed to finish setup. Please try again.',
+          errorMessage: currentAppLocalizations().onboardingCompleteError,
         ),
       );
       return false;

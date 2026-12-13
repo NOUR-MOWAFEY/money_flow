@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class SummaryWithinBudgetBadge extends StatelessWidget {
@@ -23,7 +24,7 @@ class SummaryWithinBudgetBadge extends StatelessWidget {
         border: Border.all(color: _green.withValues(alpha: 0.35)),
       ),
       child: CustomText(
-        '$onTrackPeriods/$totalPeriods within budget',
+        context.l10n.budgetHistoryWithinBudget(onTrackPeriods, totalPeriods),
         color: _green,
         style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
       ),

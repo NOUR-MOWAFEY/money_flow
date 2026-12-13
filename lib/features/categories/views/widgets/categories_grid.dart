@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/selectable_categories_grid.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -27,7 +28,7 @@ class CategoriesGrid extends StatelessWidget {
         if (selectedCategory.isDefault) {
           ShowToastification.warning(
             context,
-            'Default categories cannot be edited',
+            context.l10n.catDefaultCannotEdit,
           );
           return;
         }

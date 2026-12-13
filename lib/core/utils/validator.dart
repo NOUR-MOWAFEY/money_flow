@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_data_model.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 class Validator {
   static void checkAddTransactionFields(
@@ -15,16 +17,15 @@ class Validator {
     final selectedCategory = addTransactionModel.category.value;
     final transactionType = addTransactionModel.transactionType.value;
 
+    final l10n = context.l10n;
+
     if (amount.isEmpty || _isInvalidAmount(amount)) {
-      ShowToastification.failure(context, 'Please enter an amount');
+      ShowToastification.failure(context, l10n.valEnterAmount);
     } else if (selectedCategory == null) {
-      ShowToastification.failure(context, 'Please choose a category');
+      ShowToastification.failure(context, l10n.valChooseCategory);
     } else if (!_isCategoryAvailable(selectedCategory, transactionType)) {
       addTransactionModel.category.value = null;
-      ShowToastification.failure(
-        context,
-        'Selected category is no longer available. Please select another category',
-      );
+      ShowToastification.failure(context, l10n.valCategoryUnavailable);
     } else {
       onValid?.call();
     }
@@ -51,21 +52,25 @@ class Validator {
     );
   }
 
-  static String? categoryNameValidator(String? text) {
+  static String? categoryNameValidator(
+    String? text, [
+    AppLocalizations? l10n,
+  ]) {
+    final strings = l10n ?? currentAppLocalizations();
     final trimmedText = text?.trim() ?? '';
 
     if (trimmedText.isEmpty) {
-      return 'Required Field';
+      return strings.valRequiredField;
     }
 
     final lines = trimmedText.split('\n');
 
     if (lines.length > 2) {
-      return 'Enter at most 2 lines';
+      return strings.valMaxTwoLines;
     }
 
     if (lines.any((line) => line.trim().length > 10)) {
-      return 'Each line must be at most 10 letters';
+      return strings.valMaxTenLetters;
     }
 
     return null;

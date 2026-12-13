@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentExpensesHeader extends StatelessWidget {
@@ -13,11 +14,12 @@ class EnvironmentExpensesHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CustomText(
-          'Expenses Activity',
+          l10n.envExpensesActivity,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
@@ -25,7 +27,7 @@ class EnvironmentExpensesHeader extends StatelessWidget {
           ),
         ),
         CustomText(
-          '$count records',
+          l10n.envRecordsCount(count),
           style: TextStyle(
             fontSize: 12,
             color: palette.textMuted,

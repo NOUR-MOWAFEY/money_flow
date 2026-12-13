@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_cubit.dart';
@@ -16,7 +17,7 @@ class TotalBalanceView extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = Scaffold(
       appBar: CustomAppBar(
-        title: 'Total Balance',
+        title: context.l10n.totalBalanceTitle,
         actions: [
           // Toggle balance visibility
           BlocBuilder<BalanceVisibilityCubit, bool>(
@@ -27,7 +28,9 @@ class TotalBalanceView extends StatelessWidget {
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
                 ),
-                tooltip: isHidden ? 'Show balance' : 'Hide balance',
+                tooltip: isHidden
+                    ? context.l10n.homeShowBalance
+                    : context.l10n.homeHideBalance,
                 onPressed: () =>
                     context.read<BalanceVisibilityCubit>().toggle(),
               );
@@ -36,7 +39,7 @@ class TotalBalanceView extends StatelessWidget {
           // Shortcut to EnvironmentsView
           IconButton(
             icon: const Icon(Icons.layers_outlined),
-            tooltip: 'Environments',
+            tooltip: context.l10n.homeEnvironments,
             onPressed: () {
               Navigator.of(context).push(
                 MaterialPageRoute(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_header.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_progress_bar.dart';
@@ -25,8 +26,11 @@ class EnvironmentBalanceItemCard extends StatelessWidget {
     final isClosed = environment.isClosed;
 
     final spentText = isHidden
-        ? '$currency ••••••'
-        : '$currency ${environment.spentAmount.toStringAsFixed(2)}';
+        ? context.formatCurrency(currency, '••••••')
+        : context.formatCurrency(
+            currency,
+            environment.spentAmount.toStringAsFixed(2),
+          );
 
     return Material(
       color: Colors.transparent,

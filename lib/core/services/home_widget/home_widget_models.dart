@@ -1,10 +1,14 @@
 import 'dart:ui';
 
+import 'package:money_flow/core/constants/app_currencies.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/pinned_categories_resolver.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
+import 'package:money_flow/l10n/app_localizations_en.dart';
 
 /// Computed snapshot of all data needed by the Quick Add home screen widget and preview.
 class HomeWidgetSnapshot {
@@ -20,6 +24,9 @@ class HomeWidgetSnapshot {
     this.textColorValue = 0xFFFFFFFF,
     this.onPrimaryColorValue = 0xFFFFFFFF,
     this.isDark = true,
+    this.localeCode,
+    this.currencyLabel,
+    this.l10n,
   });
 
   final HomeWidgetSettings settings;
@@ -33,15 +40,29 @@ class HomeWidgetSnapshot {
   final int textColorValue;
   final int onPrimaryColorValue;
   final bool isDark;
+  final String? localeCode;
+  final String? currencyLabel;
+  final AppLocalizations? l10n;
 
   Map<String, dynamic> toPayload({List<String> iconPaths = const []}) {
     final categories = quickCategories
         .take(PinnedCategoriesResolver.maxQuickCategories)
         .toList();
     final fallbackIconColor = Color(textColorValue);
+    final strings = l10n ?? AppLocalizationsEn();
+    final resolvedCurrencyLabel =
+        currencyLabel ?? AppCurrencies.localizedSymbolByCode(currency, strings);
 
     return <String, dynamic>{
       'currency': currency,
+      'currencyLabel': resolvedCurrencyLabel,
+      'localeCode': localeCode ?? strings.localeName,
+      'openAppLabel': strings.widgetOpenAppAction,
+      'addLabelTemplate': strings.widgetAddCategoryAction('{category}'),
+      'addedToastTemplate': strings.widgetAddedToast('{category}', '{amount}'),
+      'pinCategoriesToast': strings.widgetPinCategoriesToast,
+      'selectAmountToast': strings.widgetSelectAmountToast,
+      'resetSelectionDesc': strings.widgetResetSelectionDesc,
       'primaryColor': primaryColorValue,
       'surfaceColor': surfaceColorValue,
       'surfaceElevatedColor': surfaceElevatedColorValue,
@@ -57,6 +78,10 @@ class HomeWidgetSnapshot {
         final category = categories[index];
         return <String, dynamic>{
           'title': category.title,
+          'displayTitle': CategoryLocalizationHelper.localize(
+            category.title,
+            strings,
+          ),
           'isExpense': category.categoryType == CategoryType.expenses,
           'color': category.color.toARGB32(),
           'iconColor': category.color

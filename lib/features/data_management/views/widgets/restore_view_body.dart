@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/data_management/view_model/restore_cubit/restore_cubit.dart';
 import 'package:money_flow/features/data_management/views/widgets/restore_content_view.dart';
@@ -15,7 +16,7 @@ class RestoreViewBody extends StatelessWidget {
         if (state is RestoreSuccess) {
           ShowToastification.success(
             context,
-            'Successfully restored ${state.restoredCount} items!',
+            context.l10n.dmRestoredSuccessToast(state.restoredCount),
           );
           Navigator.pop(context);
         } else if (state is RestoreFailure) {

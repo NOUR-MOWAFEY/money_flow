@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
@@ -21,7 +22,7 @@ class PinLengthTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
-
+    final l10n = context.l10n;
     final palette = context.palette;
     return Container(
       padding: const EdgeInsets.all(16),
@@ -49,9 +50,9 @@ class PinLengthTile extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const CustomText(
-                      'PIN Length',
-                      style: TextStyle(
+                    CustomText(
+                      l10n.secPinLength,
+                      style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,
                       ),
@@ -59,8 +60,8 @@ class PinLengthTile extends StatelessWidget {
                     const SizedBox(height: 4),
                     CustomText(
                       isAppLockEnabled
-                          ? 'Using $lengthLabel PIN (verifies current PIN to switch)'
-                          : 'Choose 4 or 6 digits for your PIN',
+                          ? l10n.secPinLengthActive(lengthLabel)
+                          : l10n.secPinLengthInactive,
                       color: palette.textMuted,
                       style: const TextStyle(
                         fontSize: 12,
@@ -77,7 +78,7 @@ class PinLengthTile extends StatelessWidget {
             key: ValueKey(pinLength),
             current: pinLength,
             values: SecurityConstants.supportedPinLengths,
-            itemLabelBuilder: (length) => '$length Digits',
+            itemLabelBuilder: (length) => l10n.secDigitsCount(length),
             backgroundColor: palette.surfaceElevated,
             onChanged: onChanged,
           ),

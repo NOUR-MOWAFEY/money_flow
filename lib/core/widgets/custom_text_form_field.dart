@@ -123,7 +123,7 @@ class CustomTextFormFiled extends StatelessWidget {
 
           prefixIcon: showPrefixIcon
               ? Container(
-                  padding: const EdgeInsets.only(left: 16, right: 8),
+                  padding: const EdgeInsetsDirectional.only(start: 20, end: 8),
                   child: Icon(icon, color: context.palette.icon),
                 )
               : null,

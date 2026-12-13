@@ -19,19 +19,14 @@
             android:src="@drawable/widget_tile_fill" />
 
         <!-- Centered label when no amount is selected -->
-        <TextView
+        <ImageView
             android:id="@+id/quick_add_submit_label_centered"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:ellipsize="end"
-            android:gravity="center"
-            android:maxLines="1"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:text="Open Money Flow"
-            android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp" />
 
         <!-- Split row when category + amount are selected -->
         <LinearLayout
@@ -39,33 +34,57 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:gravity="center_vertical"
+            android:layoutDirection="ltr"
             android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
+            android:paddingLeft="14dp"
+            android:paddingRight="14dp"
             android:visibility="gone">
 
-            <TextView
-                android:id="@+id/quick_add_submit_label"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="Add"
-                android:textColor="#FFFFFF"
-                android:textSize="13.5sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/quick_add_submit_amount"
+            <ImageView
+                android:id="@+id/quick_add_submit_currency_left"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:maxLines="1"
-                android:text=""
-                android:textColor="#FFFFFF"
-                android:textSize="13.5sp"
-                android:textStyle="bold" />
+                android:layout_marginRight="4dp"
+                android:adjustViewBounds="true"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/quick_add_submit_amount_left"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginRight="8dp"
+                android:adjustViewBounds="true"
+                android:visibility="gone" />
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1">
+
+                <ImageView
+                    android:id="@+id/quick_add_submit_label_ltr"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="left|center_vertical"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitStart" />
+
+                <ImageView
+                    android:id="@+id/quick_add_submit_label_rtl"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="right|center_vertical"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitEnd"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <ImageView
+                android:id="@+id/quick_add_submit_amount_right"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="8dp"
+                android:adjustViewBounds="true" />
         </LinearLayout>
     </FrameLayout>
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -16,7 +17,9 @@ class EnvironmentsSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
 
     return Container(
       width: double.infinity,
@@ -36,7 +39,7 @@ class EnvironmentsSummaryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
-                  'Total Isolated Balance',
+                  context.l10n.envTotalIsolatedBalance,
                   style: TextStyle(
                     fontSize: 13,
                     color: palette.textMuted,
@@ -46,7 +49,10 @@ class EnvironmentsSummaryCard extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   child: CustomText(
-                    '$currency ${totalBalance.toStringAsFixed(2)}',
+                    context.formatCurrency(
+                      currency,
+                      totalBalance.toStringAsFixed(2),
+                    ),
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
@@ -76,7 +82,7 @@ class EnvironmentsSummaryCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 CustomText(
-                  '$activeCount Active',
+                  context.l10n.envActiveCountLabel(activeCount),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,

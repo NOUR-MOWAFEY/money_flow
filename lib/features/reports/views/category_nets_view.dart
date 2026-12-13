@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/reports/data/models/report_period.dart';
@@ -21,9 +22,9 @@ class CategoryNetsView extends StatelessWidget {
         HiveService(),
         initialPeriod: initialPeriod,
       ),
-      child: const Scaffold(
-        appBar: CustomAppBar(title: 'Category Nets'),
-        body: SafeArea(child: CategoryNetsViewBody()),
+      child: Scaffold(
+        appBar: CustomAppBar(title: context.l10n.reportsCategoryNetsTitle),
+        body: const SafeArea(child: CategoryNetsViewBody()),
       ),
     );
   }

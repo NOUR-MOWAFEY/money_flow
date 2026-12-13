@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class NoActiveEnvironmentsCard extends StatelessWidget {
@@ -25,7 +26,7 @@ class NoActiveEnvironmentsCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           CustomText(
-            'No Active Environments',
+            context.l10n.homeNoActiveEnvironments,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
@@ -34,7 +35,7 @@ class NoActiveEnvironmentsCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           CustomText(
-            'All environments are closed. Tap "+" to create a new one, or tap the history icon in the app bar to view closed environments.',
+            context.l10n.envNoActiveCardDesc,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,

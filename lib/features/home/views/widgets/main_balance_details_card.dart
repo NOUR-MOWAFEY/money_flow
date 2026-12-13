@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
 import 'package:money_flow/features/home/views/widgets/main_balance_header.dart';
@@ -30,8 +31,12 @@ class MainBalanceDetailsCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final balanceText = isHidden
-        ? '$currency ••••••'
-        : '${mainBalance < 0 ? '-' : ''}$currency ${mainBalance.abs().toStringAsFixed(2)}';
+        ? context.formatCurrency(currency, '••••••')
+        : context.formatCurrency(
+            currency,
+            mainBalance.abs().toStringAsFixed(2),
+            sign: mainBalance < 0 ? '-' : '',
+          );
 
     return Container(
       width: double.infinity,
@@ -67,10 +72,14 @@ class MainBalanceDetailsCard extends StatelessWidget {
             children: [
               Expanded(
                 child: StatMetricItem(
-                  label: 'Total Inflow',
+                  label: context.l10n.totalBalanceTotalInflow,
                   value: isHidden
                       ? '••••••'
-                      : '+$currency ${totalIncome.toStringAsFixed(2)}',
+                      : context.formatCurrency(
+                          currency,
+                          totalIncome.toStringAsFixed(2),
+                          sign: '+',
+                        ),
                   color: Colors.green,
                   icon: Icons.arrow_downward_rounded,
                 ),
@@ -83,10 +92,14 @@ class MainBalanceDetailsCard extends StatelessWidget {
               ),
               Expanded(
                 child: StatMetricItem(
-                  label: 'Total Outflow',
+                  label: context.l10n.totalBalanceTotalOutflow,
                   value: isHidden
                       ? '••••••'
-                      : '-$currency ${totalExpense.toStringAsFixed(2)}',
+                      : context.formatCurrency(
+                          currency,
+                          totalExpense.toStringAsFixed(2),
+                          sign: '-',
+                        ),
                   color: Colors.redAccent,
                   icon: Icons.arrow_upward_rounded,
                 ),

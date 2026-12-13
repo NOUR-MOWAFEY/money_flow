@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -20,14 +21,14 @@ class DeleteCategoryDialog extends StatelessWidget {
 
       title: const DeleteCategoryDialogHeader(),
 
-      content: const CustomText(
-        'Are you sure you want to delete this category? This action is permanent and cannot be undone.',
+      content: CustomText(
+        context.l10n.catDeleteConfirmMessage,
         textAlign: .center,
       ),
 
       actions: [
         CustomButton(
-          title: 'Cancel',
+          title: context.l10n.commonCancel,
           width: 100,
           height: 42,
           color: palette.surface,
@@ -57,7 +58,7 @@ class _DeleteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      title: 'Delete',
+      title: context.l10n.commonDelete,
       width: 120,
       height: 42,
       color: AppColors.error,
@@ -78,8 +79,8 @@ class _LoadingButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const CustomButton(
-      title: 'Loading...',
+    return CustomButton(
+      title: context.l10n.commonLoading,
       width: 120,
       height: 42,
       color: AppColors.grey,

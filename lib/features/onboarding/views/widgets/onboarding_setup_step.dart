@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_cubit.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_state.dart';
@@ -25,13 +26,13 @@ class OnboardingSetupStep extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             const SizedBox(height: 12),
-            const CustomText(
-              'Personalize Your App',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            CustomText(
+              context.l10n.onboardingSetupTitle,
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             CustomText(
-              'Configure your profile and primary currency',
+              context.l10n.onboardingSetupSubtitle,
               style: TextStyle(
                 fontSize: 13,
                 color: context.palette.textMuted,

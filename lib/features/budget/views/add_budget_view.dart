@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/budget/view_models/new_budget_cubit/new_budget_cubit.dart';
@@ -25,7 +26,7 @@ class _AddBudgetViewState extends State<AddBudgetView> {
         child: BlocProvider(
           create: (context) => NewBudgetCubit(HiveService()),
           child: Scaffold(
-            appBar: const CustomAppBar(title: 'Add Budget'),
+            appBar: CustomAppBar(title: context.l10n.budgetAddTitle),
 
             body: const AddBudgetViewBody(),
 

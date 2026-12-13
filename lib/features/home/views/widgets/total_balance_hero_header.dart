@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class TotalBalanceHeroHeader extends StatelessWidget {
@@ -32,7 +33,7 @@ class TotalBalanceHeroHeader extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CustomText(
-              'Total Balance',
+              context.l10n.totalBalanceTitle,
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -40,7 +41,7 @@ class TotalBalanceHeroHeader extends StatelessWidget {
               ),
             ),
             CustomText(
-              'Main Ledger + Environments',
+              context.l10n.totalBalanceSubtitle,
               style: TextStyle(fontSize: 11, color: palette.textSubtle),
             ),
           ],

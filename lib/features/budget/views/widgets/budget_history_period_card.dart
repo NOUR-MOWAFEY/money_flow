@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/budget_history_helper.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
@@ -107,7 +108,7 @@ class _BudgetHistoryPeriodCardState extends State<BudgetHistoryPeriodCard> {
                   if (widget.isSingleCategory) ...[
                     const SizedBox(height: 8),
                     CustomText(
-                      'Tap to inspect expenses',
+                      context.l10n.budgetHistoryTapInspect,
                       color: palette.textSubtle,
                       style: const TextStyle(fontSize: 11),
                     ),

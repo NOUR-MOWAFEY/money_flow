@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/profile/view_model/profile_cubit/profile_cubit.dart';
 import 'package:money_flow/features/profile/view_model/profile_cubit/profile_state.dart';
@@ -52,7 +53,7 @@ class _ProfileViewBodyState extends State<ProfileViewBody> {
           ShowToastification.failure(context, state.errorMessage!);
         }
         if (state.isSaved) {
-          ShowToastification.success(context, 'Profile updated successfully!');
+          ShowToastification.success(context, context.l10n.profileUpdatedToast);
           Navigator.pop(context);
         }
         if (state.name != _nameController.text && !FocusScope.of(context).hasFocus) {

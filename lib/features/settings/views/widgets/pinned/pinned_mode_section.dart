@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
@@ -16,19 +17,20 @@ class PinnedModeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final description = mode == PinnedCategoriesMode.mostUsed
-        ? 'Automatically shows your top 4 most frequently used categories when adding a transaction.'
-        : 'Manually pick up to 4 categories to pin under the category field when adding a transaction.';
+        ? l10n.pinnedModeMostUsedDesc
+        : l10n.pinnedModeManualDesc;
 
     return SettingsSection(
-      title: 'Quick Selection Mode',
+      title: l10n.pinnedQuickSelectionMode,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomToggleSwitch<PinnedCategoriesMode>(
             current: mode,
             values: PinnedCategoriesMode.values,
-            itemLabelBuilder: (item) => item.label,
+            itemLabelBuilder: (item) => item.localizedLabel(l10n),
             backgroundColor: palette.surfaceElevated,
             onChanged: (selected) {
               context.read<PinnedCategoriesCubit>().setMode(selected);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -49,7 +50,7 @@ class _AddRecurringTransactionsFormState
             const SizedBox(height: 32),
 
             CustomButton(
-              title: 'Create Recurring',
+              title: context.l10n.recurringCreateButton,
               onTap: () {
                 if (formKey.currentState?.validate() ?? false) {
                   widget.cubit.saveRecurringTransaction();

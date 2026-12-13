@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -20,9 +21,9 @@ class RecurringCategoryField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText(
-          'Category: ',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        CustomText(
+          context.l10n.recurringCategoryLabel,
+          style: const TextStyle(fontWeight: FontWeight.w600),
         ),
 
         const SizedBox(height: 12),
@@ -37,7 +38,9 @@ class RecurringCategoryField extends StatelessWidget {
                   icon:
                       currentCategory?.icon ??
                       AppCategories.defaultCategory.icon,
-                  title: currentCategory?.title ?? 'Select',
+                  title: currentCategory != null
+                      ? context.localizedCategoryTitle(currentCategory.title)
+                      : context.l10n.recurringSelectPlaceholder,
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 18,

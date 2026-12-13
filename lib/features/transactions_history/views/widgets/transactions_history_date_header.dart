@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -22,9 +23,9 @@ class TransactionsHistoryDateHeader extends StatelessWidget {
 
     String label;
     if (checkDate.isAtSameMomentAs(today)) {
-      label = 'Today';
+      label = context.l10n.commonToday;
     } else if (checkDate.isAtSameMomentAs(yesterday)) {
-      label = 'Yesterday';
+      label = context.l10n.commonYesterday;
     } else {
       label = DateFormatter.fullDate(date);
     }

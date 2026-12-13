@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/view_models/environment_details_cubit/environment_details_state.dart';
@@ -38,7 +39,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
     try {
       final env = hiveService.getEnvironment(environmentId);
       if (env == null) {
-        emit(EnvironmentDetailsFailure('Environment not found'));
+        emit(
+          EnvironmentDetailsFailure(
+            currentAppLocalizations().envNotFound,
+          ),
+        );
         return;
       }
       final expenses =
@@ -53,7 +58,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
       );
     } catch (_) {
       if (!isClosed) {
-        emit(EnvironmentDetailsFailure('Failed to load environment details'));
+        emit(
+          EnvironmentDetailsFailure(
+            currentAppLocalizations().envDetailsLoadError,
+          ),
+        );
       }
     }
   }
@@ -81,7 +90,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
       );
       loadDetails();
     } catch (_) {
-      emit(EnvironmentDetailsFailure('Failed to add expense'));
+      emit(
+        EnvironmentDetailsFailure(
+          currentAppLocalizations().envAddExpenseError,
+        ),
+      );
     }
   }
 
@@ -96,7 +109,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
       );
       loadDetails();
     } catch (_) {
-      emit(EnvironmentDetailsFailure('Failed to delete expense'));
+      emit(
+        EnvironmentDetailsFailure(
+          currentAppLocalizations().envDeleteExpenseError,
+        ),
+      );
     }
   }
 
@@ -119,7 +136,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
       );
       loadDetails();
     } catch (_) {
-      emit(EnvironmentDetailsFailure('Failed to update expense'));
+      emit(
+        EnvironmentDetailsFailure(
+          currentAppLocalizations().envUpdateExpenseError,
+        ),
+      );
     }
   }
 
@@ -149,7 +170,11 @@ class EnvironmentDetailsCubit extends Cubit<EnvironmentDetailsState> {
 
       loadDetails();
     } catch (_) {
-      emit(EnvironmentDetailsFailure('Failed to add funds'));
+      emit(
+        EnvironmentDetailsFailure(
+          currentAppLocalizations().envAddFundsError,
+        ),
+      );
     }
   }
 

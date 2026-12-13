@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 /// Represents aggregated budget performance across all matching budgets
 /// for a single historical or current period window.
@@ -63,6 +64,17 @@ class BudgetPeriodHistory {
       return 'Near Limit';
     } else {
       return 'On Track';
+    }
+  }
+
+  /// Returns a localized budget period health status label.
+  String localizedStatusLabel(AppLocalizations l10n) {
+    if (isOverBudget) {
+      return l10n.budgetHistoryStatusOver;
+    } else if (ratio >= 0.85) {
+      return l10n.budgetHistoryStatusNear;
+    } else {
+      return l10n.budgetHistoryStatusOnTrack;
     }
   }
 }

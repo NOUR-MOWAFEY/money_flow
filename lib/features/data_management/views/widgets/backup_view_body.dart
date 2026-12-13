@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
@@ -12,41 +13,40 @@ class BackupViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocListener<BackupCubit, BackupState>(
       listener: (context, state) {
         if (state is BackupSaveSuccess) {
-          ShowToastification.success(
-            context,
-            'Backup saved to device successfully!',
-          );
+          ShowToastification.success(context, l10n.dmBackupSavedToast);
         } else if (state is BackupExportSuccess) {
-          ShowToastification.success(
-            context,
-            'Backup file shared successfully!',
-          );
+          ShowToastification.success(context, l10n.dmBackupSharedToast);
         } else if (state is BackupExportFailure) {
           ShowToastification.failure(context, state.errorMessage);
         }
       },
-      child: const SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: AppDimensions.viewPadding),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppDimensions.viewPadding,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: AppDimensions.topSpace),
+            const SizedBox(height: AppDimensions.topSpace),
             CustomText(
-              'What do you want to backup?',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              l10n.dmWhatToBackup,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            SizedBox(height: 12),
-            BackupChecklist(),
-            SizedBox(height: 24),
+            const SizedBox(height: 12),
+            const BackupChecklist(),
+            const SizedBox(height: 24),
             NoticeCard(
               icon: Icons.shield_outlined,
-              title: 'Safe & Offline',
-              description: 'Your backup is generated directly on your device as a JSON file. No data is sent to external servers.',
+              title: l10n.dmSafeOffline,
+              description: l10n.dmBackupSafeDesc,
             ),
-            SizedBox(height: AppDimensions.viewBottomSpaceWithFlaotingbutton),
+            const SizedBox(
+              height: AppDimensions.viewBottomSpaceWithFlaotingbutton,
+            ),
           ],
         ),
       ),

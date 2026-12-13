@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
 
@@ -49,7 +50,7 @@ class PeriodCardHeader extends StatelessWidget {
                     ),
                   ),
                   child: CustomText(
-                    'Current',
+                    context.l10n.budgetHistoryCurrentBadge,
                     color: palette.primary,
                     style: const TextStyle(
                       fontSize: 10,
@@ -69,7 +70,7 @@ class PeriodCardHeader extends StatelessWidget {
             border: Border.all(color: statusColor.withValues(alpha: 0.35)),
           ),
           child: CustomText(
-            '${period.percentage}% • ${period.statusLabel}',
+            '${period.percentage}% • ${period.localizedStatusLabel(context.l10n)}',
             color: statusColor,
             style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/core/widgets/selectable_categories_grid.dart';
@@ -26,7 +27,7 @@ class BudgetCategoriesView extends StatelessWidget {
     );
 
     return Scaffold(
-      appBar: const CustomAppBar(title: 'Select Category'),
+      appBar: CustomAppBar(title: context.l10n.selectCategoryTitle),
       body: Padding(
         padding: const EdgeInsets.symmetric(
           horizontal: AppDimensions.viewPadding,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 class EditCategoryColorPickerDialogFooter extends StatelessWidget {
@@ -20,7 +21,7 @@ class EditCategoryColorPickerDialogFooter extends StatelessWidget {
           CustomButton(
             width: 90,
             color: context.palette.surface,
-            title: 'Cancel',
+            title: context.l10n.commonCancel,
             textSize: 14,
             onTap: () {
               Navigator.pop(context);
@@ -30,7 +31,7 @@ class EditCategoryColorPickerDialogFooter extends StatelessWidget {
           CustomButton(
             width: 120,
             textSize: 14,
-            title: 'Use',
+            title: context.l10n.commonUse,
             onTap: () {
               Navigator.pop(context, currentColor ?? Colors.white);
             },

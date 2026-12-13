@@ -7,6 +7,7 @@ import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
@@ -187,6 +188,7 @@ class BackupDataSerializer {
     int? themePrimaryColorValue,
     HomeWidgetSettings? homeWidgetSettings,
     ReminderSettings? reminderSettings,
+    AppLanguage? appLanguage,
     String? imageBase64,
     String? imageExtension,
   }) {
@@ -208,6 +210,9 @@ class BackupDataSerializer {
     }
     if (reminderSettings != null) {
       json['reminderSettings'] = reminderSettingsToJson(reminderSettings);
+    }
+    if (appLanguage != null) {
+      json['appLanguage'] = appLanguage.storageCode;
     }
     if (imageBase64 != null) {
       json['imageBase64'] = imageBase64;

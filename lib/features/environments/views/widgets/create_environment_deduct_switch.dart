@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -34,7 +35,7 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        'Deduct from Main Balance',
+                        context.l10n.envDeductMainTitle,
                         style: TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -44,8 +45,8 @@ class CreateEnvironmentDeductSwitch extends StatelessWidget {
                       const SizedBox(height: 4),
                       CustomText(
                         value
-                            ? 'Allocates this amount by recording a main transaction expense so it cannot be spent elsewhere.'
-                            : 'Initializes the environment directly without touching your main balance.',
+                            ? context.l10n.envDeductCreateOnDesc
+                            : context.l10n.envDeductCreateOffDesc,
                         style: TextStyle(
                           fontSize: 12,
                           color: context.palette.textMuted,

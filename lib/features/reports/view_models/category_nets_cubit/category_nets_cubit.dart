@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/reports/data/models/category_net_item.dart';
 import 'package:money_flow/features/reports/data/models/report_period.dart';
@@ -73,7 +74,7 @@ class CategoryNetsCubit extends Cubit<CategoryNetsState> {
       _emitFiltered(allItems);
     } catch (_) {
       if (!isClosed) {
-        emit(CategoryNetsFailure('Failed to load category nets'));
+        emit(CategoryNetsFailure(currentAppLocalizations().reportsCategoryNetsLoadError));
       }
     }
   }

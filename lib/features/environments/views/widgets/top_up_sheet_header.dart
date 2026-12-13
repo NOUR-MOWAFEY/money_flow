@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class TopUpSheetHeader extends StatelessWidget {
@@ -12,7 +13,7 @@ class TopUpSheetHeader extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         CustomText(
-          'Add Funds to Environment',
+          context.l10n.envTopUpHeader,
           style: TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,

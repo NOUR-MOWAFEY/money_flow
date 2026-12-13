@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
@@ -39,8 +40,8 @@ class _TransactionsHistorySummaryCardState
     return StreamBuilder<BoxEvent>(
       stream: _userStream,
       builder: (context, _) {
-        final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
-
+        final rawCurrency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+        final l10n = context.l10n;
         final palette = context.palette;
 
         return Container(
@@ -57,7 +58,7 @@ class _TransactionsHistorySummaryCardState
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   CustomText(
-                    '${widget.totalCount} ${widget.totalCount == 1 ? 'transaction' : 'transactions'} found',
+                    l10n.historyTransactionsFound(widget.totalCount),
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -67,14 +68,18 @@ class _TransactionsHistorySummaryCardState
                   Row(
                     children: [
                       CustomText(
-                        'Net: ',
+                        l10n.historyNet,
                         style: TextStyle(
                           fontSize: 12,
                           color: palette.textMuted,
                         ),
                       ),
                       CustomText(
-                        '${widget.netBalance >= 0 ? '+' : '-'}$currency ${widget.netBalance.abs().toStringAsFixed(2)}',
+                        context.formatCurrency(
+                          rawCurrency,
+                          widget.netBalance.abs().toStringAsFixed(2),
+                          sign: widget.netBalance >= 0 ? '+' : '-',
+                        ),
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.bold,
@@ -94,8 +99,12 @@ class _TransactionsHistorySummaryCardState
                 children: [
                   Expanded(
                     child: StatMetricItem(
-                      label: 'Income',
-                      value: '+$currency ${widget.totalIncome.toStringAsFixed(2)}',
+                      label: l10n.historyIncome,
+                      value: context.formatCurrency(
+                        rawCurrency,
+                        widget.totalIncome.toStringAsFixed(2),
+                        sign: '+',
+                      ),
                       color: Colors.green,
                       icon: Icons.arrow_downward_rounded,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -104,8 +113,12 @@ class _TransactionsHistorySummaryCardState
                   Container(width: 1, height: 36, color: palette.divider),
                   Expanded(
                     child: StatMetricItem(
-                      label: 'Expenses',
-                      value: '-$currency ${widget.totalExpense.toStringAsFixed(2)}',
+                      label: l10n.historyExpenses,
+                      value: context.formatCurrency(
+                        rawCurrency,
+                        widget.totalExpense.toStringAsFixed(2),
+                        sign: '-',
+                      ),
                       color: Colors.red,
                       icon: Icons.arrow_upward_rounded,
                       padding: const EdgeInsets.symmetric(horizontal: 8),

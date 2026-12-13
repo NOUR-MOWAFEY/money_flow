@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -28,8 +29,8 @@ class PinnedCategoriesBar extends StatelessWidget {
           }
 
           final label = state.mode == PinnedCategoriesMode.mostUsed
-              ? 'Most Used Categories'
-              : 'Pinned Categories';
+              ? context.l10n.txMostUsedCategories
+              : context.l10n.txPinnedCategories;
 
           return SizedBox(
             width: double.infinity,

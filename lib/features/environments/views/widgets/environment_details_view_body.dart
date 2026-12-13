@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -28,9 +29,9 @@ class EnvironmentDetailsViewBody extends StatelessWidget {
     return BlocBuilder<EnvironmentDetailsCubit, EnvironmentDetailsState>(
       builder: (context, state) {
         if (state is EnvironmentDetailsLoading) {
-          return const Scaffold(
-            appBar: CustomAppBar(title: 'Loading...'),
-            body: CustomLoading(),
+          return Scaffold(
+            appBar: CustomAppBar(title: context.l10n.commonLoading),
+            body: const CustomLoading(),
           );
         }
 
@@ -44,7 +45,7 @@ class EnvironmentDetailsViewBody extends StatelessWidget {
               actions: [
                 IconButton(
                   icon: const Icon(Icons.edit_outlined),
-                  tooltip: 'Edit Environment',
+                  tooltip: context.l10n.envEditTooltip,
                   onPressed: () => _openEdit(context, env),
                 ),
               ],
@@ -73,10 +74,10 @@ class EnvironmentDetailsViewBody extends StatelessWidget {
         }
 
         return Scaffold(
-          appBar: const CustomAppBar(title: 'Environments'),
+          appBar: CustomAppBar(title: context.l10n.envTitle),
           body: Center(
             child: Text(
-              'Environment not found',
+              context.l10n.envNotFound,
               style: TextStyle(color: context.palette.textSecondary),
             ),
           ),

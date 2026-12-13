@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/data/theme_color_helper.dart';
@@ -38,7 +39,7 @@ class ThemeColorPickerFooter extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               CustomText(
-                'Darkened for button contrast',
+                context.l10n.themeDarkenedContrast,
                 color: palette.textMuted,
                 style: const TextStyle(fontSize: 11),
               ),
@@ -50,7 +51,7 @@ class ThemeColorPickerFooter extends StatelessWidget {
           children: [
             Expanded(
               child: CustomButton(
-                title: 'Cancel',
+                title: context.l10n.commonCancel,
                 height: 44,
                 color: palette.surface,
                 textColor: palette.text,
@@ -60,7 +61,7 @@ class ThemeColorPickerFooter extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: CustomButton(
-                title: 'Apply',
+                title: context.l10n.themeApply,
                 height: 44,
                 color: effectiveColor,
                 textColor: Colors.white,

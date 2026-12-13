@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_empty_state.dart';
 import 'package:money_flow/features/transactions/views/add_transaction_view.dart';
@@ -17,6 +18,7 @@ class TransactionsHistoryEmptyBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return CustomEmptyState(
       icon: hasTransactionsInDb
           ? Icons.filter_alt_off_outlined
@@ -25,22 +27,22 @@ class TransactionsHistoryEmptyBody extends StatelessWidget {
       iconColor: palette.textMuted,
       iconBackgroundColor: palette.surface,
       title: hasTransactionsInDb
-          ? 'No matching transactions'
-          : 'No transactions yet',
+          ? l10n.historyNoMatching
+          : l10n.historyNoTransactions,
       subtitle: hasTransactionsInDb
-          ? 'Try changing your filters or search keywords'
-          : 'Add your first transaction to see your history here',
+          ? l10n.historyNoMatchingSubtitle
+          : l10n.historyNoTransactionsSubtitle,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
       action: hasTransactionsInDb
           ? CustomButton(
-              title: 'Reset Filters',
+              title: l10n.historyResetFilters,
               width: 160,
               onTap: () {
                 context.read<TransactionsHistoryCubit>().resetFilters();
               },
             )
           : CustomButton(
-              title: 'Add Transaction',
+              title: l10n.txAddTitle,
               width: 180,
               onTap: () {
                 Navigator.of(context, rootNavigator: true).push(

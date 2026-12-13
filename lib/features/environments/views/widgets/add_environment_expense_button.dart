@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/utils/validator.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
@@ -19,8 +20,9 @@ class AddEnvironmentExpenseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return CustomButton(
-      title: 'Add',
+      title: l10n.txAddButton,
       onTap: () {
         Validator.checkAddTransactionFields(
           context,
@@ -35,7 +37,7 @@ class AddEnvironmentExpenseButton extends StatelessWidget {
             if (amount > environment.currentBalance) {
               ShowToastification.warning(
                 context,
-                'Note: Expense exceeds current environment balance.',
+                l10n.envExceedsBalanceWarning,
               );
             }
 
@@ -47,7 +49,7 @@ class AddEnvironmentExpenseButton extends StatelessWidget {
 
             if (!context.mounted) return;
 
-            ShowToastification.success(context, 'Expense added successfully');
+            ShowToastification.success(context, l10n.envExpenseAddedToast);
             Navigator.pop(context);
           },
         );

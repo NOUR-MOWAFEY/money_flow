@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_type_filter.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
@@ -26,7 +27,7 @@ class TransactionsHistoryTypeToggle extends StatelessWidget {
           child: CustomToggleSwitch<TransactionTypeFilter>(
             current: currentFilter,
             values: TransactionTypeFilter.values,
-            itemLabelBuilder: (item) => item.label,
+            itemLabelBuilder: (item) => item.localizedLabel(context.l10n),
             onChanged: (selected) {
               context
                   .read<TransactionsHistoryCubit>()

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/categories/view_models/category_cubit/category_cubit.dart';
@@ -12,9 +13,9 @@ class ManageCategoriesView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const CustomAppBar(
-        title: 'Manage Categories',
-        actions: [CustomAddCategoryButton()],
+      appBar: CustomAppBar(
+        title: context.l10n.settingsManageCategories,
+        actions: const [CustomAddCategoryButton()],
       ),
 
       body: BlocProvider(

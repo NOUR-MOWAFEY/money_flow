@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_section_header.dart';
 import 'package:money_flow/features/security/view_model/security_settings_actions.dart';
 import 'package:money_flow/features/security/view_model/security_settings_cubit/security_settings_state.dart';
@@ -15,7 +16,10 @@ class SecurityPinSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomSectionHeader(title: 'PIN Management', isSmall: true),
+        CustomSectionHeader(
+          title: context.l10n.secPinManagement,
+          isSmall: true,
+        ),
         const SizedBox(height: 12),
         PinLengthTile(
           pinLength: state.pinLength,

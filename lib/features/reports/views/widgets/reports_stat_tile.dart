@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
 
@@ -39,7 +40,7 @@ class ReportsStatTile extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  label,
+                  context.localizeDigits(label),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 12, color: palette.textMuted),
@@ -50,7 +51,7 @@ class ReportsStatTile extends StatelessWidget {
           const SizedBox(height: 10),
           FittedBox(
             fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
+            alignment: AlignmentDirectional.centerStart,
             child: CustomText(
               value,
               color: palette.text,
@@ -60,7 +61,7 @@ class ReportsStatTile extends StatelessWidget {
           if (subtitle != null) ...[
             const SizedBox(height: 4),
             Text(
-              subtitle!,
+              context.localizeDigits(subtitle!),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

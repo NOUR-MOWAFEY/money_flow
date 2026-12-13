@@ -1,11 +1,15 @@
 import 'dart:convert';
 import 'dart:isolate';
+import 'dart:ui';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/pinned_categories_backup_data.dart';
 import 'package:money_flow/features/data_management/data/services/backup_data_serializer.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
@@ -36,15 +40,29 @@ class BackupPayloadParser {
     String jsonString, {
     String? fileName,
   }) {
-    return Isolate.run(() => parseBackupJson(jsonString, fileName: fileName));
+    final languageCode = currentAppLocalizations().localeName;
+    return Isolate.run(
+      () => parseBackupJson(
+        jsonString,
+        fileName: fileName,
+        languageCode: languageCode,
+      ),
+    );
   }
 
-  BackupDataPayload parseBackupJson(String jsonString, {String? fileName}) {
-    final decoded = _decodeBackupRoot(jsonString);
+  BackupDataPayload parseBackupJson(
+    String jsonString, {
+    String? fileName,
+    String? languageCode,
+  }) {
+    final l10n = languageCode != null
+        ? lookupAppLocalizations(Locale(languageCode))
+        : currentAppLocalizations();
+    final decoded = _decodeBackupRoot(jsonString, l10n);
     final rawAppName = decoded['appName'];
     if (rawAppName is! String || rawAppName != 'Money Flow') {
-      throw const FormatException(
-        'This file is not a valid Money Flow backup file.',
+      throw FormatException(
+        l10n.dmInvalidBackupFileError,
       );
     }
 
@@ -128,22 +146,26 @@ class BackupPayloadParser {
       themePrimaryColorValue: userSection.themePrimaryColorValue,
       homeWidgetSettings: userSection.homeWidgetSettings,
       reminderSettings: userSection.reminderSettings,
+      appLanguage: userSection.appLanguage,
       profileImageBase64: userSection.imageBase64,
       profileImageExtension: userSection.imageExtension,
       fileName: fileName,
     );
   }
 
-  Map<String, dynamic> _decodeBackupRoot(String jsonString) {
+  Map<String, dynamic> _decodeBackupRoot(
+    String jsonString,
+    AppLocalizations l10n,
+  ) {
     final dynamic decoded;
     try {
       decoded = jsonDecode(jsonString);
     } catch (_) {
-      throw const FormatException('Selected file is not valid JSON.');
+      throw FormatException(l10n.dmInvalidJsonFileError);
     }
 
     if (decoded is! Map<String, dynamic>) {
-      throw const FormatException('Invalid backup structure.');
+      throw FormatException(l10n.dmInvalidBackupStructureError);
     }
     return decoded;
   }
@@ -204,6 +226,7 @@ class BackupPayloadParser {
     int? themePrimaryColorValue,
     HomeWidgetSettings? homeWidgetSettings,
     ReminderSettings? reminderSettings,
+    AppLanguage? appLanguage,
     String? imageBase64,
     String? imageExtension,
   }) _parseUserProfile({
@@ -221,6 +244,7 @@ class BackupPayloadParser {
         themePrimaryColorValue: null,
         homeWidgetSettings: null,
         reminderSettings: null,
+        appLanguage: null,
         imageBase64: null,
         imageExtension: null,
       );
@@ -231,6 +255,7 @@ class BackupPayloadParser {
     final rawThemeStyle = rawUser['themeStyle'] as String?;
     final rawWidgetSettings = rawUser['homeWidgetSettings'];
     final rawReminderSettings = rawUser['reminderSettings'];
+    final rawLanguage = rawUser['appLanguage'] as String?;
 
     return (
       userProfile: BackupDataSerializer.userFromJson(rawUser),
@@ -246,6 +271,9 @@ class BackupPayloadParser {
           : null,
       reminderSettings: rawReminderSettings is Map<String, dynamic>
           ? BackupDataSerializer.reminderSettingsFromJson(rawReminderSettings)
+          : null,
+      appLanguage: rawLanguage != null
+          ? AppLanguage.fromStorage(rawLanguage)
           : null,
       imageBase64: rawUser['imageBase64'] as String?,
       imageExtension: rawUser['imageExtension'] as String?,

@@ -27,26 +27,29 @@ class LockKeypad extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final row in _digitRows) ...[
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: row
-                .map((d) => LockKeyButton(digit: d, onTap: () => onDigit(d)))
-                .toList(),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final row in _digitRows) ...[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: row
+                  .map((d) => LockKeyButton(digit: d, onTap: () => onDigit(d)))
+                  .toList(),
+            ),
+            const SizedBox(height: 16),
+          ],
+          LockKeypadBottomRow(
+            biometricEnabled: biometricEnabled,
+            onZeroTap: () => onDigit('0'),
+            onBackspace: onBackspace,
+            onClear: onClear,
+            onBiometric: onBiometric,
           ),
-          const SizedBox(height: 16),
         ],
-        LockKeypadBottomRow(
-          biometricEnabled: biometricEnabled,
-          onZeroTap: () => onDigit('0'),
-          onBackspace: onBackspace,
-          onClear: onClear,
-          onBiometric: onBiometric,
-        ),
-      ],
+      ),
     );
   }
 }

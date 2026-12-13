@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 enum TransactionDateFilter {
   allTime('All Time'),
@@ -13,6 +14,16 @@ enum TransactionDateFilter {
 
   bool get isAllTime => this == TransactionDateFilter.allTime;
   bool get isCustom => this == TransactionDateFilter.custom;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      TransactionDateFilter.allTime => l10n.historyAllTime,
+      TransactionDateFilter.today => l10n.commonToday,
+      TransactionDateFilter.thisWeek => l10n.historyThisWeek,
+      TransactionDateFilter.thisMonth => l10n.historyThisMonth,
+      TransactionDateFilter.custom => l10n.historyCustomRange,
+    };
+  }
 
   bool matches(
     DateTime targetDate, {

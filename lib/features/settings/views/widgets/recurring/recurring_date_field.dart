@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
@@ -48,7 +49,9 @@ class RecurringDateField extends StatelessWidget {
                 isEnabled: false,
                 title: selectedDate != null
                     ? DateFormatter.ddmy(selectedDate!)
-                    : (isOptional ? 'None' : DateFormatter.ddmy(now)),
+                    : (isOptional
+                          ? context.l10n.recurringNone
+                          : DateFormatter.ddmy(now)),
                 onTap: () async {
                   final pickedDate = await showDatePicker(
                     context: context,

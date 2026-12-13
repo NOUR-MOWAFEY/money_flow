@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class MainBalanceHeader extends StatelessWidget {
@@ -29,7 +30,7 @@ class MainBalanceHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(
-                'Main Ledger Balance',
+                context.l10n.totalBalanceMainLedgerBalance,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -38,7 +39,7 @@ class MainBalanceHeader extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               CustomText(
-                'Primary account and cash transactions',
+                context.l10n.totalBalanceMainLedgerDesc,
                 style: TextStyle(
                   fontSize: 12,
                   color: palette.textMuted,

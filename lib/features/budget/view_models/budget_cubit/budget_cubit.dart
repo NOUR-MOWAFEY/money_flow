@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/budget/data/budget_data_helper.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
@@ -72,7 +73,7 @@ class BudgetCubit extends Cubit<BudgetState> {
       emit(BudgetSuccess(items, period));
     } catch (_) {
       if (!isClosed) {
-        emit(BudgetFailure('Failed to load budgets, Please try again'));
+        emit(BudgetFailure(currentAppLocalizations().budgetLoadError));
       }
     }
   }

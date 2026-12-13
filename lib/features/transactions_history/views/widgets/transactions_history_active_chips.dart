@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
@@ -35,6 +36,7 @@ class TransactionsHistoryActiveChips extends StatelessWidget {
         if (!filter.isFiltered) return const SizedBox.shrink();
 
         final cubit = context.read<TransactionsHistoryCubit>();
+        final l10n = context.l10n;
 
         return Padding(
           padding: const EdgeInsets.only(top: 10),
@@ -44,24 +46,26 @@ class TransactionsHistoryActiveChips extends StatelessWidget {
               children: [
                 if (filter.typeFilter != TransactionTypeFilter.all)
                   _ActiveChip(
-                    label: filter.typeFilter.label,
+                    label: filter.typeFilter.localizedLabel(l10n),
                     onDeleted: () =>
                         cubit.updateTypeFilter(TransactionTypeFilter.all),
                   ),
                 if (filter.dateFilter != TransactionDateFilter.allTime)
                   _ActiveChip(
-                    label: filter.dateFilter.label,
+                    label: filter.dateFilter.localizedLabel(l10n),
                     onDeleted: () =>
                         cubit.updateDateFilter(TransactionDateFilter.allTime),
                   ),
                 if (filter.categoryFilter != null)
                   _ActiveChip(
-                    label: filter.categoryFilter!,
+                    label: context.localizedCategoryTitle(
+                      filter.categoryFilter!,
+                    ),
                     onDeleted: () => cubit.updateCategoryFilter(null),
                   ),
                 if (filter.sortOption != TransactionSortOption.dateDesc)
                   _ActiveChip(
-                    label: filter.sortOption.label,
+                    label: filter.sortOption.localizedLabel(l10n),
                     onDeleted: () =>
                         cubit.updateSortOption(TransactionSortOption.dateDesc),
                   ),
@@ -77,8 +81,8 @@ class TransactionsHistoryActiveChips extends StatelessWidget {
                     minimumSize: Size.zero,
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
-                  child: const CustomText(
-                    'Reset All',
+                  child: CustomText(
+                    l10n.historyResetAll,
                     style: TextStyle(
                       fontSize: 12,
                       color: AppColors.error,
@@ -105,8 +109,13 @@ class _ActiveChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     return Container(
-      margin: const EdgeInsets.only(right: 6),
-      padding: const EdgeInsets.only(left: 10, right: 4, top: 4, bottom: 4),
+      margin: const EdgeInsetsDirectional.only(end: 6),
+      padding: const EdgeInsetsDirectional.only(
+        start: 10,
+        end: 4,
+        top: 4,
+        bottom: 4,
+      ),
       decoration: BoxDecoration(
         color: palette.primary.withAlpha(30),
         borderRadius: BorderRadius.circular(20),

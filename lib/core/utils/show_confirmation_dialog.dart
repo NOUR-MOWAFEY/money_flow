@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -9,10 +10,10 @@ import 'package:money_flow/core/widgets/custom_text.dart';
 class CustomConfirmationDialog extends StatelessWidget {
   const CustomConfirmationDialog({
     super.key,
-    this.title = 'Are you sure ?',
+    this.title,
     required this.description,
-    this.confirmTitle = 'Delete',
-    this.cancelTitle = 'Cancel',
+    this.confirmTitle,
+    this.cancelTitle,
     this.confirmColor = AppColors.error,
     this.cancelColor,
     this.icon = CupertinoIcons.exclamationmark_circle,
@@ -24,10 +25,10 @@ class CustomConfirmationDialog extends StatelessWidget {
     this.onCancel,
   });
 
-  final String title;
+  final String? title;
   final String description;
-  final String confirmTitle;
-  final String cancelTitle;
+  final String? confirmTitle;
+  final String? cancelTitle;
   final Color confirmColor;
   final Color? cancelColor;
   final IconData icon;
@@ -63,7 +64,7 @@ class CustomConfirmationDialog extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           CustomText(
-            title,
+            title ?? context.l10n.commonAreYouSure,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
@@ -108,7 +109,7 @@ class CustomConfirmationDialog extends StatelessWidget {
       actionsAlignment: MainAxisAlignment.center,
       actions: [
         CustomButton(
-          title: cancelTitle,
+          title: cancelTitle ?? context.l10n.commonCancel,
           width: 100,
           height: 42,
           color: cancelColor ?? palette.surface,
@@ -116,7 +117,7 @@ class CustomConfirmationDialog extends StatelessWidget {
           onTap: onCancel ?? () => Navigator.pop(context, false),
         ),
         CustomButton(
-          title: confirmTitle,
+          title: confirmTitle ?? context.l10n.commonDelete,
           width: 120,
           height: 42,
           color: confirmColor,
@@ -131,10 +132,10 @@ class CustomConfirmationDialog extends StatelessWidget {
 class ShowConfirmationDialog {
   static Future<bool?> show(
     BuildContext context, {
-    String title = 'Are you sure ?',
+    String? title,
     required String description,
-    String confirmTitle = 'Delete',
-    String cancelTitle = 'Cancel',
+    String? confirmTitle,
+    String? cancelTitle,
     Color confirmColor = AppColors.error,
     Color? cancelColor,
     IconData icon = CupertinoIcons.exclamationmark_circle,
@@ -182,10 +183,10 @@ class ShowConfirmationDialog {
   }) {
     return show(
       context,
-      title: title ?? 'Are you sure ?',
-      description: subtitle ?? 'Do you really want to proceed?',
-      confirmTitle: 'Yes',
-      cancelTitle: 'No',
+      title: title ?? context.l10n.commonAreYouSure,
+      description: subtitle ?? context.l10n.commonProceedPrompt,
+      confirmTitle: context.l10n.commonYes,
+      cancelTitle: context.l10n.commonNo,
       onConfirm: onTapYes,
       onCancel: onTapNo,
     );

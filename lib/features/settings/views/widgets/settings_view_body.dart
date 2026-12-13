@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 import 'package:money_flow/features/settings/views/widgets/personalization_section.dart';
 import 'package:money_flow/features/settings/views/widgets/preferences_section.dart';
@@ -16,24 +17,24 @@ class SettingsViewBody extends StatelessWidget {
         horizontal: AppDimensions.viewPadding,
       ),
       child: ListView(
-        children: const [
-          ViewHeader(title: 'Settings'),
+        children: [
+          ViewHeader(title: context.l10n.settingsTitle),
 
-          UserMainInfo(name: 'User'),
+          const UserMainInfo(),
 
-          SizedBox(height: AppDimensions.sectionsSpacing),
+          const SizedBox(height: AppDimensions.sectionsSpacing),
 
-          PreferencesSection(),
+          const PreferencesSection(),
 
-          SizedBox(height: AppDimensions.sectionsSpacing),
+          const SizedBox(height: AppDimensions.sectionsSpacing),
 
-          PersonalizationSection(),
+          const PersonalizationSection(),
 
-          SizedBox(height: AppDimensions.sectionsSpacing),
+          const SizedBox(height: AppDimensions.sectionsSpacing),
 
-          SecurityAndDataSection(),
+          const SecurityAndDataSection(),
 
-          SizedBox(height: AppDimensions.viewBottomSpace),
+          const SizedBox(height: AppDimensions.viewBottomSpace),
         ],
       ),
     );

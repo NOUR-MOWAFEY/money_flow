@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class BudgetHistoryChartLegend extends StatelessWidget {
@@ -10,16 +11,23 @@ class BudgetHistoryChartLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Row(
       children: [
         _LegendItem(
           color: limitColor.withValues(alpha: 0.55),
-          label: 'Budget Limit',
+          label: l10n.budgetHistoryLegendLimit,
         ),
         const SizedBox(width: 14),
-        const _LegendItem(color: Color(0xFF4E9F3D), label: 'On Track'),
+        _LegendItem(
+          color: const Color(0xFF4E9F3D),
+          label: l10n.budgetHistoryLegendOnTrack,
+        ),
         const SizedBox(width: 14),
-        const _LegendItem(color: AppColors.error, label: 'Near / Over'),
+        _LegendItem(
+          color: AppColors.error,
+          label: l10n.budgetHistoryLegendNearOver,
+        ),
       ],
     );
   }

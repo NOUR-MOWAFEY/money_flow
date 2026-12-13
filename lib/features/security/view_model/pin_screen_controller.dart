@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/security/data/models/pin_screen_mode.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/data/services/pin_service.dart';
@@ -53,7 +54,7 @@ class PinScreenController extends PinInputController {
       _finishSuccess(pin);
     } else {
       await triggerError(
-        'PINs do not match. Try again.',
+        currentAppLocalizations().secPinsDoNotMatchError,
         onCleared: () {
           _firstNewPin = '';
           _currentStep = 0;
@@ -70,7 +71,7 @@ class PinScreenController extends PinInputController {
         updatePinLength(_targetPinLength);
         resetPin();
       } else {
-        await triggerError('Current PIN is incorrect');
+        await triggerError(currentAppLocalizations().secCurrentPinIncorrectError);
       }
       return;
     }
@@ -86,7 +87,7 @@ class PinScreenController extends PinInputController {
       _finishSuccess(pin);
     } else {
       await triggerError(
-        'PINs do not match. Try again.',
+        currentAppLocalizations().secPinsDoNotMatchError,
         onCleared: () {
           _firstNewPin = '';
           _currentStep = 1;
@@ -100,7 +101,7 @@ class PinScreenController extends PinInputController {
     if (isCorrect) {
       _finishSuccess(pin);
     } else {
-      await triggerError('Incorrect PIN');
+      await triggerError(currentAppLocalizations().secIncorrectPinError);
     }
   }
 
@@ -110,33 +111,36 @@ class PinScreenController extends PinInputController {
   }
 
   String get stepTitle {
-    final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
+    final l10n = currentAppLocalizations();
+    final lengthLabel = l10n.secDigitsShort(pinLength);
     return switch (mode) {
       PinScreenMode.createPin =>
-        _currentStep == 0 ? 'Create $lengthLabel PIN' : 'Confirm Your PIN',
+        _currentStep == 0
+            ? l10n.secCreatePinStepTitle(lengthLabel)
+            : l10n.secConfirmYourPinTitle,
       PinScreenMode.changePin => switch (_currentStep) {
-        0 => 'Enter Current PIN',
-        1 => 'Enter New $lengthLabel PIN',
-        _ => 'Confirm New PIN',
+        0 => l10n.secEnterCurrentPinTitle,
+        1 => l10n.secEnterNewPinTitle(lengthLabel),
+        _ => l10n.secConfirmNewPinTitle,
       },
-      PinScreenMode.verifyPin => customTitle ?? 'Enter Your PIN',
+      PinScreenMode.verifyPin => customTitle ?? l10n.secEnterYourPinTitle,
     };
   }
 
   String get stepSubtitle {
-    final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
+    final l10n = currentAppLocalizations();
+    final lengthLabel = l10n.secDigitsShort(pinLength);
     return switch (mode) {
       PinScreenMode.createPin =>
         _currentStep == 0
-            ? 'Set a $lengthLabel PIN to secure your financial data'
-            : 'Re-enter your $lengthLabel PIN to confirm',
+            ? l10n.secCreatePinStepSubtitle(lengthLabel)
+            : l10n.secConfirmPinStepSubtitle(lengthLabel),
       PinScreenMode.changePin => switch (_currentStep) {
-        0 => 'Enter your existing $lengthLabel PIN to continue',
-        1 => 'Choose a new $lengthLabel security PIN',
-        _ => 'Re-enter your new $lengthLabel PIN to confirm',
+        0 => l10n.secEnterCurrentPinSubtitle(lengthLabel),
+        1 => l10n.secEnterNewPinSubtitle(lengthLabel),
+        _ => l10n.secConfirmNewPinSubtitle(lengthLabel),
       },
-      PinScreenMode.verifyPin =>
-        'Enter your $lengthLabel PIN to authorize this action',
+      PinScreenMode.verifyPin => l10n.secVerifyPinSubtitle(lengthLabel),
     };
   }
 

@@ -1,5 +1,6 @@
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 enum BackupType {
   transactions,
@@ -29,6 +30,18 @@ extension BackupTypeExtension on BackupType {
       case BackupType.userProfile:
         return 'Profile & Settings';
     }
+  }
+
+  String localizedTitle(AppLocalizations l10n) {
+    return switch (this) {
+      BackupType.transactions => l10n.dmTypeTransactions,
+      BackupType.categories => l10n.dmTypeCategories,
+      BackupType.pinnedCategories => l10n.dmTypePinnedCategories,
+      BackupType.budgets => l10n.dmTypeBudgets,
+      BackupType.recurringTransactions => l10n.dmTypeRecurringTransactions,
+      BackupType.environments => l10n.dmTypeEnvironments,
+      BackupType.userProfile => l10n.dmTypeUserProfile,
+    };
   }
 
   int get count {

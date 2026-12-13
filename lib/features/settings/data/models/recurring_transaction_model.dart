@@ -1,5 +1,6 @@
 import 'package:hive/hive.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 part 'recurring_transaction_model.g.dart';
 
@@ -62,5 +63,13 @@ enum RecurrenceFrequency {
   weekly,
 
   @HiveField(2)
-  monthly,
+  monthly;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      RecurrenceFrequency.daily => l10n.recurringFreqDaily,
+      RecurrenceFrequency.weekly => l10n.recurringFreqWeekly,
+      RecurrenceFrequency.monthly => l10n.recurringFreqMonthly,
+    };
+  }
 }

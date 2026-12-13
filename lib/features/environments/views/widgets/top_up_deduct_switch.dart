@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -30,7 +31,7 @@ class TopUpDeductSwitch extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomText(
-                  'Deduct from Main Balance',
+                  context.l10n.envDeductMainTitle,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
@@ -39,7 +40,7 @@ class TopUpDeductSwitch extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 CustomText(
-                  'Records as an expense in main transactions',
+                  context.l10n.envDeductMainTopUpSubtitle,
                   style: TextStyle(
                     fontSize: 11,
                     color: context.palette.textMuted,

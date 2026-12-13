@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/settings/view_model/recurring_transactions_cubit/recurring_transactions_cubit.dart';
@@ -13,12 +14,12 @@ class RecurringTransactionsView extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => RecurringTransactionsCubit(HiveService()),
-      child: const Scaffold(
+      child: Scaffold(
         appBar: CustomAppBar(
-          title: 'Recurring Transactions',
-          actions: [CustomAddRecurringButton()],
+          title: context.l10n.settingsRecurringTransactions,
+          actions: const [CustomAddRecurringButton()],
         ),
-        body: RecurringTransactionsViewBody(),
+        body: const RecurringTransactionsViewBody(),
       ),
     );
   }

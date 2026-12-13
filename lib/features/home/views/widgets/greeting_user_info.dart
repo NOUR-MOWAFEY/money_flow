@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/profile/views/profile_view.dart';
@@ -40,7 +41,7 @@ class GreetingUserInfo extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CustomText(
-                    'Hello,',
+                    context.l10n.homeHello,
                     color: context.palette.textSecondary,
                     style: TextStyle(
                       fontSize: 14,

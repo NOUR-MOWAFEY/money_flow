@@ -1,3 +1,5 @@
+import 'package:money_flow/l10n/app_localizations.dart';
+
 /// Controls how tapping one of the 4 quick-amount chips behaves on the Quick Add widget.
 enum HomeWidgetAmountMode {
   additive('Add (+)'),
@@ -6,6 +8,13 @@ enum HomeWidgetAmountMode {
   const HomeWidgetAmountMode(this.label);
 
   final String label;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      HomeWidgetAmountMode.additive => l10n.widgetAddModeLabel,
+      HomeWidgetAmountMode.exact => l10n.widgetSetModeLabel,
+    };
+  }
 }
 
 /// Configuration for the Quick Add home screen widget.

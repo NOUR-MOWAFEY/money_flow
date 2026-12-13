@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
@@ -18,8 +19,9 @@ class HomeWidgetPreviewSection extends StatelessWidget {
     final amounts = state.settings.normalizedAmounts;
     final isAdditive = state.settings.amountMode == HomeWidgetAmountMode.additive;
 
+    final l10n = context.l10n;
     return SettingsSection(
-      title: 'Live Widget Preview',
+      title: l10n.widgetLivePreviewTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -32,7 +34,7 @@ class HomeWidgetPreviewSection extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           PinWidgetButton(
-            label: 'Add Quick Add Widget to Home Screen',
+            label: l10n.widgetAddToHomeScreen,
             primaryColor: primary,
             onTap: () => _pinWidget(context),
           ),
@@ -44,16 +46,11 @@ class HomeWidgetPreviewSection extends StatelessWidget {
   Future<void> _pinWidget(BuildContext context) async {
     final launched = await HomeWidgetService.instance.requestPinWidget();
     if (!context.mounted) return;
+    final l10n = context.l10n;
     if (launched) {
-      ShowToastification.success(
-        context,
-        'Confirm on your launcher to place the Quick Add widget.',
-      );
+      ShowToastification.success(context, l10n.widgetPinConfirmToast);
     } else {
-      ShowToastification.warning(
-        context,
-        'Long-press your home screen and pick Money Flow Quick Add from Widgets.',
-      );
+      ShowToastification.warning(context, l10n.widgetPinFallbackToast);
     }
   }
 }

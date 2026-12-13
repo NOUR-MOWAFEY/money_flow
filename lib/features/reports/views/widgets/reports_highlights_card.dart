@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/reports_statistics.dart';
 import 'package:money_flow/features/reports/data/reports_statistics_helper.dart';
@@ -18,12 +19,13 @@ class ReportsHighlightsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return ReportsCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomText(
-            'Period Highlights',
+            l10n.reportsPeriodHighlights,
             color: context.palette.text,
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
@@ -31,26 +33,29 @@ class ReportsHighlightsCard extends StatelessWidget {
           _HighlightRow(
             icon: Icons.trending_up_rounded,
             color: AppColors.error,
-            label: 'Highest Spend Day',
+            label: l10n.reportsHighestSpendDay,
             value: statistics.peakDayLabel == null
-                ? 'No expenses'
-                : '${statistics.peakDayLabel} ($currency ${ReportsStatisticsHelper.formatAmount(statistics.peakDayAmount)})',
+                ? l10n.reportsNoExpenses
+                : '${statistics.peakDayLabel} (${context.formatCurrency(currency, ReportsStatisticsHelper.formatAmount(statistics.peakDayAmount))})',
           ),
           Divider(height: 22, color: context.palette.divider),
           _HighlightRow(
             icon: Icons.bolt_rounded,
             color: const Color(0xFFE5A93C),
-            label: 'Largest Expense',
+            label: l10n.reportsLargestExpense,
             value: statistics.largestExpenseTitle == null
-                ? 'No expenses'
-                : '${statistics.largestExpenseTitle} ($currency ${ReportsStatisticsHelper.formatAmount(statistics.largestExpenseAmount)})',
+                ? l10n.reportsNoExpenses
+                : '${context.localizedCategoryTitle(statistics.largestExpenseTitle!)} (${context.formatCurrency(currency, ReportsStatisticsHelper.formatAmount(statistics.largestExpenseAmount))})',
           ),
           Divider(height: 22, color: context.palette.divider),
           _HighlightRow(
             icon: Icons.verified_rounded,
             color: const Color(0xFF4E9F3D),
-            label: 'No-Spend Days',
-            value: '${statistics.noSpendDays} / ${statistics.totalDays} days',
+            label: l10n.reportsNoSpendDays,
+            value: l10n.reportsDaysRatio(
+              statistics.noSpendDays,
+              statistics.totalDays,
+            ),
           ),
         ],
       ),
@@ -91,7 +96,7 @@ class _HighlightRow extends StatelessWidget {
         const SizedBox(width: 8),
         Flexible(
           child: Text(
-            value,
+            context.localizeDigits(value),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.end,

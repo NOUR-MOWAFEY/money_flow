@@ -3,9 +3,18 @@ package com.money_flow.money_flow.widgets
 import android.content.Context
 import android.content.SharedPreferences
 import org.json.JSONArray
+import java.util.Locale
 
 object WidgetPrefsRepository {
     private const val KEY_CURRENCY = "currency"
+    private const val KEY_CURRENCY_LABEL = "currency_label"
+    private const val KEY_LOCALE_CODE = "locale_code"
+    private const val KEY_OPEN_APP_LABEL = "open_app_label"
+    private const val KEY_ADD_LABEL_TEMPLATE = "add_label_template"
+    private const val KEY_ADDED_TOAST_TEMPLATE = "added_toast_template"
+    private const val KEY_PIN_CATEGORIES_TOAST = "pin_categories_toast"
+    private const val KEY_SELECT_AMOUNT_TOAST = "select_amount_toast"
+    private const val KEY_RESET_SELECTION_DESC = "reset_selection_desc"
     private const val KEY_PRIMARY_COLOR = "primary_color"
     private const val KEY_SURFACE_COLOR = "surface_color"
     private const val KEY_SURFACE_ELEVATED_COLOR = "surface_elevated_color"
@@ -29,6 +38,24 @@ object WidgetPrefsRepository {
         val editor = prefs(context).edit()
 
         (data["currency"] as? String)?.let { editor.putString(KEY_CURRENCY, it) }
+        (data["currencyLabel"] as? String)?.let { editor.putString(KEY_CURRENCY_LABEL, it) }
+        (data["localeCode"] as? String)?.let { editor.putString(KEY_LOCALE_CODE, it) }
+        (data["openAppLabel"] as? String)?.let { editor.putString(KEY_OPEN_APP_LABEL, it) }
+        (data["addLabelTemplate"] as? String)?.let {
+            editor.putString(KEY_ADD_LABEL_TEMPLATE, it)
+        }
+        (data["addedToastTemplate"] as? String)?.let {
+            editor.putString(KEY_ADDED_TOAST_TEMPLATE, it)
+        }
+        (data["pinCategoriesToast"] as? String)?.let {
+            editor.putString(KEY_PIN_CATEGORIES_TOAST, it)
+        }
+        (data["selectAmountToast"] as? String)?.let {
+            editor.putString(KEY_SELECT_AMOUNT_TOAST, it)
+        }
+        (data["resetSelectionDesc"] as? String)?.let {
+            editor.putString(KEY_RESET_SELECTION_DESC, it)
+        }
         (data["primaryColor"] as? Number)?.toInt()?.let {
             editor.putInt(KEY_PRIMARY_COLOR, it)
         }
@@ -78,6 +105,70 @@ object WidgetPrefsRepository {
 
     fun getCurrency(context: Context): String =
         prefs(context).getString(KEY_CURRENCY, "EGP") ?: "EGP"
+
+    fun isArabic(context: Context): Boolean {
+        val saved = prefs(context).getString(KEY_LOCALE_CODE, null)
+        return if (!saved.isNullOrBlank()) {
+            saved == "ar"
+        } else {
+            Locale.getDefault().language == "ar"
+        }
+    }
+
+    fun getCurrencyLabel(context: Context): String {
+        val saved = prefs(context).getString(KEY_CURRENCY_LABEL, null)
+        if (!saved.isNullOrBlank()) return saved
+        val raw = getCurrency(context)
+        return if (isArabic(context) && raw.equals("EGP", ignoreCase = true)) {
+            "ج.م"
+        } else {
+            raw
+        }
+    }
+
+    fun getOpenAppLabel(context: Context): String {
+        val fallback = if (isArabic(context)) "فتح ماني فلو" else "Open Money Flow"
+        return prefs(context).getString(KEY_OPEN_APP_LABEL, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    fun getAddLabelTemplate(context: Context): String {
+        val fallback = if (isArabic(context)) "إضافة {category}" else "Add {category}"
+        return prefs(context).getString(KEY_ADD_LABEL_TEMPLATE, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    fun getAddedToastTemplate(context: Context): String {
+        val fallback = if (isArabic(context)) {
+            "تمت إضافة {category} {amount} ✓"
+        } else {
+            "Added {category} {amount} ✓"
+        }
+        return prefs(context).getString(KEY_ADDED_TOAST_TEMPLATE, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    fun getPinCategoriesToast(context: Context): String {
+        val fallback = if (isArabic(context)) {
+            "ثبّت الفئات من إعدادات ماني فلو أولاً."
+        } else {
+            "Pin categories in Money Flow Settings first."
+        }
+        return prefs(context).getString(KEY_PIN_CATEGORIES_TOAST, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    fun getSelectAmountToast(context: Context): String {
+        val fallback = if (isArabic(context)) "اختر مبلغاً أولاً." else "Select an amount first."
+        return prefs(context).getString(KEY_SELECT_AMOUNT_TOAST, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
+
+    fun getResetSelectionDesc(context: Context): String {
+        val fallback = if (isArabic(context)) "إعادة تعيين التحديد" else "Reset selection"
+        return prefs(context).getString(KEY_RESET_SELECTION_DESC, null)
+            ?.takeIf { it.isNotBlank() } ?: fallback
+    }
 
     fun getPrimaryColor(context: Context): Int =
         prefs(context).getInt(KEY_PRIMARY_COLOR, WidgetConstants.DEFAULT_PRIMARY_COLOR)

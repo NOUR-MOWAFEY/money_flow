@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/services/backup_service.dart';
 
@@ -48,7 +49,7 @@ class BackupCubit extends Cubit<BackupState> {
     if (state.selectedTypes.isEmpty) {
       emit(BackupExportFailure(
         selectedTypes: state.selectedTypes,
-        errorMessage: 'Please select at least one item to back up.',
+        errorMessage: currentAppLocalizations().dmSelectAtLeastOneBackup,
       ));
       return;
     }
@@ -81,7 +82,7 @@ class BackupCubit extends Cubit<BackupState> {
     if (state.selectedTypes.isEmpty) {
       emit(BackupExportFailure(
         selectedTypes: state.selectedTypes,
-        errorMessage: 'Please select at least one item to back up.',
+        errorMessage: currentAppLocalizations().dmSelectAtLeastOneBackup,
       ));
       return;
     }

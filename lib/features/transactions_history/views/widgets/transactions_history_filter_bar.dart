@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
@@ -33,6 +34,7 @@ class TransactionsHistoryFilterBar extends StatelessWidget {
 
         final cubit = context.read<TransactionsHistoryCubit>();
         final filter = state.filter;
+        final l10n = context.l10n;
 
         return SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -42,8 +44,8 @@ class TransactionsHistoryFilterBar extends StatelessWidget {
               _FilterChip(
                 icon: Icons.calendar_month_outlined,
                 label: filter.dateFilter == TransactionDateFilter.allTime
-                    ? 'Date'
-                    : filter.dateFilter.label,
+                    ? l10n.historyDate
+                    : filter.dateFilter.localizedLabel(l10n),
                 isActive: filter.dateFilter != TransactionDateFilter.allTime,
                 onTap: () => TransactionsHistoryDateSheet.show(
                   context,
@@ -58,7 +60,9 @@ class TransactionsHistoryFilterBar extends StatelessWidget {
               // Category Filter Button
               _FilterChip(
                 icon: Icons.category_outlined,
-                label: filter.categoryFilter ?? 'Category',
+                label: filter.categoryFilter != null
+                    ? context.localizedCategoryTitle(filter.categoryFilter!)
+                    : l10n.historyCategory,
                 isActive: filter.categoryFilter != null,
                 onTap: () => TransactionsHistoryCategorySheet.show(
                   context,
@@ -72,7 +76,7 @@ class TransactionsHistoryFilterBar extends StatelessWidget {
               // Sort Option Button
               _FilterChip(
                 icon: Icons.swap_vert_rounded,
-                label: filter.sortOption.label,
+                label: filter.sortOption.localizedLabel(l10n),
                 isActive: filter.sortOption != TransactionSortOption.dateDesc,
                 onTap: () => TransactionsHistorySortSheet.show(
                   context,

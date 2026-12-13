@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -16,8 +17,9 @@ class PinnedSelectedPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SettingsSection(
-      title: 'Selected Categories',
+      title: l10n.pinnedSelectedCategories,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -25,7 +27,7 @@ class PinnedSelectedPreview extends StatelessWidget {
             children: [
               ActiveCountBadge(
                 count: categories.length,
-                label: '/ 4 pinned',
+                label: l10n.pinnedSlashFourLabel,
                 icon: Icons.push_pin_rounded,
                 color: context.palette.primary,
               ),
@@ -37,10 +39,10 @@ class PinnedSelectedPreview extends StatelessWidget {
                         .read<PinnedCategoriesCubit>()
                         .clearPinnedCategories();
                   },
-                  child: const CustomText(
-                    'Clear all',
+                  child: CustomText(
+                    l10n.pinnedClearAll,
                     color: AppColors.error,
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
+                    style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
                   ),
                 ),
             ],
@@ -50,7 +52,7 @@ class PinnedSelectedPreview extends StatelessWidget {
 
           if (categories.isEmpty)
             CustomText(
-              'Tap any category below to pin it (up to 4).',
+              l10n.pinnedTapToPinHint,
               color: context.palette.textMuted,
               style: const TextStyle(fontSize: 12),
             )
@@ -97,7 +99,7 @@ class _PinnedChip extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             CustomText(
-              category.title,
+              context.localizedCategoryTitle(category.title),
               style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
             const SizedBox(width: 6),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class SettleEnvironmentRemainderCheckbox extends StatelessWidget {
@@ -43,7 +44,10 @@ class SettleEnvironmentRemainderCheckbox extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      'Return remaining $currency ${remaining.toStringAsFixed(2)} to Main Balance',
+                      context.l10n.envReturnRemainingTitle(
+                        currency,
+                        remaining.toStringAsFixed(2),
+                      ),
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -52,7 +56,7 @@ class SettleEnvironmentRemainderCheckbox extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     CustomText(
-                      'Records an Income transaction so funds return to your balance',
+                      context.l10n.envReturnRemainingSubtitle,
                       style: TextStyle(
                         fontSize: 11,
                         color: context.palette.textMuted,

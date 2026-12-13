@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ProfileImagePickerSheet extends StatelessWidget {
@@ -56,14 +57,14 @@ class ProfileImagePickerSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const CustomText(
-              'Profile Photo',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            CustomText(
+              context.l10n.profilePhotoSheetTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             _ProfileImageOptionTile(
               icon: Icons.photo_camera_rounded,
-              title: 'Take Photo',
+              title: context.l10n.profileTakePhoto,
               onTap: () {
                 Navigator.pop(context);
                 onPickImage(ImageSource.camera);
@@ -71,7 +72,7 @@ class ProfileImagePickerSheet extends StatelessWidget {
             ),
             _ProfileImageOptionTile(
               icon: Icons.photo_library_rounded,
-              title: 'Choose from Gallery',
+              title: context.l10n.profileChooseGallery,
               onTap: () {
                 Navigator.pop(context);
                 onPickImage(ImageSource.gallery);
@@ -81,7 +82,7 @@ class ProfileImagePickerSheet extends StatelessWidget {
               Divider(color: context.palette.divider),
               _ProfileImageOptionTile(
                 icon: Icons.delete_outline_rounded,
-                title: 'Remove Photo',
+                title: context.l10n.profileRemovePhoto,
                 iconColor: AppColors.error,
                 avatarColor: AppColors.error.withAlpha(40),
                 textColor: AppColors.error,

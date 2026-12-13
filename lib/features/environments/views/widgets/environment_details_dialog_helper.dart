@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_confirmation_dialog.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
@@ -12,6 +13,7 @@ import 'package:money_flow/features/environments/views/widgets/top_up_bottom_she
 abstract class EnvironmentDetailsDialogHelper {
   static void showTopUp(BuildContext context) {
     final cubit = context.read<EnvironmentDetailsCubit>();
+    final l10n = context.l10n;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -19,7 +21,7 @@ abstract class EnvironmentDetailsDialogHelper {
       builder: (_) => TopUpBottomSheet(
         onTopUp: (amount, deductFromMain) {
           cubit.topUp(amount: amount, deductFromMainBalance: deductFromMain);
-          ShowToastification.success(context, 'Funds added to environment');
+          ShowToastification.success(context, l10n.envFundsAddedToast);
         },
       ),
     );
@@ -27,6 +29,7 @@ abstract class EnvironmentDetailsDialogHelper {
 
   static void showSettle(BuildContext context, EnvironmentModel environment) {
     final envsCubit = context.read<EnvironmentsCubit>();
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (_) => DialogOpenAnimation(
@@ -39,7 +42,7 @@ abstract class EnvironmentDetailsDialogHelper {
             );
             ShowToastification.success(
               context,
-              'Environment "${environment.name}" completed',
+              l10n.envCompletedToast(environment.name),
             );
             Navigator.of(context).pop();
           },
@@ -50,16 +53,16 @@ abstract class EnvironmentDetailsDialogHelper {
 
   static void showDelete(BuildContext context, EnvironmentModel environment) {
     final envsCubit = context.read<EnvironmentsCubit>();
+    final l10n = context.l10n;
     ShowConfirmationDialog.show(
       context,
-      title: 'Delete Environment',
-      description:
-          'Are you sure you want to delete "${environment.name}"? This action is permanent and cannot be undone. Any related transactions in the main balance will be unlocked and can be managed or deleted directly.',
-      confirmTitle: 'Delete',
-      cancelTitle: 'Cancel',
+      title: l10n.envDeleteEnvironment,
+      description: l10n.envDeleteConfirmDesc(environment.name),
+      confirmTitle: l10n.commonDelete,
+      cancelTitle: l10n.commonCancel,
       onConfirm: () {
         envsCubit.deleteEnvironment(environment);
-        ShowToastification.success(context, 'Environment deleted');
+        ShowToastification.success(context, l10n.envDeletedToast);
         Navigator.of(context).pop();
       },
     );

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_data_model.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -9,20 +10,20 @@ class EditTransactionView extends StatelessWidget {
     super.key,
     required this.transactionModel,
     this.showTypeToggle = true,
-    this.title = 'Edit Transaction',
+    this.title,
     this.onSave,
   });
 
   final TransactionModel transactionModel;
   final bool showTypeToggle;
-  final String title;
+  final String? title;
   final Future<void> Function(TransactionDataModel dataModel)? onSave;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: CustomAppBar(title: title),
+      appBar: CustomAppBar(title: title ?? context.l10n.txEditTitle),
       body: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: EditTransactionViewBody(

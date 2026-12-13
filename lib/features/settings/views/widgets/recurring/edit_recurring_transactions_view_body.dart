@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
 import 'package:money_flow/features/settings/view_model/edit_recurring_transaction_cubit/edit_recurring_transaction_cubit.dart';
@@ -18,7 +19,7 @@ class EditRecurringTransactionsViewBody extends StatelessWidget {
         if (state is EditRecurringTransactionSuccess) {
           ShowToastification.success(
             context,
-            'Recurring transaction updated successfully',
+            context.l10n.recurringUpdatedToast,
           );
           Navigator.pop(context);
         } else if (state is EditRecurringTransactionFailure) {

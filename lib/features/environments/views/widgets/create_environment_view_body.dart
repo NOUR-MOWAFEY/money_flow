@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
@@ -18,16 +19,19 @@ class CreateEnvironmentViewBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
 
+    final l10n = context.l10n;
     return BlocConsumer<CreateEnvironmentCubit, CreateEnvironmentState>(
       listener: (context, state) {
         if (state is CreateEnvironmentSuccess) {
           ShowToastification.success(
             context,
             state.isEditing
-                ? 'Environment "${state.environmentName}" updated successfully'
-                : 'Environment "${state.environmentName}" created successfully',
+                ? l10n.envUpdatedToast(state.environmentName)
+                : l10n.envCreatedToast(state.environmentName),
           );
           Navigator.of(context).pop();
         } else if (state is CreateEnvironmentFailure) {
@@ -66,11 +70,11 @@ class CreateEnvironmentViewBody extends StatelessWidget {
                           ? const Color(0xFF26A69A)
                           : const Color(0xFFFFB74D),
                       title: cubit.deductFromMain
-                          ? 'Deducted from Main Balance'
-                          : 'Not Deducted from Main Balance',
+                          ? l10n.envDeductedTitle
+                          : l10n.envNotDeductedTitle,
                       description: cubit.deductFromMain
-                          ? 'The initial funds for this environment were deducted from your main ledger balance.'
-                          : 'This environment was created without deducting initial funds from your main balance.',
+                          ? l10n.envDeductedNoticeDesc
+                          : l10n.envNotDeductedNoticeDesc,
                     )
                   else
                     CreateEnvironmentDeductSwitch(
@@ -87,8 +91,8 @@ class CreateEnvironmentViewBody extends StatelessWidget {
                   const SizedBox(height: 36),
                   CreateEnvironmentButton(
                     title: cubit.isEditing
-                        ? 'Save Changes'
-                        : 'Create Environment',
+                        ? l10n.profileSaveChanges
+                        : l10n.homeCreateEnvironment,
                     color: cubit.selectedColor,
                     onTap: cubit.saveEnvironment,
                   ),

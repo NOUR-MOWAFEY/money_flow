@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
@@ -36,9 +37,9 @@ Future<void> showLinkedTransactionDialog(
               ),
             ),
             const SizedBox(height: 16),
-            const CustomText(
-              'Environment Transaction',
-              style: TextStyle(
+            CustomText(
+              ctx.l10n.txEnvTransactionTitle,
+              style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 18,
               ),
@@ -46,7 +47,9 @@ Future<void> showLinkedTransactionDialog(
             ),
             const SizedBox(height: 10),
             CustomText(
-              'This transaction is linked to an environment ("${transaction.title}").\n\nTo preserve budget and balance consistency, it cannot be modified or deleted directly from transactions. You can manage, top up, or settle it in the Environments section.',
+              ctx.l10n.txEnvTransactionBody(
+                ctx.localizedCategoryTitle(transaction.title),
+              ),
               style: TextStyle(
                 fontSize: 13,
                 color: palette.textSecondary,
@@ -56,7 +59,7 @@ Future<void> showLinkedTransactionDialog(
             ),
             const SizedBox(height: 22),
             CustomButton(
-              title: 'Understood',
+              title: ctx.l10n.txUnderstood,
               onTap: () => Navigator.of(ctx).pop(),
             ),
           ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/views/widgets/history/transaction_sheet_tile.dart';
@@ -81,7 +82,7 @@ class BudgetHistoryTransactionsSheet extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: 28),
                   child: Center(
                     child: CustomText(
-                      'No expenses recorded for this category in this period.',
+                      context.l10n.budgetHistoryNoExpenses,
                       color: palette.textMuted,
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 13),

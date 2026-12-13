@@ -3,7 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
-import 'package:money_flow/core/utils/string_utils.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/categories/views/edit_category_view.dart';
@@ -40,7 +40,12 @@ class CategoryListViewItem extends StatelessWidget {
             const Spacer(),
 
             // check icon
-            const FaIcon(FontAwesomeIcons.chevronRight, size: 16),
+            FaIcon(
+              Directionality.of(context) == TextDirection.rtl
+                  ? FontAwesomeIcons.chevronLeft
+                  : FontAwesomeIcons.chevronRight,
+              size: 16,
+            ),
 
             const SizedBox(width: 12),
           ],
@@ -100,7 +105,7 @@ class _CategoryTitles extends StatelessWidget {
       children: [
         // name
         CustomText(
-          category.title,
+          context.localizedCategoryTitle(category.title),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
 
@@ -108,7 +113,9 @@ class _CategoryTitles extends StatelessWidget {
 
         // type
         CustomText(
-          StringUtils.capitalizeFirstLetter(category.categoryType.name),
+          category.categoryType == CategoryType.expenses
+              ? context.l10n.txExpenses
+              : context.l10n.txIncome,
         ),
       ],
     );

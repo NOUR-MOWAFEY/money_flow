@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class RestoreFilePickerCard extends StatelessWidget {
@@ -61,7 +62,9 @@ class RestoreFilePickerCard extends StatelessWidget {
               ),
               const SizedBox(height: 18),
               CustomText(
-                isLoading ? 'Reading backup file...' : 'Select Backup File',
+                isLoading
+                    ? context.l10n.dmReadingFile
+                    : context.l10n.dmSelectBackupFile,
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -69,7 +72,7 @@ class RestoreFilePickerCard extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               CustomText(
-                'Tap to browse your device for a Money Flow JSON backup file (.json)',
+                context.l10n.dmSelectBackupFileDesc,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
@@ -96,8 +99,8 @@ class RestoreFilePickerCard extends StatelessWidget {
                       color: palette.primary,
                     ),
                     const SizedBox(width: 8),
-                    const CustomText(
-                      'Browse Files',
+                    CustomText(
+                      context.l10n.dmBrowseFiles,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,

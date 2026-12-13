@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/data/models/theme_color_option.dart';
+import 'package:money_flow/features/themes/data/theme_presets.dart';
 
 class ThemeColorSwatch extends StatelessWidget {
   const ThemeColorSwatch({
@@ -58,7 +60,7 @@ class ThemeColorSwatch extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   CustomText(
-                    option.name,
+                    ThemePresets.localizedPresetName(option, context.l10n),
                     maxLines: 1,
                     style: const TextStyle(
                       fontSize: 13,
@@ -67,7 +69,7 @@ class ThemeColorSwatch extends StatelessWidget {
                   ),
                   if (option.isDefault)
                     CustomText(
-                      'Default',
+                      context.l10n.themeDefaultWord,
                       color: palette.textMuted,
                       style: const TextStyle(fontSize: 11),
                     ),

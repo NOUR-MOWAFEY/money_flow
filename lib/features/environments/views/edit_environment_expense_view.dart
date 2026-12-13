@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -18,7 +19,7 @@ class EditEnvironmentExpenseView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      appBar: const CustomAppBar(title: 'Edit Expense'),
+      appBar: CustomAppBar(title: context.l10n.envEditExpenseTitle),
       body: GestureDetector(
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: EditEnvironmentExpenseViewBody(

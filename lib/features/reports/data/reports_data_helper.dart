@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/reports/data/models/income_expense_bar_data.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 import 'package:money_flow/features/reports/data/models/report_period.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 class ReportsDataHelper {
-  static final DateFormat _dayFormat = DateFormat('EEE');
-  static final DateFormat _weekFormat = DateFormat('d/M');
-  static final DateFormat _monthFormat = DateFormat('MMM');
+  static String? get _locale => currentIntlLocale();
 
   static const _fallbackColors = [
     Color(0xFF4E9F3D),
@@ -79,10 +78,11 @@ class ReportsDataHelper {
             incomes[bucket] += tx.amount;
           }
         }
+        final dayFormat = DateFormat('EEE', _locale);
         return List.generate(
           7,
           (index) => IncomeExpenseBarData(
-            label: _dayFormat.format(days[index]),
+            label: dayFormat.format(days[index]),
             income: incomes[index],
             expense: expenses[index],
           ),
@@ -114,10 +114,11 @@ class ReportsDataHelper {
             }
           }
         }
+        final weekFormat = DateFormat('d/M', _locale);
         return List.generate(
           6,
           (index) => IncomeExpenseBarData(
-            label: _weekFormat.format(weekStarts[index]),
+            label: weekFormat.format(weekStarts[index]),
             income: incomes[index],
             expense: expenses[index],
           ),
@@ -142,10 +143,11 @@ class ReportsDataHelper {
             incomes[bucket] += tx.amount;
           }
         }
+        final monthFormat = DateFormat('MMM', _locale);
         return List.generate(
           6,
           (index) => IncomeExpenseBarData(
-            label: _monthFormat.format(months[index]),
+            label: monthFormat.format(months[index]),
             income: incomes[index],
             expense: expenses[index],
           ),

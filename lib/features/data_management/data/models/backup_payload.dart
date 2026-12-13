@@ -4,6 +4,7 @@ import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_expense_model.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
@@ -43,6 +44,7 @@ class BackupDataPayload {
   final int? themePrimaryColorValue;
   final HomeWidgetSettings? homeWidgetSettings;
   final ReminderSettings? reminderSettings;
+  final AppLanguage? appLanguage;
   final String? profileImageBase64;
   final String? profileImageExtension;
   final String? fileName;
@@ -67,6 +69,7 @@ class BackupDataPayload {
     this.themePrimaryColorValue,
     this.homeWidgetSettings,
     this.reminderSettings,
+    this.appLanguage,
     this.profileImageBase64,
     this.profileImageExtension,
     this.fileName,

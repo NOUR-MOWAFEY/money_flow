@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/security/views/widgets/lock_action_button.dart';
 import 'package:money_flow/features/security/views/widgets/lock_key_button.dart';
 
@@ -34,7 +35,7 @@ class LockKeypadBottomRow extends StatelessWidget {
             onTap: onBiometric,
           )
         else
-          LockActionButton(label: 'Clear', onTap: onClear),
+          LockActionButton(label: context.l10n.secClear, onTap: onClear),
         LockKeyButton(digit: '0', onTap: onZeroTap),
         LockActionButton(icon: Icons.backspace_outlined, onTap: onBackspace),
       ],

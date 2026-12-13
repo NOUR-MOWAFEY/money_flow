@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:money_flow/core/utils/string_utils.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_dropdown.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
@@ -16,24 +16,24 @@ class RecurringRepeatField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText(
-          'Repeat: ',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        CustomText(
+          l10n.recurringRepeatLabel,
+          style: const TextStyle(fontWeight: FontWeight.w600),
         ),
 
         const SizedBox(height: 12),
 
         CustomDropdown<RecurrenceFrequency>(
           value: selectedFrequency,
-          hintText: StringUtils.capitalizeFirstLetter(
-            selectedFrequency?.name ?? 'Repeat',
-          ),
+          hintText:
+              selectedFrequency?.localizedLabel(l10n) ??
+              l10n.recurringRepeatHint,
           items: RecurrenceFrequency.values,
-          itemLabelBuilder: (item) =>
-              StringUtils.capitalizeFirstLetter(item.name),
+          itemLabelBuilder: (item) => item.localizedLabel(l10n),
           onChanged: onChanged,
         ),
       ],

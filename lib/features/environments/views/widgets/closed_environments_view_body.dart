@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_cubit.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_state.dart';
@@ -40,7 +41,7 @@ class ClosedEnvironmentsViewBody extends StatelessWidget {
 
         return Center(
           child: Text(
-            'Failed to load closed environments',
+            context.l10n.envClosedLoadError,
             style: TextStyle(color: context.palette.textSecondary),
           ),
         );

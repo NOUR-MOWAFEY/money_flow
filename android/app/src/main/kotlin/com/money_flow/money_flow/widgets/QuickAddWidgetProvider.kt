@@ -73,7 +73,7 @@ class QuickAddWidgetProvider : AppWidgetProvider() {
         if (categories.isEmpty()) {
             Toast.makeText(
                 context,
-                "Pin categories in Money Flow Settings first.",
+                WidgetPrefsRepository.getPinCategoriesToast(context),
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -85,7 +85,7 @@ class QuickAddWidgetProvider : AppWidgetProvider() {
         if (amount <= 0.0) {
             Toast.makeText(
                 context,
-                "Select an amount first.",
+                WidgetPrefsRepository.getSelectAmountToast(context),
                 Toast.LENGTH_SHORT
             ).show()
             return

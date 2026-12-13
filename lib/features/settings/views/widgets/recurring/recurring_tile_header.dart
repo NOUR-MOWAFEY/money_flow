@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
-import 'package:money_flow/core/utils/string_utils.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
@@ -21,11 +21,10 @@ class RecurringTileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final amountPrefix = isExpense ? '-' : '+';
     final amountColor = isExpense ? Colors.red : Colors.green;
-    final frequencyLabel = StringUtils.capitalizeFirstLetter(
-      recurringTransaction.frequency.name,
-    );
+    final frequencyLabel = recurringTransaction.frequency.localizedLabel(l10n);
 
     return Row(
       children: [
@@ -48,7 +47,7 @@ class RecurringTileHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(
-                category.title,
+                context.localizedCategoryTitle(category.title),
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
@@ -81,7 +80,13 @@ class RecurringTileHeader extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         CustomText(
-          '$amountPrefix $currency ${recurringTransaction.amount.toStringAsFixed(0)}',
+          context.usesArabicDigits
+              ? context.formatCurrency(
+                  currency,
+                  recurringTransaction.amount.toStringAsFixed(0),
+                  sign: amountPrefix,
+                )
+              : '$amountPrefix $currency ${recurringTransaction.amount.toStringAsFixed(0)}',
           color: amountColor,
           style: TextStyle(
             fontWeight: FontWeight.bold,

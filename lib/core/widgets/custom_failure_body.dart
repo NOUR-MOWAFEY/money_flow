@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -13,7 +14,7 @@ class CustomFailureBody extends StatelessWidget {
     this.iconColor = Colors.redAccent,
     this.iconSize = 48,
     this.onRetry,
-    this.retryTitle = 'Retry',
+    this.retryTitle,
   });
 
   final String message;
@@ -24,7 +25,7 @@ class CustomFailureBody extends StatelessWidget {
   final Color iconColor;
   final double iconSize;
   final VoidCallback? onRetry;
-  final String retryTitle;
+  final String? retryTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,7 @@ class CustomFailureBody extends StatelessWidget {
               if (onRetry != null) ...[
                 const SizedBox(height: 20),
                 CustomButton(
-                  title: retryTitle,
+                  title: retryTitle ?? context.l10n.commonRetry,
                   width: 140,
                   onTap: onRetry,
                 ),

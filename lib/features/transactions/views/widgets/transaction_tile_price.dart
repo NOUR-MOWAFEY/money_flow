@@ -12,7 +12,7 @@ class TransactionTilePrice extends StatelessWidget {
     final sign = transactionModel.isExpense ? '-' : '+';
 
     return Padding(
-      padding: const EdgeInsets.only(right: 8),
+      padding: const EdgeInsetsDirectional.only(end: 8),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/stat_metric_item.dart';
 import 'package:money_flow/features/budget/data/models/budget_history_summary.dart';
@@ -22,9 +23,10 @@ class BudgetHistorySummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final unit = periodType == BudgetPeriod.monthly ? 'month' : 'week';
-    final countText =
-        '${summary.totalPeriods} ${summary.totalPeriods == 1 ? unit : '${unit}s'} tracked';
+    final l10n = context.l10n;
+    final countText = periodType == BudgetPeriod.monthly
+        ? l10n.budgetHistoryMonthsTracked(summary.totalPeriods)
+        : l10n.budgetHistoryWeeksTracked(summary.totalPeriods);
     final isNetPositive = summary.totalNetSaved >= 0;
     final netColor =
         isNetPositive ? const Color(0xFF4E9F3D) : AppColors.error;
@@ -62,8 +64,11 @@ class BudgetHistorySummaryCard extends StatelessWidget {
             children: [
               Expanded(
                 child: StatMetricItem(
-                  label: 'Avg. Spent (${summary.averagePercentage}%)',
-                  value: '$currency ${summary.averageSpent.toStringAsFixed(0)}',
+                  label: l10n.budgetHistoryAvgSpent(summary.averagePercentage),
+                  value: context.formatCurrency(
+                    currency,
+                    summary.averageSpent.toStringAsFixed(0),
+                  ),
                   color: palette.loadingIndicator,
                   icon: Icons.bar_chart_rounded,
                   padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -72,9 +77,14 @@ class BudgetHistorySummaryCard extends StatelessWidget {
               Container(width: 1, height: 36, color: palette.divider),
               Expanded(
                 child: StatMetricItem(
-                  label: isNetPositive ? 'Net Under Limit' : 'Net Over Limit',
-                  value:
-                      '${isNetPositive ? '+' : '-'}$currency ${summary.totalNetSaved.abs().toStringAsFixed(0)}',
+                  label: isNetPositive
+                      ? l10n.budgetHistoryNetUnderLimit
+                      : l10n.budgetHistoryNetOverLimit,
+                  value: context.formatCurrency(
+                    currency,
+                    summary.totalNetSaved.abs().toStringAsFixed(0),
+                    sign: isNetPositive ? '+' : '-',
+                  ),
                   color: netColor,
                   icon: isNetPositive
                       ? Icons.savings_outlined

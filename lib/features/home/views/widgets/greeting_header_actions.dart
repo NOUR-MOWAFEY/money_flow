@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/environments/views/environments_view.dart';
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
 import 'package:money_flow/features/home/views/widgets/greeting_header_action_button.dart';
@@ -25,7 +26,9 @@ class GreetingHeaderActions extends StatelessWidget {
               icon: isHidden
                   ? Icons.visibility_off_outlined
                   : Icons.visibility_outlined,
-              tooltip: isHidden ? 'Show balance' : 'Hide balance',
+              tooltip: isHidden
+                  ? context.l10n.homeShowBalance
+                  : context.l10n.homeHideBalance,
               isActive: isHidden,
               onTap: () => context.read<BalanceVisibilityCubit>().toggle(),
             );
@@ -34,7 +37,7 @@ class GreetingHeaderActions extends StatelessWidget {
         const SizedBox(width: 8),
         GreetingHeaderActionButton(
           icon: Icons.layers_outlined,
-          tooltip: 'Environments',
+          tooltip: context.l10n.homeEnvironments,
           onTap: () => _openEnvironments(context),
         ),
       ],

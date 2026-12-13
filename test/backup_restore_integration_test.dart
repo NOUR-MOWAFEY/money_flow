@@ -17,6 +17,7 @@ import 'package:money_flow/features/environments/data/models/environment_model.d
 import 'package:money_flow/features/home/view_models/balance_visibility_cubit/balance_visibility_cubit.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
 import 'package:money_flow/features/security/data/services/pin_service.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
@@ -404,6 +405,7 @@ void main() {
         );
         await userStorage.setThemeStyle(AppThemeStyle.pureDark);
         await userStorage.setThemePrimaryColorValue(0xFF10B981);
+        await userStorage.setAppLanguage(AppLanguage.arabic);
         await userStorage.saveHomeWidgetSettings(
           const HomeWidgetSettings(
             quickAmounts: [15, 30, 60, 120],
@@ -430,6 +432,7 @@ void main() {
         await resetService.resetData({BackupType.userProfile});
         expect(userStorage.themeStyle, AppThemeStyle.dark);
         expect(userStorage.themePrimaryColorValue, isNull);
+        expect(userStorage.appLanguage, AppLanguage.system);
         expect(
           userStorage.getHomeWidgetSettings().normalizedAmounts,
           HomeWidgetSettings.defaultQuickAmounts,
@@ -449,6 +452,7 @@ void main() {
         final payload = restoreService.parseBackupJson(jsonStr);
         expect(payload.themeStyle, AppThemeStyle.pureDark);
         expect(payload.themePrimaryColorValue, 0xFF10B981);
+        expect(payload.appLanguage, AppLanguage.arabic);
         expect(payload.homeWidgetSettings?.normalizedAmounts, [15, 30, 60, 120]);
         expect(
           payload.homeWidgetSettings?.amountMode,
@@ -474,6 +478,7 @@ void main() {
 
         expect(userStorage.themeStyle, AppThemeStyle.pureDark);
         expect(userStorage.themePrimaryColorValue, 0xFF10B981);
+        expect(userStorage.appLanguage, AppLanguage.arabic);
         expect(themeCubit.state.style, AppThemeStyle.pureDark);
         expect(
           themeCubit.state.primaryColor,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
@@ -30,11 +31,11 @@ class _EditBudgetViewState extends State<EditBudgetView> {
           create: (context) => EditBudgetCubit(widget.budget, HiveService()),
           child: Scaffold(
             appBar: CustomAppBar(
-              title: 'Edit Budget',
+              title: context.l10n.budgetEditTitle,
               actions: [
                 IconButton(
                   icon: const Icon(Icons.history_rounded),
-                  tooltip: 'Budget History',
+                  tooltip: context.l10n.budgetHistoryTitle,
                   onPressed: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(

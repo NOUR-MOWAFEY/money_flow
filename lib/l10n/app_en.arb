@@ -1,0 +1,1179 @@
+{
+  "@@locale": "en",
+  "appTitle": "Money Flow",
+  "navHome": "Home",
+  "navCharts": "Charts",
+  "navBudget": "Budget",
+  "navHistory": "History",
+  "navSettings": "Settings",
+  "settingsTitle": "Settings",
+  "settingsUserDefault": "User",
+  "settingsTapToEditProfile": "Tap to edit profile",
+  "settingsPreferences": "Preferences",
+  "settingsPersonalization": "Personalization",
+  "settingsSecurityAndData": "Security & Data",
+  "settingsLanguage": "Language",
+  "languageSystem": "System Default",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+  "languageSubtitleSystem": "Follows your device language",
+  "languageSubtitleEnglish": "Use English interface",
+  "languageSubtitleArabic": "استخدام الواجهة العربية",
+  "settingsThemes": "Themes",
+  "settingsQuickCategories": "Quick Categories",
+  "settingsQuickCategoriesMostUsedEmpty": "Most used (no transactions yet)",
+  "settingsQuickCategoriesMostUsedActive": "Most used (top {count} active)",
+  "@settingsQuickCategoriesMostUsedActive": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsQuickCategoriesEmpty": "Choose up to 4 categories or use most used",
+  "settingsQuickCategoriesPinned": "{count}/4 pinned: {names}",
+  "@settingsQuickCategoriesPinned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsQuickAddWidget": "Quick Add Widget",
+  "settingsQuickAddWidgetSubtitle": "Amounts: {amounts} {currency}",
+  "@settingsQuickAddWidgetSubtitle": {
+    "placeholders": {
+      "amounts": {
+        "type": "String"
+      },
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDefaultCurrency": "Default Currency",
+  "settingsManageCategories": "Manage Categories",
+  "settingsManageCategoriesSubtitle": "Organize your categories",
+  "settingsRecurringTransactions": "Recurring Transactions",
+  "settingsRecurringTransactionsSubtitle": "View and edit repeating items",
+  "settingsAutoShowKeyboard": "Auto Show Keyboard",
+  "settingsAutoShowKeyboardOn": "Focus amount in Add Transaction",
+  "settingsAutoShowKeyboardOff": "Tap amount field manually",
+  "settingsDailyReminders": "Daily Reminders",
+  "settingsFingerprintPin": "Fingerprint / PIN",
+  "settingsFingerprintPinSubtitle": "App lock, biometric and PIN settings",
+  "settingsBackupData": "Backup Data",
+  "settingsBackupDataSubtitle": "Export JSON backup of your data",
+  "settingsRestoreData": "Restore Data",
+  "settingsRestoreDataSubtitle": "Restore from a JSON backup file",
+  "settingsResetData": "Reset Data",
+  "settingsResetDataSubtitle": "Permanently delete all data",
+  "reminderSummaryOff": "Off",
+  "reminderModeAuto": "Auto",
+  "reminderModeManual": "Manual",
+  "reminderSummaryActive": "{mode} · {count} {count, plural, =1{reminder} other{reminders}} daily",
+  "@reminderSummaryActive": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "themeStyleLight": "Light",
+  "themeStyleLightSubtitle": "Crisp bright surfaces",
+  "themeStyleDark": "Dark",
+  "themeStyleDarkSubtitle": "Balanced dark surfaces",
+  "themeStylePureDark": "Pure Dark",
+  "themeStylePureDarkSubtitle": "True black for OLED",
+  "themeStyleTinted": "Tinted",
+  "themeStyleTintedSubtitle": "Accent-infused dark",
+  "themeAppearance": "Appearance",
+  "themePrimaryColor": "Primary Color",
+  "themePreview": "Preview",
+  "themePrimaryButton": "Primary Button",
+  "themeDefaultTag": "• Default",
+  "themeDefaultWord": "Default",
+  "themeCustomColor": "Custom Color",
+  "themeCustomColorActive": "Custom color active",
+  "themeCustomColorPick": "Pick any primary color from the wheel",
+  "themePickCustomColor": "Pick Custom Color",
+  "themeDarkenedContrast": "Darkened for button contrast",
+  "themeApply": "Apply",
+  "themeResetToDefault": "Reset to Default",
+  "themeColorOceanBlue": "Ocean Blue",
+  "themeColorRoyalIndigo": "Royal Indigo",
+  "themeColorViolet": "Violet",
+  "themeColorFuchsia": "Fuchsia",
+  "themeColorRose": "Rose",
+  "themeColorCrimson": "Crimson",
+  "themeColorSunsetOrange": "Sunset Orange",
+  "themeColorAmber": "Amber",
+  "themeColorEmerald": "Emerald",
+  "themeColorTeal": "Teal",
+  "themeColorCustom": "Custom",
+  "themeColorWithDefault": "{name} (Default)",
+  "@themeColorWithDefault": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeHello": "Hello,",
+  "homeShowBalance": "Show balance",
+  "homeHideBalance": "Hide balance",
+  "homeEnvironments": "Environments",
+  "homeManage": "Manage",
+  "homeNoActiveEnvironments": "No Active Environments",
+  "homeNoActiveEnvironmentsSubtitle": "Set aside and isolate money for trips, events, or specific budgets.",
+  "homeCreateEnvironment": "Create Environment",
+  "homeClosedEnvironments": "Closed Environments ({count})",
+  "@homeClosedEnvironments": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeCurrentBalance": "Current Balance",
+  "homeViewTotalBalanceTooltip": "View total balance details",
+  "homeLoadingBalance": "Loading...",
+  "homeFailedLoadBalance": "Failed to load balance",
+  "homeLatestTransactions": "Latest transactions",
+  "homeSeeAll": "See all",
+  "envDeductedFromMain": "Deducted from Main",
+  "envNotDeductedFromMain": "Not deducted from Main",
+  "envClosed": "Closed",
+  "envOfAmount": "of {amount}",
+  "@envOfAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "historyTitle": "Transactions History",
+  "historySubtitle": "Search, filter, and review all your transactions",
+  "historySearchHint": "Search by title or amount...",
+  "historyScrollToTop": "Scroll to top",
+  "historyAll": "All",
+  "historyExpenses": "Expenses",
+  "historyIncome": "Income",
+  "historyDate": "Date",
+  "historyCategory": "Category",
+  "historyAllTime": "All Time",
+  "historyThisWeek": "This Week",
+  "historyThisMonth": "This Month",
+  "historyCustomRange": "Custom Range",
+  "historyNewestFirst": "Newest First",
+  "historyOldestFirst": "Oldest First",
+  "historyHighestAmount": "Highest Amount",
+  "historyLowestAmount": "Lowest Amount",
+  "historySelectDateRange": "Select Date Range",
+  "historyFilterByCategory": "Filter by Category",
+  "historyAllCategories": "All Categories",
+  "historySortTransactions": "Sort Transactions",
+  "historyResetAll": "Reset All",
+  "historyTransactionsFound": "{count} {count, plural, =1{transaction} other{transactions}} found",
+  "@historyTransactionsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyNet": "Net: ",
+  "historyNoMatching": "No matching transactions",
+  "historyNoMatchingSubtitle": "Try changing your filters or search keywords",
+  "historyNoTransactions": "No transactions yet",
+  "historyNoTransactionsSubtitle": "Add your first transaction to see your history here",
+  "historyResetFilters": "Reset Filters",
+  "txAddTitle": "Add Transaction",
+  "txEditTitle": "Edit Transaction",
+  "txAddButton": "Add",
+  "txEditButton": "Edit",
+  "txSaveButton": "Save",
+  "selectCategoryTitle": "Select Category",
+  "txExpenses": "Expenses",
+  "txIncome": "Income",
+  "budgetTitle": "Budget",
+  "budgetSubtitle": "Set spending limits and track your progress",
+  "budgetHistoryTooltip": "Budget History",
+  "budgetEmptyMessage": "No budgets yet.\nTap + to add your first limit.",
+  "budgetPeriodWeekly": "Weekly",
+  "budgetPeriodMonthly": "Monthly",
+  "reportsTitle": "Reports",
+  "reportsPeriodDaily": "Daily",
+  "reportsPeriodWeekly": "Weekly",
+  "reportsPeriodMonthly": "Monthly",
+  "reportsAvgDailySpend": "Avg Daily Spend",
+  "reportsOverDays": "Over {days} days",
+  "@reportsOverDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsVsPrev": "{arrow} {percent}% vs prev",
+  "@reportsVsPrev": {
+    "placeholders": {
+      "arrow": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsNetCashFlow": "Net Cash Flow",
+  "reportsNoIncomeLogged": "No income logged",
+  "reportsSavingsPercent": "Savings: {percent}%",
+  "@reportsSavingsPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsTopCategory": "Top Category",
+  "reportsNone": "None",
+  "reportsNoExpensesYet": "No expenses yet",
+  "reportsAvgExpense": "Avg Expense",
+  "reportsTransactionsCount": "{count} transactions",
+  "@reportsTransactionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsPeriodHighlights": "Period Highlights",
+  "reportsHighestSpendDay": "Highest Spend Day",
+  "reportsLargestExpense": "Largest Expense",
+  "reportsNoSpendDays": "No-Spend Days",
+  "reportsNoExpenses": "No expenses",
+  "reportsDaysRatio": "{noSpend} / {total} days",
+  "@reportsDaysRatio": {
+    "placeholders": {
+      "noSpend": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsCategoryNets": "Category Nets",
+  "reportsSeeAllCount": "See all ({count})",
+  "@reportsSeeAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportsNoCategoryActivity": "No category activity for this period",
+  "reportsIncomeAndExpenses": "Income & Expenses",
+  "reportsSpendingBreakdown": "Spending Breakdown",
+  "reportsNoExpensesPeriod": "No expenses for this period",
+  "reportsNetIncome": "Net Income",
+  "reportsNetExpense": "Net Expense",
+  "reportsTransactionCount": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@reportsTransactionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonDelete": "Delete",
+  "commonReset": "Reset",
+  "commonConfirm": "Confirm",
+  "commonYes": "Yes",
+  "commonNo": "No",
+  "commonToday": "Today",
+  "commonYesterday": "Yesterday",
+  "commonAreYouSure": "Are you sure ?",
+  "commonProceedPrompt": "Do you really want to proceed?",
+  "valEnterAmount": "Please enter an amount",
+  "valChooseCategory": "Please choose a category",
+  "valCategoryUnavailable": "Selected category is no longer available. Please select another category",
+  "valRequiredField": "Required Field",
+  "valMaxTwoLines": "Enter at most 2 lines",
+  "valMaxTenLetters": "Each line must be at most 10 letters",
+  "txMostUsedCategories": "Most Used Categories",
+  "txPinnedCategories": "Pinned Categories",
+  "txEnvTransactionTitle": "Environment Transaction",
+  "txEnvTransactionBody": "This transaction is linked to an environment (\"{title}\").\n\nTo preserve budget and balance consistency, it cannot be modified or deleted directly from transactions. You can manage, top up, or settle it in the Environments section.",
+  "@txEnvTransactionBody": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "txUnderstood": "Understood",
+  "calcTitle": "Calculator",
+  "catSearchHint": "Search for Category",
+  "totalBalanceTitle": "Total Balance",
+  "totalBalanceSubtitle": "Main Ledger + Environments",
+  "totalBalanceMainLedger": "Main Ledger",
+  "totalBalanceMainLedgerBalance": "Main Ledger Balance",
+  "totalBalanceMainLedgerDesc": "Primary account and cash transactions",
+  "totalBalanceTotalInflow": "Total Inflow",
+  "totalBalanceTotalOutflow": "Total Outflow",
+  "totalBalanceRecorded": "{count} {count, plural, =1{transaction} other{transactions}} recorded",
+  "@totalBalanceRecorded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "totalBalanceViewHistory": "View History",
+  "secTitle": "Security",
+  "secAuthentication": "Authentication",
+  "secPinManagement": "PIN Management",
+  "secAppLock": "App Lock",
+  "secAppLockActive": "App is protected with {lengthLabel} PIN",
+  "@secAppLockActive": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secAppLockInactive": "Enable {lengthLabel} PIN to secure the app",
+  "@secAppLockInactive": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secBiometrics": "Fingerprint / Biometrics",
+  "secBiometricsUnsupported": "Biometrics not supported on this device",
+  "secBiometricsEnableLockFirst": "Enable App Lock first",
+  "secBiometricsUnlockDesc": "Unlock using Fingerprint or Face ID",
+  "secPinLength": "PIN Length",
+  "secPinLengthActive": "Using {lengthLabel} PIN (verifies current PIN to switch)",
+  "@secPinLengthActive": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secPinLengthInactive": "Choose 4 or 6 digits for your PIN",
+  "secDigitsCount": "{count} Digits",
+  "@secDigitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secChangePin": "Change PIN",
+  "secChangePinActive": "Update your current {lengthLabel} PIN",
+  "@secChangePinActive": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secChangePinInactive": "Enable App Lock to set a PIN",
+  "secLocalSecurityTitle": "End-to-End Local Security",
+  "secLocalSecurityDesc": "Your {lengthLabel} PIN is cryptographically hashed with SHA-256 and stored exclusively inside your device secure enclave/keychain.",
+  "@secLocalSecurityDesc": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secWelcomeBack": "Welcome Back",
+  "secEnterPinAccess": "Enter your {lengthLabel} PIN to access Money Flow",
+  "@secEnterPinAccess": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secClear": "Clear",
+  "secAppLockEnabledToast": "App Lock enabled successfully",
+  "secConfirmPinToDisable": "Confirm PIN to Disable",
+  "secAppLockDisabledToast": "App Lock disabled",
+  "secBiometricEnabledToast": "Biometric unlock enabled",
+  "secBiometricDisabledToast": "Biometric unlock disabled",
+  "secBiometricFailedToast": "Biometric authentication cancelled or unavailable",
+  "secPinChangedToast": "PIN changed successfully",
+  "secSwitchPinTitle": "Switch to {length}-Digit PIN",
+  "@secSwitchPinTitle": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "secPinUpdatedToast": "PIN updated to {length} digits",
+  "@secPinUpdatedToast": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "dmBackupTitle": "Backup",
+  "dmBackupSavedToast": "Backup saved to device successfully!",
+  "dmBackupSharedToast": "Backup file shared successfully!",
+  "dmWhatToBackup": "What do you want to backup?",
+  "dmSafeOffline": "Safe & Offline",
+  "dmBackupSafeDesc": "Your backup is generated directly on your device as a JSON file. No data is sent to external servers.",
+  "dmSelectAtLeastOneBackup": "Please select at least one item to back up.",
+  "dmExportJsonFile": "Export JSON File",
+  "dmExportBackup": "Export Backup",
+  "dmExportChooseHow": "Choose how you want to export your backup JSON file",
+  "dmSaveToDevice": "Save to Device",
+  "dmSaveToDeviceDesc": "Select a folder on your device to save the file",
+  "dmShareBackup": "Share Backup",
+  "dmShareBackupDesc": "Send via WhatsApp, Google Drive, Email, etc.",
+  "dmSelectAll": "Select all",
+  "dmRestoreTitle": "Restore Data",
+  "dmRestoredSuccessToast": "Successfully restored {count} items!",
+  "@dmRestoredSuccessToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmRestoreFromBackup": "Restore from Backup",
+  "dmRestoreIntro": "Import transactions, categories, budgets, and settings from a previously saved JSON file.",
+  "dmRestoreSafeDesc": "Restoring data processes your JSON backup file completely on your device. No data is uploaded or transmitted externally.",
+  "dmRestoreFlexibleTitle": "Flexible Options",
+  "dmRestoreFlexibleDesc": "Once a backup file is chosen, you can preview all records, select specific items, and choose between merging or replacing existing data.",
+  "dmReadingFile": "Reading backup file...",
+  "dmSelectBackupFile": "Select Backup File",
+  "dmSelectBackupFileDesc": "Tap to browse your device for a Money Flow JSON backup file (.json)",
+  "dmBrowseFiles": "Browse Files",
+  "dmUnknownDate": "Unknown Date",
+  "dmExportedLabel": "Exported: {date}",
+  "@dmExportedLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "dmChangeFile": "Change",
+  "dmTotalItemsFound": "{count} total items found in backup",
+  "@dmTotalItemsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmWhatToRestore": "What do you want to restore?",
+  "dmSelectAtLeastOneRestore": "Please select at least one item to restore.",
+  "dmRestoreSelectedData": "Restore Selected Data",
+  "dmRestoreMode": "Restore Mode",
+  "dmRestoreMergeTitle": "Merge with Existing Data",
+  "dmRestoreMergeDesc": "Keep current data and add records from backup without deleting anything.",
+  "dmRestoreReplaceTitle": "Replace Existing Data",
+  "dmRestoreReplaceDesc": "Erase current records for selected types and replace them with backup items.",
+  "dmConfirmRestore": "Confirm Restore",
+  "dmConfirmRestoreReplaceDesc": "Warning: You selected \"Replace Existing Data\". Current data for the selected types will be erased and replaced with {count} records from this backup.",
+  "@dmConfirmRestoreReplaceDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmConfirmRestoreMergeDesc": "Selected data ({count} items) will be merged into your current data without deleting anything.",
+  "@dmConfirmRestoreMergeDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmCannotUndone": "This action cannot be undone.",
+  "dmRestoreNow": "Restore Now",
+  "dmResetTitle": "Reset Data",
+  "dmResetSuccessToast": "Successfully deleted {count} records.",
+  "@dmResetSuccessToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmWhatToReset": "What do you want to reset?",
+  "dmPermanentAction": "Permanent Action",
+  "dmPermanentActionDesc": "Deleted data cannot be recovered. We strongly recommend exporting a backup before resetting.",
+  "dmSelectAtLeastOneReset": "Please select at least one item to reset.",
+  "dmResetSelectedData": "Reset Selected Data",
+  "dmPermanentlyDeleteTitle": "Permanently Delete?",
+  "dmPermanentlyDeleteDesc": "Are you sure you want to delete {count} selected records? This will permanently erase your data from this device.",
+  "@dmPermanentlyDeleteDesc": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dmResetWarning": "This action cannot be undone. Consider exporting a backup first.",
+  "dmTypeTransactions": "Transactions",
+  "dmTypeCategories": "Categories",
+  "dmTypePinnedCategories": "Pinned Categories",
+  "dmTypeBudgets": "Budgets",
+  "dmTypeRecurringTransactions": "Recurring Transactions",
+  "dmTypeEnvironments": "Environments",
+  "dmTypeUserProfile": "Profile & Settings",
+  "catFood": "Food",
+  "catTransport": "Transport",
+  "catShopping": "Shopping",
+  "catBills": "Bills",
+  "catRent": "Rent",
+  "catHealth": "Health",
+  "catEducation": "Education",
+  "catEntertainment": "Entertainment",
+  "catTravel": "Travel",
+  "catGroceries": "Groceries",
+  "catSubscriptions": "Subscriptions",
+  "catCoffee": "Coffee",
+  "catFitness": "Fitness",
+  "catBeauty": "Beauty",
+  "catClothing": "Clothing",
+  "catElectronics": "Electronics",
+  "catFuel": "Fuel",
+  "catInsurance": "Insurance",
+  "catRepairs": "Repairs",
+  "catPets": "Pets",
+  "catKids": "Kids",
+  "catBooks": "Books",
+  "catCharity": "Charity",
+  "catGifts": "Gifts",
+  "catOther": "Other",
+  "catSalary": "Salary",
+  "catFreelance": "Freelance",
+  "catBusiness": "Business",
+  "catInvestment": "Investment",
+  "catGift": "Gift",
+  "catBonus": "Bonus",
+  "catCommission": "Commission",
+  "catSideHustle": "Side Hustle",
+  "catSelling": "Selling",
+  "catRefund": "Refund",
+  "catDeleted": "Deleted Category",
+  "catDefault": "Category",
+  "commonRetry": "Retry",
+  "envStatusActive": "Active",
+  "notifChannelName": "Daily Transaction Reminders",
+  "notifChannelDescription": "Reminders to log your daily income and expenses",
+  "onboardingBrandName": "MoneyFlow",
+  "onboardingSkip": "Skip",
+  "onboardingSlide1Title": "Track Every Penny",
+  "onboardingSlide1Desc": "Effortlessly log income and daily expenses with categories, notes, and instant real-time balance calculations.",
+  "onboardingSlide2Title": "Set Smart Budgets",
+  "onboardingSlide2Desc": "Establish monthly or weekly spending limits for categories to stay disciplined and save more money.",
+  "onboardingSlide3Title": "Visual Insights & Charts",
+  "onboardingSlide3Desc": "Gain complete visibility over your financial habits with rich interactive trend charts and spending breakdowns.",
+  "onboardingSetupTitle": "Personalize Your App",
+  "onboardingSetupSubtitle": "Configure your profile and primary currency",
+  "onboardingPhotoOptional": "Photo (Optional)",
+  "onboardingYourName": "Your Name",
+  "onboardingNameHint": "e.g. Nour Mowafey",
+  "onboardingNext": "Next",
+  "onboardingGetStarted": "Get Started",
+  "onboardingPickImageError": "Failed to select image. Please try again.",
+  "onboardingEmptyNameError": "Please enter your name to get started",
+  "onboardingCompleteError": "Failed to finish setup. Please try again.",
+  "profileEditTitle": "Edit Profile",
+  "profileUpdatedToast": "Profile updated successfully!",
+  "profileDisplayName": "Display Name",
+  "profileNameHint": "Enter your name",
+  "profileNameEmptyError": "Name cannot be empty",
+  "profileSaveChanges": "Save Changes",
+  "profileAccountStorage": "Account & Storage",
+  "profileTransactions": "Transactions",
+  "profileBudgets": "Budgets",
+  "profileStorage": "Storage",
+  "profileStorageLocalHive": "Local / Hive",
+  "profilePhotoSheetTitle": "Profile Photo",
+  "profileTakePhoto": "Take Photo",
+  "profileChooseGallery": "Choose from Gallery",
+  "profileRemovePhoto": "Remove Photo",
+  "profilePickImageError": "Failed to pick image. Please check permissions.",
+  "profileEnterNameError": "Please enter your name",
+  "profileSaveError": "Failed to save profile. Please try again.",
+  "txLoadError": "Failed to load transactions, Please try again",
+  "txAddError": "Failed to add transaction, Please try again",
+  "txDeleteEnvError": "Environment transactions cannot be deleted directly. Settle or manage the environment instead.",
+  "txDeleteError": "Failed to delete transaction, Please try again",
+  "txEditEnvError": "Environment transactions cannot be modified directly. Manage the environment instead.",
+  "txEditError": "Failed to edit transaction, Please try again",
+  "txDeleteAllError": "Failed to delete all transactions, Please try again",
+  "catAddNewTitle": "Add New Category",
+  "catEditTitle": "Edit Category",
+  "catDefaultCannotEdit": "Default categories cannot be edited",
+  "catNameLabel": "Category Name: ",
+  "catTypeLabel": "Category Type: ",
+  "catTypeHint": "Category type",
+  "catIconLabel": "Icon: ",
+  "catColorLabel": "Color: ",
+  "catSearchIconsHint": "Search for icons",
+  "commonUse": "Use",
+  "commonCreate": "Create",
+  "commonLoading": "Loading...",
+  "catChooseColor": "Choose a color",
+  "catUpdatedToast": "Category updated successfully",
+  "catDeleteConfirmMessage": "Are you sure you want to delete this category? This action is permanent and cannot be undone.",
+  "catEnterNameError": "Please enter a category name",
+  "catSelectIconError": "Please select an icon",
+  "catSelectColorError": "Please select a color",
+  "catSelectTypeError": "Please select a type",
+  "catLoadError": "Failed to load categories",
+  "catDuplicateNameError": "A category with this name already exists.",
+  "catDefaultModifyError": "Default categories cannot be modified",
+  "catUpdateError": "Failed to update category",
+  "catDefaultDeleteError": "Default categories cannot be deleted",
+  "catDeleteError": "Failed to delete category",
+  "catSaveError": "Failed to save category",
+  "budgetAddTitle": "Add Budget",
+  "budgetEditTitle": "Edit Budget",
+  "budgetHistoryTitle": "Budget History",
+  "budgetAddedToast": "Budget added successfully",
+  "budgetUpdatedToast": "Budget updated successfully",
+  "budgetPeriodLabel": "Period",
+  "budgetLimitAmountLabel": "Limit Amount",
+  "budgetCategoryLabel": "Category",
+  "budgetDeleteTitle": "Delete Budget",
+  "budgetDeleteConfirmDesc": "Are you sure you want to delete the \"{title}\" budget? This action cannot be undone.",
+  "@budgetDeleteConfirmDesc": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetHistoryEmptyAll": "No budgets yet.\nCreate a budget first to track your spending history.",
+  "budgetHistoryEmptyMonthly": "No monthly budgets found.\nSwitch period or add a monthly budget.",
+  "budgetHistoryEmptyWeekly": "No weekly budgets found.\nSwitch period or add a weekly budget.",
+  "budgetHistoryCategoryTitle": "{title} Budget",
+  "@budgetHistoryCategoryTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetHistoryAllBudgets": "All Budgets",
+  "budgetHistoryMonthUnit": "{count, plural, =1{Month} other{Months}}",
+  "@budgetHistoryMonthUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryWeekUnit": "{count, plural, =1{Week} other{Weeks}}",
+  "@budgetHistoryWeekUnit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryMonthsTracked": "{count} {count, plural, =1{month} other{months}} tracked",
+  "@budgetHistoryMonthsTracked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryWeeksTracked": "{count} {count, plural, =1{week} other{weeks}} tracked",
+  "@budgetHistoryWeeksTracked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryWithinBudget": "{onTrack}/{total} within budget",
+  "@budgetHistoryWithinBudget": {
+    "placeholders": {
+      "onTrack": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryAvgSpent": "Avg. Spent ({percentage}%)",
+  "@budgetHistoryAvgSpent": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryNetUnderLimit": "Net Under Limit",
+  "budgetHistoryNetOverLimit": "Net Over Limit",
+  "budgetHistorySpentVsLimit": "Spent vs Budget Limit",
+  "budgetHistoryLegendLimit": "Budget Limit",
+  "budgetHistoryLegendOnTrack": "On Track",
+  "budgetHistoryLegendNearOver": "Near / Over",
+  "budgetHistoryTooltipLimit": "Limit",
+  "budgetHistoryTooltipSpent": "Spent ({percentage}%)",
+  "@budgetHistoryTooltipSpent": {
+    "placeholders": {
+      "percentage": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetHistoryStatusOver": "Over Budget",
+  "budgetHistoryStatusNear": "Near Limit",
+  "budgetHistoryStatusOnTrack": "On Track",
+  "budgetHistoryCurrentBadge": "Current",
+  "budgetHistoryTapInspect": "Tap to inspect expenses",
+  "budgetHistoryNoExpenses": "No expenses recorded for this category in this period.",
+  "budgetLoadError": "Failed to load budgets, Please try again",
+  "budgetHistoryLoadError": "Failed to load budget history. Please try again.",
+  "budgetSelectCategoryError": "Please select a category",
+  "budgetInvalidLimitError": "Please enter a valid limit amount",
+  "budgetDuplicateError": "A budget already exists for this category",
+  "budgetUpdateError": "Failed to update budget, Please try again",
+  "budgetDeleteError": "Failed to delete budget, Please try again",
+  "budgetSaveError": "Failed to save budget, Please try again",
+  "reportsCategoryNetsTitle": "Category Nets",
+  "reportsNoCategoriesFilter": "No categories found for this filter",
+  "reportsNetExpenses": "Net Expenses",
+  "reportsCategoryNetsLoadError": "Failed to load category nets",
+  "reportsLoadError": "Failed to load reports, Please try again",
+  "currencyViewTitle": "Currency",
+  "currencySearchHint": "Search for currency",
+  "pinnedCategoriesTitle": "Pinned Categories",
+  "pinnedModeLabel": "Pinned",
+  "mostUsedModeLabel": "Most Used",
+  "pinnedQuickSelectionMode": "Quick Selection Mode",
+  "pinnedModeMostUsedDesc": "Automatically shows your top 4 most frequently used categories when adding a transaction.",
+  "pinnedModeManualDesc": "Manually pick up to 4 categories to pin under the category field when adding a transaction.",
+  "pinnedChooseCategories": "Choose Categories",
+  "pinnedMaxFourToast": "You can pin at most 4 categories",
+  "pinnedSelectedCategories": "Selected Categories",
+  "pinnedSlashFourLabel": "/ 4 pinned",
+  "pinnedClearAll": "Clear all",
+  "pinnedTapToPinHint": "Tap any category below to pin it (up to 4).",
+  "pinnedNoMostUsedTitle": "No Most Used Categories Yet",
+  "pinnedNoMostUsedDesc": "Add transactions first and your top 4 most used categories will appear here automatically.",
+  "pinnedTopMostUsedTitle": "Top {count} Most Used",
+  "@pinnedTopMostUsedTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "catTypeExpenseSingle": "Expense",
+  "catTypeIncomeSingle": "Income",
+  "widgetAddModeLabel": "Add (+)",
+  "widgetSetModeLabel": "Set",
+  "widgetQuickAmountTitle": "Quick Amount #{number}",
+  "@widgetQuickAmountTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "widgetEnterAmountHint": "Enter amount ({currency})",
+  "@widgetEnterAmountHint": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAmountPositiveWarning": "Enter an amount greater than 0",
+  "widgetAddCategoryAction": "Add {category}",
+  "@widgetAddCategoryAction": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetOpenAppAction": "Open Money Flow",
+  "widgetQuickAmountChips": "Quick Amount Chips",
+  "widgetCustomizeAmountHint": "Tap any chip below to customize its amount",
+  "widgetAmountTapBehavior": "Amount Tap Behavior",
+  "widgetAdditiveDesc": "Tapping a chip adds to the current widget amount (e.g. +100 then +50 = 150).",
+  "widgetExactDesc": "Tapping a chip sets the widget amount directly to that value.",
+  "widgetManualPinLabel": "Manual Pin",
+  "widgetCustomizeCategoriesTitle": "Customize 4 Categories",
+  "widgetCategoriesSharedNote": "Uses the same 4 pinned or most-used categories shown in Add Transaction.",
+  "widgetLivePreviewTitle": "Live Widget Preview",
+  "widgetAddToHomeScreen": "Add Quick Add Widget to Home Screen",
+  "widgetPinConfirmToast": "Confirm on your launcher to place the Quick Add widget.",
+  "widgetPinFallbackToast": "Long-press your home screen and pick Money Flow Quick Add from Widgets.",
+  "reminderPauseModeOff": "Off",
+  "reminderPauseModeCooldown": "Cooldown",
+  "reminderPauseModeAllDay": "All Day",
+  "reminderPauseOffDesc": "All scheduled reminders fire normally even after you log a transaction.",
+  "reminderPauseCooldownDesc": "Skips reminders scheduled within 3 hours after you log a transaction.",
+  "reminderPauseAllDayDesc": "Skips all remaining reminders for the rest of today once you log.",
+  "reminderPauseSectionTitle": "Pause After Logging",
+  "reminderModeAutoDesc": "Automatically spaces your chosen number of reminders across the day.",
+  "reminderModeManualDesc": "Pick the exact reminder count (1–5) and custom times.",
+  "reminderModeSectionTitle": "Reminder Mode",
+  "reminderCustomSchedule": "Custom Schedule",
+  "reminderAutoSchedule": "Auto Schedule",
+  "reminderPerDay": "Reminders per day",
+  "reminderTransactionReminders": "Transaction Reminders",
+  "reminderPermissionWarning": "Enable notification permissions in system settings to receive reminders.",
+  "reminderDuplicateTimeInfo": "This reminder time is already set.",
+  "reminderMorning1Title": "Good morning! Any early spending?",
+  "reminderMorning1Body": "Log your coffee, breakfast, or commute in seconds.",
+  "reminderMorning2Title": "Start your day on track",
+  "reminderMorning2Body": "Add any morning expenses before the day gets busy.",
+  "reminderAfternoon1Title": "Midday check-in",
+  "reminderAfternoon1Body": "Take 10 seconds to record your lunch or morning expenses.",
+  "reminderAfternoon2Title": "Keep your balance accurate",
+  "reminderAfternoon2Body": "Any afternoon purchases or bills? Add them to Money Flow.",
+  "reminderEvening1Title": "Evening expense check",
+  "reminderEvening1Body": "Log today's spending while it's still fresh in mind.",
+  "reminderEvening2Title": "Almost done for the day",
+  "reminderEvening2Body": "Did you have any evening expenses or income today?",
+  "reminderNight1Title": "Quick daily wrap-up",
+  "reminderNight1Body": "Did you log all of today's transactions in Money Flow?",
+  "reminderNight2Title": "Before you call it a night",
+  "reminderNight2Body": "Record any last transactions to keep your reports accurate.",
+  "recurringAddTitle": "Add Recurring Transaction",
+  "recurringEditTitle": "Edit Recurring Transaction",
+  "recurringFreqDaily": "Daily",
+  "recurringFreqWeekly": "Weekly",
+  "recurringFreqMonthly": "Monthly",
+  "recurringFromPrefix": "From: ",
+  "recurringUntilPrefix": "Until: ",
+  "recurringNoEndDate": "No end date",
+  "recurringNone": "None",
+  "recurringRepeatLabel": "Repeat: ",
+  "recurringRepeatHint": "Repeat",
+  "recurringCategoryLabel": "Category: ",
+  "recurringSelectPlaceholder": "Select",
+  "recurringAmountLabel": "Amount: ",
+  "recurringStartDateLabel": "Start Date: ",
+  "recurringEndDateLabel": "End Date (Optional): ",
+  "recurringInactiveStatus": "Inactive",
+  "recurringEmptyTitle": "No Recurring Transactions",
+  "recurringEmptySubtitle": "Add subscriptions, rent, salaries, or any regular repeating expenses and income.",
+  "recurringAddedToast": "Recurring transaction added successfully",
+  "recurringUpdatedToast": "Recurring transaction updated successfully",
+  "recurringCreateButton": "Create Recurring",
+  "recurringLoadError": "Failed to load recurring transactions, Please try again",
+  "recurringStatusUpdateError": "Failed to update status, Please try again",
+  "recurringDeleteError": "Failed to delete recurring transaction, Please try again",
+  "recurringInvalidAmountError": "Please enter a valid amount",
+  "recurringSelectCategoryError": "Please select a category",
+  "recurringEndBeforeStartError": "End date cannot be before start date",
+  "recurringSaveError": "Failed to save recurring transaction, Please try again",
+  "recurringUpdateError": "Failed to update recurring transaction, Please try again",
+  "envTitle": "Environments",
+  "envClosedTitle": "Closed Environments",
+  "envNewTitle": "New Environment",
+  "envEditTitle": "Edit Environment",
+  "envEditTooltip": "Edit Environment",
+  "envNotFound": "Environment not found",
+  "envLoadError": "Failed to load environments",
+  "envClosedLoadError": "Failed to load closed environments",
+  "envCreateError": "Failed to create environment",
+  "envCloseError": "Failed to close environment",
+  "envDeleteError": "Failed to delete environment",
+  "envUpdateError": "Failed to update environment",
+  "envDetailsLoadError": "Failed to load environment details",
+  "envAddExpenseError": "Failed to add expense",
+  "envDeleteExpenseError": "Failed to delete expense",
+  "envUpdateExpenseError": "Failed to update expense",
+  "envAddFundsError": "Failed to add funds",
+  "envActiveListHeader": "Active Environments",
+  "envNoActiveCardDesc": "All environments are closed. Tap \"+\" to create a new one, or tap the history icon in the app bar to view closed environments.",
+  "envTotalIsolatedBalance": "Total Isolated Balance",
+  "envActiveCountLabel": "{count} Active",
+  "@envActiveCountLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "envEmptyTitle": "No Environments Yet",
+  "envEmptySubtitle": "Tap the + button below to create isolated spaces for specific spending like home shopping, vacations, or projects.",
+  "envNoClosedTitle": "No Closed Environments",
+  "envNoClosedSubtitle": "Environments you settle or close will appear here.",
+  "envSettleCloseHeader": "Settle & Close",
+  "envSettleButton": "Settle",
+  "envSettleConfirmDesc": "Are you sure you want to complete \"{name}\"? This marks the environment as finished.",
+  "@envSettleConfirmDesc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "envReturnRemainingTitle": "Return remaining {currency} {amount} to Main Balance",
+  "@envReturnRemainingTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "envReturnRemainingSubtitle": "Records an Income transaction so funds return to your balance",
+  "envTopUpHeader": "Add Funds to Environment",
+  "envDeductMainTitle": "Deduct from Main Balance",
+  "envDeductMainTopUpSubtitle": "Records as an expense in main transactions",
+  "envAddFundsButton": "Add Funds",
+  "envTopUpAmountLabel": "Top-Up Amount ({currency})",
+  "@envTopUpAmountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "envAmountGreaterZeroError": "Enter a valid amount greater than 0",
+  "envDeductedTitle": "Deducted from Main Balance",
+  "envNotDeductedTitle": "Not Deducted from Main Balance",
+  "envDeductedNoticeDesc": "The initial funds for this environment were deducted from your main ledger balance.",
+  "envNotDeductedNoticeDesc": "This environment was created without deducting initial funds from your main balance.",
+  "envDeductCreateOnDesc": "Allocates this amount by recording a main transaction expense so it cannot be spent elsewhere.",
+  "envDeductCreateOffDesc": "Initializes the environment directly without touching your main balance.",
+  "envNameLabel": "Environment Name",
+  "envMaxChars": "Max {count} chars",
+  "@envMaxChars": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "envNameHint": "e.g. Home Shopping, Vacation",
+  "envEnterNameError": "Please enter a name",
+  "envMaxCharsError": "Name cannot exceed {count} characters",
+  "@envMaxCharsError": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "envDescLabel": "Description (Optional)",
+  "envDescHint": "e.g. Groceries and furniture budget",
+  "envInitialAmountLabel": "Initial Amount ({currency})",
+  "@envInitialAmountLabel": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "envEnterInitialAmountError": "Please enter an initial amount",
+  "envValidPositiveNumberError": "Enter a valid positive number",
+  "envCreatedToast": "Environment \"{name}\" created successfully",
+  "@envCreatedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "envUpdatedToast": "Environment \"{name}\" updated successfully",
+  "@envUpdatedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "envRemainingLabel": "Remaining",
+  "envAllocatedLabel": "Allocated",
+  "envSpentLabel": "Spent",
+  "envFinalBalanceClosed": "Final Balance (Closed)",
+  "envExpensesActivity": "Expenses Activity",
+  "envRecordsCount": "{count} records",
+  "@envRecordsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "envNoExpensesRecorded": "No expenses recorded yet",
+  "envSettleCloseAction": "Settle / Close",
+  "envDeleteEnvironment": "Delete Environment",
+  "envDeleteConfirmDesc": "Are you sure you want to delete \"{name}\"? This action is permanent and cannot be undone. Any related transactions in the main balance will be unlocked and can be managed or deleted directly.",
+  "@envDeleteConfirmDesc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "envFundsAddedToast": "Funds added to environment",
+  "envCompletedToast": "Environment \"{name}\" completed",
+  "@envCompletedToast": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "envDeletedToast": "Environment deleted",
+  "envAddExpenseTitle": "Add Expense",
+  "envEditExpenseTitle": "Edit Expense",
+  "envExceedsBalanceWarning": "Note: Expense exceeds current environment balance.",
+  "envExpenseAddedToast": "Expense added successfully",
+  "envExpenseUpdatedToast": "Expense updated successfully",
+  "secDigitsShort": "{count}-digit",
+  "@secDigitsShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "secSetUpPinTitle": "Set Up PIN",
+  "secVerifyPinTitle": "Verify PIN",
+  "secBiometricReason": "Authenticate to access Money Flow",
+  "secIncorrectPinError": "Incorrect PIN",
+  "secCurrentPinIncorrectError": "Current PIN is incorrect",
+  "secPinsDoNotMatchError": "PINs do not match. Try again.",
+  "secCreatePinStepTitle": "Create {lengthLabel} PIN",
+  "@secCreatePinStepTitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secConfirmYourPinTitle": "Confirm Your PIN",
+  "secEnterCurrentPinTitle": "Enter Current PIN",
+  "secEnterNewPinTitle": "Enter New {lengthLabel} PIN",
+  "@secEnterNewPinTitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secConfirmNewPinTitle": "Confirm New PIN",
+  "secEnterYourPinTitle": "Enter Your PIN",
+  "secCreatePinStepSubtitle": "Set a {lengthLabel} PIN to secure your financial data",
+  "@secCreatePinStepSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secConfirmPinStepSubtitle": "Re-enter your {lengthLabel} PIN to confirm",
+  "@secConfirmPinStepSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secEnterCurrentPinSubtitle": "Enter your existing {lengthLabel} PIN to continue",
+  "@secEnterCurrentPinSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secEnterNewPinSubtitle": "Choose a new {lengthLabel} security PIN",
+  "@secEnterNewPinSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secConfirmNewPinSubtitle": "Re-enter your new {lengthLabel} PIN to confirm",
+  "@secConfirmNewPinSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "secVerifyPinSubtitle": "Enter your {lengthLabel} PIN to authorize this action",
+  "@secVerifyPinSubtitle": {
+    "placeholders": {
+      "lengthLabel": {
+        "type": "String"
+      }
+    }
+  },
+  "dmCautionBadge": "Caution",
+  "dmNoRestorableDataError": "This backup file does not contain any restorable data.",
+  "dmSelectAtLeastOneRestoreType": "Please select at least one item type to restore.",
+  "dmNoItemsForResetError": "No items selected for reset.",
+  "dmNoDataForBackupError": "No data selected for backup",
+  "dmInvalidBackupFileError": "This file is not a valid Money Flow backup file.",
+  "dmInvalidJsonFileError": "Selected file is not valid JSON.",
+  "dmInvalidBackupStructureError": "Invalid backup structure.",
+  "dmSaveBackupDialogTitle": "Save Backup File",
+  "commonDone": "Done",
+  "budgetHistoryOver": "{amount} over",
+  "@budgetHistoryOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetHistoryLeft": "{amount} left",
+  "@budgetHistoryLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetAddedToast": "Added {category} {amount} ✓",
+  "@widgetAddedToast": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "widgetPinCategoriesToast": "Pin categories in Money Flow Settings first.",
+  "widgetSelectAmountToast": "Select an amount first.",
+  "widgetResetSelectionDesc": "Reset selection"
+}

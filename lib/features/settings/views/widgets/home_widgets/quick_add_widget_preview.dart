@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
@@ -40,13 +41,24 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
         ? widget.categories[safeCatIndex]
         : null;
 
+    final l10n = context.l10n;
     final hasAmount = _pendingAmount > 0 && selectedCategory != null;
     final actionLabel = hasAmount
-        ? 'Add ${selectedCategory.title}'
-        : 'Open Money Flow';
-    final amountText = hasAmount
-        ? '${selectedCategory.categoryType == CategoryType.expenses ? '-' : '+'}${HomeWidgetSettings.formatChipAmount(_pendingAmount)} ${widget.currency}'
-        : '';
+        ? l10n.widgetAddCategoryAction(
+            context.localizedCategoryTitle(selectedCategory.title),
+          )
+        : l10n.widgetOpenAppAction;
+    final currencyLabel = context.localizedCurrency(widget.currency);
+    final isArabic = context.usesArabicDigits;
+    final sign = selectedCategory?.categoryType == CategoryType.expenses
+        ? '-'
+        : '+';
+    final formattedPending = context.localizeDigits(
+      HomeWidgetSettings.formatChipAmount(_pendingAmount),
+    );
+    final signedAmount = isArabic
+        ? '$formattedPending $sign'
+        : '$sign$formattedPending $currencyLabel';
 
     return Container(
       width: double.infinity,
@@ -64,7 +76,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
           const SizedBox(height: 12),
           _buildActionsRow(
             actionLabel: actionLabel,
-            amountText: amountText,
+            currencyLabel: currencyLabel,
+            signedAmount: signedAmount,
+            isArabic: isArabic,
             hasAmount: hasAmount,
           ),
         ],
@@ -74,19 +88,17 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
 
   Widget _buildCategoriesRow(int safeCatIndex) {
     return Row(
+      spacing: 8,
       children: List.generate(4, (index) {
         if (index >= widget.categories.length) {
           return const Expanded(child: SizedBox.shrink());
         }
         final category = widget.categories[index];
         return Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(right: index < 3 ? 8 : 0),
-            child: _CategoryPreviewTile(
-              category: category,
-              isSelected: index == safeCatIndex,
-              onTap: () => setState(() => _selectedCatIndex = index),
-            ),
+          child: _CategoryPreviewTile(
+            category: category,
+            isSelected: index == safeCatIndex,
+            onTap: () => setState(() => _selectedCatIndex = index),
           ),
         );
       }),
@@ -94,20 +106,21 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
   }
 
   Widget _buildAmountsRow() {
+    final isArabic = context.usesArabicDigits;
     return Row(
+      spacing: 8,
       children: List.generate(4, (index) {
         final value = widget.amounts[index];
         final raw = HomeWidgetSettings.formatChipAmount(value);
-        final label = widget.isAdditive ? '+$raw' : raw;
+        final label = widget.isAdditive
+            ? (isArabic ? '$raw +' : '+$raw')
+            : raw;
         return Expanded(
-          child: Padding(
-            padding: EdgeInsets.only(right: index < 3 ? 8 : 0),
-            child: _AmountPreviewTile(
-              label: label,
-              isSelected: _selectedAmtIndex == index,
-              primaryColor: widget.primaryColor,
-              onTap: () => _handleAmountTap(index, value),
-            ),
+          child: _AmountPreviewTile(
+            label: label,
+            isSelected: _selectedAmtIndex == index,
+            primaryColor: widget.primaryColor,
+            onTap: () => _handleAmountTap(index, value),
           ),
         );
       }),
@@ -116,7 +129,9 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
 
   Widget _buildActionsRow({
     required String actionLabel,
-    required String amountText,
+    required String currencyLabel,
+    required String signedAmount,
+    required bool isArabic,
     required bool hasAmount,
   }) {
     final palette = context.palette;
@@ -126,7 +141,14 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
       palette.isDark ? 0.35 : 0.16,
     )!;
     final resetIconColor = palette.isDark ? palette.text : AppColors.error;
-    const animDuration = Duration(milliseconds: 220);
+
+    final amountStyle = TextStyle(
+      fontFamily: 'Poppins',
+      fontFamilyFallback: const ['Cairo', 'Noto Sans Arabic', 'Roboto'],
+      color: palette.onPrimary,
+      fontSize: 13.5,
+      fontWeight: FontWeight.w700,
+    );
 
     return Row(
       children: [
@@ -135,54 +157,66 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
             onTap: _handleSubmitTap,
             child: Container(
               height: 44,
-              padding: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 14),
               decoration: BoxDecoration(
                 color: widget.primaryColor,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  AnimatedPadding(
-                    duration: animDuration,
-                    curve: Curves.easeOutCubic,
-                    padding: EdgeInsets.only(right: hasAmount ? 88 : 0),
-                    child: AnimatedAlign(
-                      duration: animDuration,
-                      curve: Curves.easeOutCubic,
-                      alignment: hasAmount
-                          ? Alignment.centerLeft
-                          : Alignment.center,
-                      child: Text(
-                        actionLabel,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: 'Poppins',
-                          color: palette.onPrimary,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
+              child: hasAmount
+                  ? Row(
+                      children: [
+                        Expanded(
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                actionLabel,
+                                maxLines: 1,
+                                style: amountStyle,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                  ),
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: AnimatedOpacity(
-                      duration: animDuration,
-                      curve: Curves.easeOutCubic,
-                      opacity: hasAmount ? 1 : 0,
-                      child: AnimatedSlide(
-                        duration: animDuration,
-                        curve: Curves.easeOutCubic,
-                        offset: hasAmount
-                            ? Offset.zero
-                            : const Offset(0.25, 0),
+                        const SizedBox(width: 8),
+                        if (isArabic)
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            textDirection: TextDirection.ltr,
+                            children: [
+                              Text(currencyLabel, style: amountStyle),
+                              const SizedBox(width: 4),
+                              Text(
+                                signedAmount,
+                                maxLines: 1,
+                                textDirection: TextDirection.ltr,
+                                style: amountStyle,
+                              ),
+                            ],
+                          )
+                        else
+                          Text(
+                            signedAmount,
+                            maxLines: 1,
+                            textDirection: TextDirection.ltr,
+                            style: amountStyle,
+                          ),
+                      ],
+                    )
+                  : Center(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
                         child: Text(
-                          amountText,
+                          actionLabel,
                           maxLines: 1,
                           style: TextStyle(
                             fontFamily: 'Poppins',
+                            fontFamilyFallback: const [
+                              'Cairo',
+                              'Noto Sans Arabic',
+                              'Roboto',
+                            ],
                             color: palette.onPrimary,
                             fontSize: 13.5,
                             fontWeight: FontWeight.w700,
@@ -190,9 +224,6 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
             ),
           ),
         ),
@@ -206,11 +237,7 @@ class _QuickAddWidgetPreviewState extends State<QuickAddWidgetPreview> {
               color: resetBg,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: Icon(
-              Icons.replay_rounded,
-              color: resetIconColor,
-              size: 20,
-            ),
+            child: Icon(Icons.replay_rounded, color: resetIconColor, size: 20),
           ),
         ),
       ],
@@ -326,9 +353,12 @@ class _AmountPreviewTile extends StatelessWidget {
             ),
           ),
           child: Center(
-            child: CustomText(
-              label,
-              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: CustomText(
+                label,
+                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+              ),
             ),
           ),
         ),

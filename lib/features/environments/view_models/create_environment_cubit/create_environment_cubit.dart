@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_icons.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
@@ -102,8 +103,9 @@ class CreateEnvironmentCubit extends Cubit<CreateEnvironmentState> {
     }
 
     final name = nameController.text.trim();
+    final l10n = currentAppLocalizations();
     if (name.isEmpty) {
-      emit(CreateEnvironmentFailure('Please enter a name'));
+      emit(CreateEnvironmentFailure(l10n.envEnterNameError));
       return;
     }
 
@@ -114,7 +116,7 @@ class CreateEnvironmentCubit extends Cubit<CreateEnvironmentState> {
     final amount = double.parse(rawAmount.toStringAsFixed(2));
 
     if (amount < 0) {
-      emit(CreateEnvironmentFailure('Enter a valid positive number'));
+      emit(CreateEnvironmentFailure(l10n.envValidPositiveNumberError));
       return;
     }
 
@@ -169,8 +171,8 @@ class CreateEnvironmentCubit extends Cubit<CreateEnvironmentState> {
       emit(
         CreateEnvironmentFailure(
           isEditing
-              ? 'Failed to update environment'
-              : 'Failed to create environment',
+              ? l10n.envUpdateError
+              : l10n.envCreateError,
         ),
       );
     }

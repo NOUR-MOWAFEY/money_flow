@@ -20,7 +20,7 @@ class OnboardingSplitBackButton extends StatelessWidget {
       curve: Curves.easeInOutCubic,
       width: hasBack ? 52 : 0,
       height: 52,
-      margin: EdgeInsets.only(right: hasBack ? 12 : 0),
+      margin: EdgeInsetsDirectional.only(end: hasBack ? 12 : 0),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: OverflowBox(

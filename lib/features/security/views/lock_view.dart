@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/view_model/app_lock_cubit/app_lock_cubit.dart';
 import 'package:money_flow/features/security/view_model/pin_input_controller.dart';
@@ -60,7 +61,7 @@ class _LockViewState extends State<LockView>
           child: PinPadViewBody(
             controller: _controller,
             header: LockHeader(
-              subtitle: 'Enter your $lengthLabel PIN to access Money Flow',
+              subtitle: context.l10n.secEnterPinAccess(lengthLabel),
             ),
             biometricEnabled: cubit.isBiometricEnabled,
             onBiometric: cubit.unlockWithBiometrics,

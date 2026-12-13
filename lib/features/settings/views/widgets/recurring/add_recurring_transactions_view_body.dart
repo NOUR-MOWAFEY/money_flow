@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
 import 'package:money_flow/features/settings/view_model/new_recurring_transaction_cubit/new_recurring_transaction_cubit.dart';
@@ -18,7 +19,7 @@ class AddRecurringTransactionsViewBody extends StatelessWidget {
         if (state is NewRecurringTransactionSuccess) {
           ShowToastification.success(
             context,
-            'Recurring transaction added successfully',
+            context.l10n.recurringAddedToast,
           );
           Navigator.pop(context);
         } else if (state is NewRecurringTransactionFailure) {

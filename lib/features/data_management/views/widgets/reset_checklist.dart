@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/view_model/reset_cubit/reset_cubit.dart';
 import 'package:money_flow/features/data_management/views/widgets/check_list_tile.dart';
@@ -11,6 +12,7 @@ class ResetChecklist extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cubit = context.watch<ResetCubit>();
+    final l10n = context.l10n;
 
     return Column(
       children: [
@@ -18,7 +20,7 @@ class ResetChecklist extends StatelessWidget {
           value: cubit.selectAllValue,
           tristate: true,
           onChanged: cubit.toggleSelectAll,
-          title: 'Select all',
+          title: l10n.dmSelectAll,
           titleStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
         const Divider(height: 8, indent: 8, endIndent: 8),
@@ -29,7 +31,7 @@ class ResetChecklist extends StatelessWidget {
           return ChecklistTile(
             value: isSelected,
             onChanged: (value) => cubit.toggleItem(type, value),
-            title: type.title,
+            title: type.localizedTitle(l10n),
             trailing: Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
               decoration: BoxDecoration(
@@ -39,7 +41,7 @@ class ResetChecklist extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
-                '$count',
+                context.localizeDigits('$count'),
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,

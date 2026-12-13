@@ -26,16 +26,12 @@
             android:src="@drawable/widget_tile_stroke"
             android:visibility="gone" />
 
-        <TextView
+        <ImageView
             android:id="@+id/amt_label_0"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="+5"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true" />
     </FrameLayout>
 
     <FrameLayout
@@ -58,16 +54,12 @@
             android:src="@drawable/widget_tile_stroke"
             android:visibility="gone" />
 
-        <TextView
+        <ImageView
             android:id="@+id/amt_label_1"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="+10"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true" />
     </FrameLayout>
 
     <FrameLayout
@@ -90,16 +82,12 @@
             android:src="@drawable/widget_tile_stroke"
             android:visibility="gone" />
 
-        <TextView
+        <ImageView
             android:id="@+id/amt_label_2"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="+20"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true" />
     </FrameLayout>
 
     <FrameLayout
@@ -121,15 +109,11 @@
             android:src="@drawable/widget_tile_stroke"
             android:visibility="gone" />
 
-        <TextView
+        <ImageView
             android:id="@+id/amt_label_3"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:maxLines="1"
-            android:text="+50"
-            android:textColor="#FFFFFF"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:adjustViewBounds="true" />
     </FrameLayout>
 </LinearLayout>

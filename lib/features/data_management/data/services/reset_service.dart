@@ -1,3 +1,4 @@
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
@@ -25,7 +26,7 @@ class ResetService {
 
   Future<void> resetData(Set<BackupType> selectedTypes) async {
     if (selectedTypes.isEmpty) {
-      throw Exception('No items selected for reset.');
+      throw Exception(currentAppLocalizations().dmNoItemsForResetError);
     }
 
     if (selectedTypes.contains(BackupType.transactions)) {
@@ -66,6 +67,7 @@ class ResetService {
     await userStorage.resetThemeStyle();
     await userStorage.resetHomeWidgetSettings();
     await userStorage.resetReminderSettings();
+    await userStorage.resetAppLanguage();
     await HiveService.instance.pinnedCategoriesStorage.clearAll();
 
     try {

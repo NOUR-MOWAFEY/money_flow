@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_icons.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -59,10 +60,11 @@ class CategoryFormHelper {
     required Color? selectedColor,
     required String? selectedType,
   }) {
-    if (name.trim().isEmpty) return 'Please enter a category name';
-    if (selectedIcon == null) return 'Please select an icon';
-    if (selectedColor == null) return 'Please select a color';
-    if (selectedType == null) return 'Please select a type';
+    final l10n = currentAppLocalizations();
+    if (name.trim().isEmpty) return l10n.catEnterNameError;
+    if (selectedIcon == null) return l10n.catSelectIconError;
+    if (selectedColor == null) return l10n.catSelectColorError;
+    if (selectedType == null) return l10n.catSelectTypeError;
     return null;
   }
 

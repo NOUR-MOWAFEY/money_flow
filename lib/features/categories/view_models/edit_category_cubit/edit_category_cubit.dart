@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_icons.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -70,7 +71,7 @@ class EditCategoryCubit extends Cubit<EditCategoryState> {
       excludeCategoryKey: category.key,
     );
     if (!available) {
-      _emitFailure('A category with this name already exists.');
+      _emitFailure(currentAppLocalizations().catDuplicateNameError);
     }
     return available;
   }
@@ -85,7 +86,7 @@ class EditCategoryCubit extends Cubit<EditCategoryState> {
   Future<void> updateCategory() async {
     if (category.isDefault) {
       _emitFailure(
-        'Default categories cannot be modified',
+        currentAppLocalizations().catDefaultModifyError,
         resetToInitial: false,
       );
       return;
@@ -118,14 +119,17 @@ class EditCategoryCubit extends Cubit<EditCategoryState> {
       _emitSuccess();
     } catch (e) {
       log('Failed to update category: $e');
-      _emitFailure('Failed to update category', resetToInitial: false);
+      _emitFailure(
+        currentAppLocalizations().catUpdateError,
+        resetToInitial: false,
+      );
     }
   }
 
   Future<void> deleteCategory() async {
     if (category.isDefault) {
       _emitFailure(
-        'Default categories cannot be deleted',
+        currentAppLocalizations().catDefaultDeleteError,
         resetToInitial: false,
       );
       return;
@@ -139,7 +143,10 @@ class EditCategoryCubit extends Cubit<EditCategoryState> {
       _emitSuccess();
     } catch (e) {
       log('Failed to delete category: $e');
-      _emitFailure('Failed to delete category', resetToInitial: false);
+      _emitFailure(
+        currentAppLocalizations().catDeleteError,
+        resetToInitial: false,
+      );
     }
   }
 

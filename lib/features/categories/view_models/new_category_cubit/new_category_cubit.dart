@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_icons.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -60,7 +61,7 @@ class NewCategoryCubit extends Cubit<NewCategoryState> {
       name: state.name,
     );
     if (!available) {
-      _emitFailure('A category with this name already exists.');
+      _emitFailure(currentAppLocalizations().catDuplicateNameError);
     }
     return available;
   }
@@ -102,7 +103,10 @@ class NewCategoryCubit extends Cubit<NewCategoryState> {
       reset();
     } catch (e) {
       log('Failed to save category: $e');
-      _emitFailure('Failed to save category', resetToInitial: false);
+      _emitFailure(
+        currentAppLocalizations().catSaveError,
+        resetToInitial: false,
+      );
     }
   }
 

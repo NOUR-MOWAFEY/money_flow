@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 
@@ -74,16 +75,16 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const CustomText(
-              'Filter by Category',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            CustomText(
+              context.l10n.historyFilterByCategory,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Expanded(
               child: ListView(
                 children: [
                   _CategorySheetTile(
-                    title: 'All Categories',
+                    title: context.l10n.historyAllCategories,
                     icon: Icons.apps,
                     iconColor: palette.textSecondary,
                     avatarColor: palette.surfaceElevated,
@@ -96,7 +97,7 @@ class TransactionsHistoryCategorySheet extends StatelessWidget {
                   Divider(color: palette.divider),
                   ...categoryList.map((cat) {
                     return _CategorySheetTile(
-                      title: cat.title,
+                      title: context.localizedCategoryTitle(cat.title),
                       icon: cat.icon,
                       iconColor: cat.color.categoryIconColor,
                       avatarColor: cat.color.categoryContainerColor,

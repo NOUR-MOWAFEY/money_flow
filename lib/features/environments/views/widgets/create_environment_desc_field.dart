@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -10,11 +11,12 @@ class CreateEnvironmentDescField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          'Description (Optional)',
+          l10n.envDescLabel,
           style: TextStyle(
             fontSize: 14,
             color: context.palette.textSecondary,
@@ -25,7 +27,7 @@ class CreateEnvironmentDescField extends StatelessWidget {
         CustomTextFormFiled(
           controller: controller,
           textInputAction: .done,
-          hintText: 'e.g. Groceries and furniture budget',
+          hintText: l10n.envDescHint,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
           isNormalTextField: true,
           showPrefixIcon: false,

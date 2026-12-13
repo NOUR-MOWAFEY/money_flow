@@ -2,7 +2,9 @@ import 'dart:ui';
 
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/constants/app_currencies.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/home_widget/home_widget_models.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -14,6 +16,8 @@ class HomeWidgetSnapshotBuilder {
   const HomeWidgetSnapshotBuilder._();
 
   static HomeWidgetSnapshot build(HiveService hive) {
+    final l10n = localizationsForLanguage(hive.userStorage.appLanguage);
+    final rawCurrency = hive.userStorage.currentUser?.defaultCurrency ?? 'EGP';
     final pinnedMode = hive.pinnedCategoriesStorage.getMode();
     final quickCategories = _resolveQuickCategories(
       hive: hive,
@@ -37,7 +41,10 @@ class HomeWidgetSnapshotBuilder {
       settings: hive.userStorage.getHomeWidgetSettings(),
       quickCategories: quickCategories,
       pinnedMode: pinnedMode,
-      currency: hive.userStorage.currentUser?.defaultCurrency ?? 'EGP',
+      currency: rawCurrency,
+      currencyLabel: AppCurrencies.localizedSymbolByCode(rawCurrency, l10n),
+      localeCode: l10n.localeName,
+      l10n: l10n,
       primaryColorValue: palette.primary.toARGB32(),
       surfaceColorValue: palette.surface.toARGB32(),
       surfaceElevatedColorValue: palette.surfaceElevated.toARGB32(),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/home/views/widgets/total_balance_allocation_bar.dart';
 import 'package:money_flow/features/home/views/widgets/total_balance_breakdown_item.dart';
@@ -29,8 +30,12 @@ class TotalBalanceHeroCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.palette;
     final displayText = isHidden
-        ? '$currency ••••••'
-        : '${totalBalance < 0 ? '-' : ''}$currency ${totalBalance.abs().toStringAsFixed(2)}';
+        ? context.formatCurrency(currency, '••••••')
+        : context.formatCurrency(
+            currency,
+            totalBalance.abs().toStringAsFixed(2),
+            sign: totalBalance < 0 ? '-' : '',
+          );
 
     final positiveMain = mainBalance > 0 ? mainBalance : 0.0;
     final positiveEnv = environmentsBalance > 0 ? environmentsBalance : 0.0;
@@ -103,11 +108,15 @@ class TotalBalanceHeroCard extends StatelessWidget {
               Expanded(
                 child: TotalBalanceBreakdownItem(
                   dotColor: palette.primary,
-                  title: 'Main Ledger',
+                  title: context.l10n.totalBalanceMainLedger,
                   percentage: mainPctText,
                   amount: isHidden
                       ? '••••••'
-                      : '${mainBalance < 0 ? '-' : ''}$currency ${mainBalance.abs().toStringAsFixed(2)}',
+                      : context.formatCurrency(
+                          currency,
+                          mainBalance.abs().toStringAsFixed(2),
+                          sign: mainBalance < 0 ? '-' : '',
+                        ),
                 ),
               ),
               Container(
@@ -119,11 +128,14 @@ class TotalBalanceHeroCard extends StatelessWidget {
               Expanded(
                 child: TotalBalanceBreakdownItem(
                   dotColor: _environmentsColor,
-                  title: 'Environments',
+                  title: context.l10n.homeEnvironments,
                   percentage: envPctText,
                   amount: isHidden
                       ? '••••••'
-                      : '$currency ${environmentsBalance.toStringAsFixed(2)}',
+                      : context.formatCurrency(
+                          currency,
+                          environmentsBalance.toStringAsFixed(2),
+                        ),
                 ),
               ),
             ],

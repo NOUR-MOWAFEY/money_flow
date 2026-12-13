@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_sort_option.dart';
 
@@ -52,9 +53,9 @@ class TransactionsHistorySortSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const CustomText(
-              'Sort Transactions',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            CustomText(
+              context.l10n.historySortTransactions,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             ...TransactionSortOption.values.map((sortOption) {
@@ -66,7 +67,7 @@ class TransactionsHistorySortSheet extends StatelessWidget {
                   color: isSelected ? palette.primary : palette.textSecondary,
                 ),
                 title: CustomText(
-                  sortOption.label,
+                  sortOption.localizedLabel(context.l10n),
                   style: TextStyle(
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                     color: isSelected ? palette.primary : palette.text,

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/environments/view_models/environments_cubit/environments_state.dart';
@@ -24,7 +25,7 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
       emit(EnvironmentsSuccess(list));
     } catch (e) {
       if (!isClosed) {
-        emit(EnvironmentsFailure('Failed to load environments'));
+        emit(EnvironmentsFailure(currentAppLocalizations().envLoadError));
       }
     }
   }
@@ -65,7 +66,7 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
 
       loadEnvironments();
     } catch (_) {
-      emit(EnvironmentsFailure('Failed to create environment'));
+      emit(EnvironmentsFailure(currentAppLocalizations().envCreateError));
     }
   }
 
@@ -88,7 +89,7 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
       await hiveService.environmentStorage.closeEnvironment(environment);
       loadEnvironments();
     } catch (_) {
-      emit(EnvironmentsFailure('Failed to close environment'));
+      emit(EnvironmentsFailure(currentAppLocalizations().envCloseError));
     }
   }
 
@@ -103,7 +104,7 @@ class EnvironmentsCubit extends Cubit<EnvironmentsState> {
       );
       loadEnvironments();
     } catch (_) {
-      emit(EnvironmentsFailure('Failed to delete environment'));
+      emit(EnvironmentsFailure(currentAppLocalizations().envDeleteError));
     }
   }
 

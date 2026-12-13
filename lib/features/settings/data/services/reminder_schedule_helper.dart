@@ -1,4 +1,6 @@
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 typedef ReminderMessage = ({String title, String body});
 
@@ -15,48 +17,24 @@ class ReminderScheduleHelper {
     ReminderTime(hour: 19, minute: 0),
   ];
 
-  static const List<ReminderMessage> _morningMessages = [
-    (
-      title: 'Good morning! Any early spending?',
-      body: 'Log your coffee, breakfast, or commute in seconds.',
-    ),
-    (
-      title: 'Start your day on track',
-      body: 'Add any morning expenses before the day gets busy.',
-    ),
+  static List<ReminderMessage> _morningMessages(AppLocalizations l10n) => [
+    (title: l10n.reminderMorning1Title, body: l10n.reminderMorning1Body),
+    (title: l10n.reminderMorning2Title, body: l10n.reminderMorning2Body),
   ];
 
-  static const List<ReminderMessage> _afternoonMessages = [
-    (
-      title: 'Midday check-in',
-      body: 'Take 10 seconds to record your lunch or morning expenses.',
-    ),
-    (
-      title: 'Keep your balance accurate',
-      body: 'Any afternoon purchases or bills? Add them to Money Flow.',
-    ),
+  static List<ReminderMessage> _afternoonMessages(AppLocalizations l10n) => [
+    (title: l10n.reminderAfternoon1Title, body: l10n.reminderAfternoon1Body),
+    (title: l10n.reminderAfternoon2Title, body: l10n.reminderAfternoon2Body),
   ];
 
-  static const List<ReminderMessage> _eveningMessages = [
-    (
-      title: 'Evening expense check',
-      body: "Log today's spending while it's still fresh in mind.",
-    ),
-    (
-      title: 'Almost done for the day',
-      body: 'Did you have any evening expenses or income today?',
-    ),
+  static List<ReminderMessage> _eveningMessages(AppLocalizations l10n) => [
+    (title: l10n.reminderEvening1Title, body: l10n.reminderEvening1Body),
+    (title: l10n.reminderEvening2Title, body: l10n.reminderEvening2Body),
   ];
 
-  static const List<ReminderMessage> _nightMessages = [
-    (
-      title: 'Quick daily wrap-up',
-      body: "Did you log all of today's transactions in Money Flow?",
-    ),
-    (
-      title: 'Before you call it a night',
-      body: 'Record any last transactions to keep your reports accurate.',
-    ),
+  static List<ReminderMessage> _nightMessages(AppLocalizations l10n) => [
+    (title: l10n.reminderNight1Title, body: l10n.reminderNight1Body),
+    (title: l10n.reminderNight2Title, body: l10n.reminderNight2Body),
   ];
 
   static List<ReminderTime> resizeManualTimes(
@@ -117,16 +95,18 @@ class ReminderScheduleHelper {
   static ReminderMessage messageForSlot({
     required int slotIndex,
     required ReminderTime time,
+    AppLocalizations? l10n,
   }) {
+    final strings = l10n ?? currentAppLocalizations();
     final List<ReminderMessage> pool;
     if (time.hour >= 5 && time.hour < 12) {
-      pool = _morningMessages;
+      pool = _morningMessages(strings);
     } else if (time.hour >= 12 && time.hour < 17) {
-      pool = _afternoonMessages;
+      pool = _afternoonMessages(strings);
     } else if (time.hour >= 17 && time.hour < 21) {
-      pool = _eveningMessages;
+      pool = _eveningMessages(strings);
     } else {
-      pool = _nightMessages;
+      pool = _nightMessages(strings);
     }
 
     return pool[slotIndex % pool.length];

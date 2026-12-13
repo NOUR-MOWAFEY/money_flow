@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentCardBalanceRow extends StatelessWidget {
@@ -19,6 +20,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -26,7 +28,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             CustomText(
-              'Remaining',
+              l10n.envRemainingLabel,
               style: TextStyle(
                 fontSize: 11,
                 color: palette.textMuted,
@@ -34,7 +36,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             CustomText(
-              '$currency ${currentBalance.toStringAsFixed(2)}',
+              context.formatCurrency(currency, currentBalance.toStringAsFixed(2)),
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -47,7 +49,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             CustomText(
-              'Allocated',
+              l10n.envAllocatedLabel,
               style: TextStyle(
                 fontSize: 11,
                 color: palette.textMuted,
@@ -55,7 +57,7 @@ class EnvironmentCardBalanceRow extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             CustomText(
-              '$currency ${initialAmount.toStringAsFixed(2)}',
+              context.formatCurrency(currency, initialAmount.toStringAsFixed(2)),
               style: TextStyle(
                 fontSize: 14,
                 color: palette.textSecondary,

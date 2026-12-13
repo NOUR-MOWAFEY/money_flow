@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
 import 'package:money_flow/features/security/data/services/biometric_service.dart';
@@ -28,9 +29,9 @@ class SecuritySettingsView extends StatelessWidget {
         biometricService: biometricService ?? BiometricService(),
         settingsService: settingsService ?? AppLockSettingsService(),
       ),
-      child: const Scaffold(
-        appBar: CustomAppBar(title: 'Security'),
-        body: SecuritySettingsViewBody(),
+      child: Scaffold(
+        appBar: CustomAppBar(title: context.l10n.secTitle),
+        body: const SecuritySettingsViewBody(),
       ),
     );
   }

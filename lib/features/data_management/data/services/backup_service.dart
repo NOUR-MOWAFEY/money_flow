@@ -5,6 +5,7 @@ import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:intl/intl.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
@@ -34,7 +35,7 @@ class BackupService {
     Map<String, dynamic>? userMap,
   }) _collectBackupPayload(Set<BackupType> selectedTypes) {
     if (selectedTypes.isEmpty) {
-      throw Exception('No data selected for backup');
+      throw Exception(currentAppLocalizations().dmNoDataForBackupError);
     }
 
     final backupPayload = <String, dynamic>{
@@ -107,6 +108,7 @@ class BackupService {
           themePrimaryColorValue: userStorage.themePrimaryColorValue,
           homeWidgetSettings: userStorage.getHomeWidgetSettings(),
           reminderSettings: userStorage.getReminderSettings(),
+          appLanguage: userStorage.appLanguage,
         );
         dataMap[BackupType.userProfile.keyName] = userMap;
       }
@@ -186,7 +188,7 @@ class BackupService {
     final fileName = 'money_flow_backup_$timestamp.json';
 
     final uri = await FilePicker.saveFile(
-      dialogTitle: 'Save Backup File',
+      dialogTitle: currentAppLocalizations().dmSaveBackupDialogTitle,
       fileName: fileName,
       bytes: bytes,
       mimeType: 'application/json',

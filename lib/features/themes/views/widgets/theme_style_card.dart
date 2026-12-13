@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 
@@ -59,7 +60,7 @@ class ThemeStyleCard extends StatelessWidget {
                     children: [
                       Flexible(
                         child: CustomText(
-                          style.label,
+                          style.localizedLabel(context.l10n),
                           maxLines: 1,
                           style: const TextStyle(
                             fontSize: 13,
@@ -70,7 +71,7 @@ class ThemeStyleCard extends StatelessWidget {
                       if (style.isDefault) ...[
                         const SizedBox(width: 4),
                         CustomText(
-                          '• Default',
+                          context.l10n.themeDefaultTag,
                           color: activePalette.textMuted,
                           style: const TextStyle(fontSize: 10),
                         ),
@@ -79,7 +80,7 @@ class ThemeStyleCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 2),
                   CustomText(
-                    style.subtitle,
+                    style.localizedSubtitle(context.l10n),
                     maxLines: 1,
                     color: activePalette.textMuted,
                     style: const TextStyle(fontSize: 11),

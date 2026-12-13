@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 import 'package:money_flow/features/budget/views/budget_history_view.dart';
 
@@ -12,16 +13,16 @@ class BudgetHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Expanded(
+        Expanded(
           child: ViewHeader(
-            title: 'Budget',
-            subtitle: 'Set spending limits and track your progress',
+            title: context.l10n.budgetTitle,
+            subtitle: context.l10n.budgetSubtitle,
           ),
         ),
         Padding(
           padding: const EdgeInsets.only(top: AppDimensions.mainViewsTopSpace),
           child: IconButton(
-            tooltip: 'Budget History',
+            tooltip: context.l10n.budgetHistoryTooltip,
             style: IconButton.styleFrom(
               backgroundColor: context.palette.surface,
               shape: RoundedRectangleBorder(

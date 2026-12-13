@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class EnvironmentStatusBadge extends StatelessWidget {
@@ -25,7 +26,7 @@ class EnvironmentStatusBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
       ),
       child: CustomText(
-        isClosed ? 'Closed' : 'Active',
+        isClosed ? context.l10n.envClosed : context.l10n.envStatusActive,
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,

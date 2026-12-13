@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
 import 'package:money_flow/features/security/data/security_constants.dart';
 import 'package:money_flow/features/security/views/widgets/security_settings_tile.dart';
@@ -19,13 +20,14 @@ class AppLockTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lengthLabel = SecurityConstants.pinLengthLabel(pinLength);
+    final l10n = context.l10n;
 
     return SecuritySettingsTile(
       icon: FontAwesomeIcons.shieldHalved,
-      title: 'App Lock',
+      title: l10n.secAppLock,
       subtitle: isAppLockEnabled
-          ? 'App is protected with $lengthLabel PIN'
-          : 'Enable $lengthLabel PIN to secure the app',
+          ? l10n.secAppLockActive(lengthLabel)
+          : l10n.secAppLockInactive(lengthLabel),
       isActive: isAppLockEnabled,
       trailing: CustomSwitch(value: isAppLockEnabled, onChanged: onToggle),
     );

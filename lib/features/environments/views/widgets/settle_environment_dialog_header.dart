@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class SettleEnvironmentDialogHeader extends StatelessWidget {
@@ -6,18 +7,18 @@ class SettleEnvironmentDialogHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        Icon(
+        const Icon(
           Icons.check_circle_outline_rounded,
           size: 70,
           color: Colors.green,
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         CustomText(
-          'Settle & Close',
+          context.l10n.envSettleCloseHeader,
           textAlign: TextAlign.center,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),

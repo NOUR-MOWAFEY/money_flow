@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
@@ -30,8 +31,8 @@ class RestoreCubit extends Cubit<RestoreState> {
       if (isClosed) return;
 
       if (payload.availableTypes.isEmpty) {
-        emit(const RestoreFailure(
-          errorMessage: 'This backup file does not contain any restorable data.',
+        emit(RestoreFailure(
+          errorMessage: currentAppLocalizations().dmNoRestorableDataError,
         ));
         return;
       }
@@ -56,8 +57,8 @@ class RestoreCubit extends Cubit<RestoreState> {
       );
 
       if (payload.availableTypes.isEmpty) {
-        emit(const RestoreFailure(
-          errorMessage: 'This backup file does not contain any restorable data.',
+        emit(RestoreFailure(
+          errorMessage: currentAppLocalizations().dmNoRestorableDataError,
         ));
         return;
       }
@@ -109,7 +110,7 @@ class RestoreCubit extends Cubit<RestoreState> {
 
     if (current.selectedTypes.isEmpty) {
       emit(RestoreFailure(
-        errorMessage: 'Please select at least one item type to restore.',
+        errorMessage: currentAppLocalizations().dmSelectAtLeastOneRestoreType,
         payload: current.payload,
       ));
       return;

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/category_net_item.dart';
 import 'package:money_flow/features/reports/data/reports_statistics_helper.dart';
@@ -23,8 +24,11 @@ class CategoryNetTile extends StatelessWidget {
     final isPositive = item.isNetIncome;
     final amountColor = isPositive ? _incomeColor : AppColors.error;
     final sign = isPositive ? '+' : '-';
-    final netText =
-        '$sign$currency ${ReportsStatisticsHelper.formatAmount(item.netAmount.abs())}';
+    final netText = context.formatCurrency(
+      currency,
+      ReportsStatisticsHelper.formatAmount(item.netAmount.abs()),
+      sign: sign,
+    );
 
     return Row(
       children: [
@@ -42,7 +46,7 @@ class CategoryNetTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                item.title,
+                context.localizedCategoryTitle(item.title),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -53,7 +57,7 @@ class CategoryNetTile extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                _subtitle(),
+                context.localizeDigits(_subtitle(context)),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, color: palette.textMuted),
@@ -71,15 +75,17 @@ class CategoryNetTile extends StatelessWidget {
     );
   }
 
-  String _subtitle() {
-    final countLabel = item.transactionCount == 1
-        ? '1 transaction'
-        : '${item.transactionCount} transactions';
+  String _subtitle(BuildContext context) {
+    final l10n = context.l10n;
+    final countLabel = l10n.reportsTransactionCount(item.transactionCount);
     if (item.totalIncome > 0 && item.totalExpense > 0) {
       final inc = ReportsStatisticsHelper.formatAmount(item.totalIncome);
       final exp = ReportsStatisticsHelper.formatAmount(item.totalExpense);
       return '+$inc • -$exp';
     }
-    return '${item.isNetIncome ? 'Net Income' : 'Net Expense'} • $countLabel';
+    final netLabel = item.isNetIncome
+        ? l10n.reportsNetIncome
+        : l10n.reportsNetExpense;
+    return '$netLabel • $countLabel';
   }
 }

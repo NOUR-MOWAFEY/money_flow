@@ -41,9 +41,17 @@ object PendingTransactionsStore {
         WidgetPrefsRepository.clearPendingAmountSelection(context)
 
         val sign = if (category.isExpense) "-" else "+"
-        val currency = WidgetPrefsRepository.getCurrency(context)
-        val compact = WidgetFormatters.formatCompactAmount(amount)
-        return "Added ${category.title} $sign$compact $currency ✓"
+        val isArabic = WidgetPrefsRepository.isArabic(context)
+        val currencyLabel = WidgetPrefsRepository.getCurrencyLabel(context)
+        val compact = WidgetFormatters.formatCompactAmount(amount, useArabicDigits = isArabic)
+        val formattedAmount = if (isArabic) {
+            "\u200E$currencyLabel \u200E$compact $sign"
+        } else {
+            "$sign$compact $currencyLabel"
+        }
+        return WidgetPrefsRepository.getAddedToastTemplate(context)
+            .replace("{category}", category.displayTitle)
+            .replace("{amount}", formattedAmount)
     }
 
     @Synchronized

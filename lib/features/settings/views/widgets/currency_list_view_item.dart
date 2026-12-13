@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/currency_model.dart';
 import 'package:money_flow/features/settings/view_model/currency_picker_cubit/currency_picker_cubit.dart';
@@ -110,14 +111,14 @@ class _CurrencyTitles extends StatelessWidget {
       children: [
         // name
         CustomText(
-          currency.name,
+          currency.localizedName(context.l10n),
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 4),
 
         // symbol
-        CustomText(currency.code),
+        CustomText(currency.localizedSymbol(context.l10n)),
       ],
     );
   }

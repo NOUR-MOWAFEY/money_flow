@@ -1,8 +1,10 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 class BudgetHistoryChartHelper {
   static const Color limitColor = Color(0xFF4A90D9);
@@ -11,7 +13,9 @@ class BudgetHistoryChartHelper {
     required List<BudgetPeriodHistory> chartPeriods,
     required String currency,
     required ValueChanged<int> onTouchIndexChanged,
+    AppLocalizations? l10n,
   }) {
+    final strings = l10n ?? currentAppLocalizations();
     return BarTouchData(
       enabled: true,
       touchTooltipData: BarTouchTooltipData(
@@ -24,12 +28,14 @@ class BudgetHistoryChartHelper {
         getTooltipItem: (group, _, rod, rodIndex) {
           final item = chartPeriods[group.x];
           final isLimit = rodIndex == 0;
-          final label = isLimit ? 'Limit' : 'Spent (${item.percentage}%)';
+          final label = isLimit
+              ? strings.budgetHistoryTooltipLimit
+              : strings.budgetHistoryTooltipSpent(item.percentage);
           final value = isLimit ? item.totalLimit : item.totalSpent;
           final color = isLimit ? limitColor : item.statusColor;
 
           return BarTooltipItem(
-            '${item.label}\n',
+            '${formatDigitsForLocale(item.label, strings)}\n',
             TextStyle(
               color: AppColors.palette.textSecondary,
               fontSize: 12,
@@ -37,7 +43,10 @@ class BudgetHistoryChartHelper {
             ),
             children: [
               TextSpan(
-                text: '$label: $currency ${value.toStringAsFixed(0)}',
+                text: formatDigitsForLocale(
+                  '$label: ${formatCurrencyAmount(currency, value.toStringAsFixed(0), l10n: strings)}',
+                  strings,
+                ),
                 style: TextStyle(
                   color: color,
                   fontSize: 13,

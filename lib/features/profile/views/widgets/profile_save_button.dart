@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 class ProfileSaveButton extends StatelessWidget {
@@ -15,7 +16,7 @@ class ProfileSaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      title: isSaving ? '' : 'Save Changes',
+      title: isSaving ? '' : context.l10n.profileSaveChanges,
       onTap: isSaving ? null : onTap,
       child: isSaving
           ? Center(

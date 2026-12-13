@@ -42,6 +42,13 @@ class CustomSlidable extends StatelessWidget {
   List<Widget> _slidableChildren(BuildContext context) {
     final isLinked =
         isEnvironmentActive ?? (transactionModel?.isEnvironmentActive() ?? false);
+    final textDirection = Directionality.of(context);
+    final startBorderRadius = const BorderRadiusDirectional.horizontal(
+      start: Radius.circular(16),
+    ).resolve(textDirection);
+    final endBorderRadius = const BorderRadiusDirectional.horizontal(
+      end: Radius.circular(16),
+    ).resolve(textDirection);
 
     return [
       SlidableAction(
@@ -62,10 +69,7 @@ class CustomSlidable extends StatelessWidget {
             isLinked ? Colors.blueGrey.shade700 : const Color(0xFFFE4A49),
         foregroundColor: Colors.white,
         icon: isLinked ? Icons.lock_outline_rounded : Icons.delete,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(16),
-          bottomLeft: Radius.circular(16),
-        ),
+        borderRadius: startBorderRadius,
       ),
       SlidableAction(
         onPressed: (ctx) {
@@ -88,10 +92,7 @@ class CustomSlidable extends StatelessWidget {
             ? Colors.blueGrey.shade600
             : const Color.fromARGB(255, 73, 188, 254),
         foregroundColor: Colors.white,
-        borderRadius: const BorderRadius.only(
-          topRight: Radius.circular(16),
-          bottomRight: Radius.circular(16),
-        ),
+        borderRadius: endBorderRadius,
         icon: isLinked ? Icons.info_outline_rounded : Icons.edit_rounded,
       ),
     ];

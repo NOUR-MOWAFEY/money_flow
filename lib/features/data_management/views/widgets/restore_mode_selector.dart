@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/data_management/data/models/restore_mode.dart';
 import 'package:money_flow/features/data_management/views/widgets/restore_mode_option_tile.dart';
@@ -17,18 +18,18 @@ class RestoreModeSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText(
-          'Restore Mode',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        CustomText(
+          l10n.dmRestoreMode,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 10),
         RestoreModeOptionTile(
-          title: 'Merge with Existing Data',
-          subtitle:
-              'Keep current data and add records from backup without deleting anything.',
+          title: l10n.dmRestoreMergeTitle,
+          subtitle: l10n.dmRestoreMergeDesc,
           icon: Icons.merge_type_rounded,
           isSelected: currentMode == RestoreMode.merge,
           isBusy: isBusy,
@@ -36,9 +37,8 @@ class RestoreModeSelector extends StatelessWidget {
         ),
         const SizedBox(height: 10),
         RestoreModeOptionTile(
-          title: 'Replace Existing Data',
-          subtitle:
-              'Erase current records for selected types and replace them with backup items.',
+          title: l10n.dmRestoreReplaceTitle,
+          subtitle: l10n.dmRestoreReplaceDesc,
           icon: Icons.swap_horiz_rounded,
           isSelected: currentMode == RestoreMode.replace,
           isDestructive: true,

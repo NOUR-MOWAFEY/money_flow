@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class DeleteCategoryDialogHeader extends StatelessWidget {
@@ -7,20 +8,20 @@ class DeleteCategoryDialogHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       children: [
-        Icon(
+        const Icon(
           CupertinoIcons.exclamationmark_circle,
           size: 80,
           color: AppColors.error,
         ),
 
-        SizedBox(height: 6),
+        const SizedBox(height: 6),
 
         CustomText(
-          'Are you sure ?',
+          context.l10n.commonAreYouSure,
           textAlign: .center,
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
       ],
     );

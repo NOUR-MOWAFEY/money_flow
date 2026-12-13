@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 class TopUpButton extends StatelessWidget {
@@ -19,7 +20,7 @@ class TopUpButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      title: 'Add Funds',
+      title: context.l10n.envAddFundsButton,
       color: context.palette.primary,
       onTap: () {
         if (!formKey.currentState!.validate()) return;

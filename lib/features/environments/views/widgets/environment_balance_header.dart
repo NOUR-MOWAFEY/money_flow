@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -22,7 +23,9 @@ class EnvironmentBalanceHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
     final cardColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
 
@@ -46,7 +49,9 @@ class EnvironmentBalanceHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               CustomText(
-                isClosed ? 'Final Balance (Closed)' : 'Current Balance',
+                isClosed
+                    ? context.l10n.envFinalBalanceClosed
+                    : context.l10n.homeCurrentBalance,
                 style: TextStyle(
                   fontSize: 13,
                   color: palette.textMuted,
@@ -64,7 +69,7 @@ class EnvironmentBalanceHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: CustomText(
-                    'Closed',
+                    context.l10n.envClosed,
                     style: TextStyle(
                       fontSize: 11,
                       color: palette.textMuted,
@@ -80,7 +85,10 @@ class EnvironmentBalanceHeader extends StatelessWidget {
           FittedBox(
             fit: BoxFit.scaleDown,
             child: CustomText(
-              '$currency ${environment.currentBalance.toStringAsFixed(2)}',
+              context.formatCurrency(
+                currency,
+                environment.currentBalance.toStringAsFixed(2),
+              ),
               style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.bold,

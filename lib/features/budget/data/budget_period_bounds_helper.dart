@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
 
 /// Calendar period window and formatting helpers for weekly/monthly budgets.
@@ -55,27 +56,29 @@ class BudgetPeriodBoundsHelper {
     DateTime end,
     BudgetPeriod period,
   ) {
+    final locale = currentIntlLocale();
     switch (period) {
       case BudgetPeriod.monthly:
-        return DateFormat('MMMM yyyy').format(start);
+        return DateFormat('MMMM yyyy', locale).format(start);
       case BudgetPeriod.weekly:
         if (start.year != end.year) {
-          return '${DateFormat('MMM d, yyyy').format(start)} – ${DateFormat('MMM d, yyyy').format(end)}';
+          return '${DateFormat('MMM d, yyyy', locale).format(start)} – ${DateFormat('MMM d, yyyy', locale).format(end)}';
         }
         if (start.month != end.month) {
-          return '${DateFormat('MMM d').format(start)} – ${DateFormat('MMM d, yyyy').format(end)}';
+          return '${DateFormat('MMM d', locale).format(start)} – ${DateFormat('MMM d, yyyy', locale).format(end)}';
         }
-        return '${DateFormat('MMM d').format(start)} – ${DateFormat('d, yyyy').format(end)}';
+        return '${DateFormat('MMM d', locale).format(start)} – ${DateFormat('d, yyyy', locale).format(end)}';
     }
   }
 
   /// Formats a compact label suitable for chart axes.
   static String formatShortLabel(DateTime start, BudgetPeriod period) {
+    final locale = currentIntlLocale();
     switch (period) {
       case BudgetPeriod.monthly:
-        return DateFormat('MMM').format(start);
+        return DateFormat('MMM', locale).format(start);
       case BudgetPeriod.weekly:
-        return DateFormat('d/M').format(start);
+        return DateFormat('d/M', locale).format(start);
     }
   }
 }

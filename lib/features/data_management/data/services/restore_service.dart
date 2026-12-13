@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/features/data_management/data/models/backup_payload.dart';
@@ -40,7 +41,7 @@ class RestoreService {
     required RestoreMode mode,
   }) async {
     if (selectedTypes.isEmpty) {
-      throw Exception('Please select at least one item type to restore.');
+      throw Exception(currentAppLocalizations().dmSelectAtLeastOneRestoreType);
     }
 
     if (selectedTypes.contains(BackupType.categories) &&
@@ -249,6 +250,9 @@ class RestoreService {
     }
     if (payload.homeWidgetSettings != null) {
       await userStorage.saveHomeWidgetSettings(payload.homeWidgetSettings!);
+    }
+    if (payload.appLanguage != null) {
+      await userStorage.setAppLanguage(payload.appLanguage!);
     }
     if (payload.reminderSettings != null) {
       await userStorage.saveReminderSettings(payload.reminderSettings!);

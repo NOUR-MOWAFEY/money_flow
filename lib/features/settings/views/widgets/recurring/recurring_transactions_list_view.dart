@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/views/widgets/recurring/recurring_animated_tile.dart';
 import 'package:money_flow/features/settings/views/widgets/recurring/recurring_section_header.dart';
@@ -19,6 +20,7 @@ class RecurringTransactionsListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     if (active.isEmpty && inactive.isEmpty) {
       return const RecurringTransactionsEmptyListView();
     }
@@ -33,7 +35,7 @@ class RecurringTransactionsListView extends StatelessWidget {
         if (active.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: RecurringSectionHeader(
-              label: 'Active',
+              label: l10n.envStatusActive,
               count: active.length,
               color: palette.primary,
               icon: Icons.check_circle_rounded,
@@ -58,7 +60,7 @@ class RecurringTransactionsListView extends StatelessWidget {
         if (inactive.isNotEmpty) ...[
           SliverToBoxAdapter(
             child: RecurringSectionHeader(
-              label: 'Inactive',
+              label: l10n.recurringInactiveStatus,
               count: inactive.length,
               color: palette.textMuted,
               icon: Icons.pause_circle_outline_rounded,

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/services/reminder_schedule_helper.dart';
@@ -16,9 +17,6 @@ class NotificationService {
   static final NotificationService instance = NotificationService._();
 
   static const String _channelId = 'daily_transaction_reminders';
-  static const String _channelName = 'Daily Transaction Reminders';
-  static const String _channelDescription =
-      'Reminders to log your daily income and expenses';
   static const String addTransactionPayload = 'add_transaction';
   static const int _baseNotificationId = 100;
 
@@ -185,15 +183,16 @@ class NotificationService {
     required tz.TZDateTime scheduledDate,
     required AndroidScheduleMode scheduleMode,
   }) async {
-    const details = NotificationDetails(
+    final l10n = currentAppLocalizations();
+    final details = NotificationDetails(
       android: AndroidNotificationDetails(
         _channelId,
-        _channelName,
-        channelDescription: _channelDescription,
+        l10n.notifChannelName,
+        channelDescription: l10n.notifChannelDescription,
         importance: Importance.high,
         priority: Priority.high,
       ),
-      iOS: DarwinNotificationDetails(),
+      iOS: const DarwinNotificationDetails(),
     );
 
     try {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions/views/widgets/amount_field.dart';
 
@@ -12,9 +13,9 @@ class RecurringAmountField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText(
-          'Amount: ',
-          style: TextStyle(fontWeight: FontWeight.w600),
+        CustomText(
+          context.l10n.recurringAmountLabel,
+          style: const TextStyle(fontWeight: FontWeight.w600),
         ),
 
         const SizedBox(height: 12),

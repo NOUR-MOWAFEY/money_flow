@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/home/views/total_balance_view.dart';
 import 'package:money_flow/features/home/views/widgets/current_balance_text.dart';
@@ -18,14 +19,16 @@ class HomeViewAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+
     return Tooltip(
-      message: 'View total balance details',
+      message: l10n.homeViewTotalBalanceTooltip,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _openTotalBalance(context),
         child: FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.bottomLeft,
+          alignment: AlignmentDirectional.bottomStart,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -34,7 +37,7 @@ class HomeViewAppBar extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   CustomText(
-                    'Current Balance',
+                    l10n.homeCurrentBalance,
                     style: TextStyle(
                       fontSize: 14,
                       color: context.palette.textSecondary,
@@ -62,11 +65,11 @@ class HomeViewAppBar extends StatelessWidget {
                   if (state is TransactionsSuccess) {
                     return CurrentBalanceText(balance: state.balance);
                   } else if (state is TransactionsFailure) {
-                    return const CurrentBalanceText(
-                      text: 'Failed to load balance',
+                    return CurrentBalanceText(
+                      text: l10n.homeFailedLoadBalance,
                     );
                   }
-                  return const CurrentBalanceText(text: 'Loading...');
+                  return CurrentBalanceText(text: l10n.homeLoadingBalance);
                 },
               ),
             ],

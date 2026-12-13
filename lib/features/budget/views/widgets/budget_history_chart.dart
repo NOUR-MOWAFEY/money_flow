@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period_history.dart';
 import 'package:money_flow/features/budget/views/widgets/history/budget_history_chart_helper.dart';
@@ -51,7 +52,7 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomText(
-            'Spent vs Budget Limit',
+            context.l10n.budgetHistorySpentVsLimit,
             color: palette.text,
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
           ),
@@ -68,6 +69,7 @@ class _BudgetHistoryChartState extends State<BudgetHistoryChart> {
                 barTouchData: BudgetHistoryChartHelper.buildTouchData(
                   chartPeriods: chartPeriods,
                   currency: widget.currency,
+                  l10n: context.l10n,
                   onTouchIndexChanged: (index) {
                     if (_touchedGroupIndex != index) {
                       setState(() => _touchedGroupIndex = index);

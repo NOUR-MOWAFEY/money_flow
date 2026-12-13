@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -21,7 +22,9 @@ class EnvironmentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
     final cardColor = Color(environment.colorValue);
     final isClosed = environment.isClosed;
 

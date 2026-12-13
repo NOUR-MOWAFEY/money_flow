@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/icon_resolver.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -15,12 +16,13 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final envColor = Color(environment.colorValue);
     final subtitle = environment.description.isNotEmpty
         ? environment.description
         : (environment.deductedFromMain
-            ? 'Deducted from Main'
-            : 'Not deducted from Main');
+            ? l10n.envDeductedFromMain
+            : l10n.envNotDeductedFromMain);
 
     return Row(
       children: [
@@ -73,7 +75,7 @@ class EnvironmentBalanceItemInfo extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: CustomText(
-                        'Closed',
+                        l10n.envClosed,
                         color: palette.textMuted,
                         style: TextStyle(fontSize: 10, color: palette.textMuted),
                       ),

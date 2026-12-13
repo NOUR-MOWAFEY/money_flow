@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/features/data_management/view_model/backup_cubit/backup_cubit.dart';
@@ -15,7 +16,7 @@ class BackupExportButton extends StatelessWidget {
     if (cubit.noneSelected) {
       ShowToastification.warning(
         context,
-        'Please select at least one item to back up.',
+        context.l10n.dmSelectAtLeastOneBackup,
       );
       return;
     }
@@ -40,7 +41,7 @@ class BackupExportButton extends StatelessWidget {
         bottom: AppDimensions.viewBottomSpace,
       ),
       child: CustomButton(
-        title: 'Export JSON File',
+        title: context.l10n.dmExportJsonFile,
         onTap: isExporting ? null : () => _onExportPressed(context),
         child: isExporting
             ? const Center(

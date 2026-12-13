@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/utils/text_input_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -42,11 +43,12 @@ class _EditQuickAmountDialogState extends State<EditQuickAmountDialog> {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return AlertDialog(
       backgroundColor: palette.bg,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
       title: CustomText(
-        'Quick Amount #${widget.index + 1}',
+        l10n.widgetQuickAmountTitle(widget.index + 1),
         style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
       content: CustomTextFormFiled(
@@ -54,19 +56,19 @@ class _EditQuickAmountDialogState extends State<EditQuickAmountDialog> {
         autofocus: true,
         showCursor: true,
         showPrefixIcon: false,
-        hintText: 'Enter amount (${widget.currency})',
+        hintText: l10n.widgetEnterAmountHint(widget.currency),
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         formatter: [InputFormatters.maxDigitsFormatter()],
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: CustomText('Cancel', color: palette.textMuted),
+          child: CustomText(l10n.commonCancel, color: palette.textMuted),
         ),
         TextButton(
           onPressed: _submit,
           child: CustomText(
-            'Save',
+            l10n.commonSave,
             color: palette.primary,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
@@ -78,7 +80,10 @@ class _EditQuickAmountDialogState extends State<EditQuickAmountDialog> {
   void _submit() {
     final parsed = double.tryParse(_controller.text.trim());
     if (parsed == null || parsed <= 0) {
-      ShowToastification.warning(context, 'Enter an amount greater than 0');
+      ShowToastification.warning(
+        context,
+        context.l10n.widgetAmountPositiveWarning,
+      );
       return;
     }
     Navigator.of(context).pop(parsed);

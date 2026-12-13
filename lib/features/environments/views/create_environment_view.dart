@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
@@ -24,7 +25,9 @@ class CreateEnvironmentView extends StatelessWidget {
         onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
         child: Scaffold(
           appBar: CustomAppBar(
-            title: isEditing ? 'Edit Environment' : 'New Environment',
+            title: isEditing
+                ? context.l10n.envEditTitle
+                : context.l10n.envNewTitle,
           ),
           body: const CreateEnvironmentViewBody(),
         ),

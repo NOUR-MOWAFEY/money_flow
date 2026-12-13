@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/onboarding/data/models/onboarding_slide_model.dart';
 import 'package:money_flow/features/onboarding/view_model/onboarding_cubit/onboarding_cubit.dart';
@@ -86,7 +87,7 @@ class _OnboardingViewBodyState extends State<OnboardingViewBody> {
                 controller: _pageController,
                 onPageChanged: (index) => cubit.setPage(index),
                 children: [
-                  ...OnboardingSlideModel.defaultSlides.map(
+                  ...OnboardingSlideModel.localizedSlides(context.l10n).map(
                     (slide) => OnboardingSlideWidget(slide: slide),
                   ),
                   OnboardingSetupStep(nameController: _nameController),

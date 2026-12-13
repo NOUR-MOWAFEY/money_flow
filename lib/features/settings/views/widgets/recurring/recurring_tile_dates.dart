@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -15,19 +16,22 @@ class RecurringTileDates extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         _DateLabel(
           icon: Icons.event_outlined,
-          prefix: 'From: ',
+          prefix: l10n.recurringFromPrefix,
           text: DateFormatter.ddmy(startDate),
         ),
         const SizedBox(height: 6),
         _DateLabel(
           icon: Icons.event_busy_outlined,
-          prefix: 'Until: ',
-          text: endDate != null ? DateFormatter.ddmy(endDate!) : 'No end date',
+          prefix: l10n.recurringUntilPrefix,
+          text: endDate != null
+              ? DateFormatter.ddmy(endDate!)
+              : l10n.recurringNoEndDate,
         ),
       ],
     );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/features/data_management/view_model/reset_cubit/reset_cubit.dart';
@@ -16,7 +17,7 @@ class ResetButton extends StatelessWidget {
     if (cubit.noneSelected) {
       ShowToastification.warning(
         context,
-        'Please select at least one item to reset.',
+        context.l10n.dmSelectAtLeastOneReset,
       );
       return;
     }
@@ -41,7 +42,7 @@ class ResetButton extends StatelessWidget {
         bottom: AppDimensions.viewBottomSpace,
       ),
       child: CustomButton(
-        title: 'Reset Selected Data',
+        title: context.l10n.dmResetSelectedData,
         color: AppColors.error,
         onTap: isBusy ? null : () => _onResetPressed(context),
         child: isBusy

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/profile/view_model/profile_cubit/profile_state.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
@@ -21,7 +22,9 @@ class ProfileCubit extends Cubit<ProfileState> {
   void loadProfile() {
     emit(state.copyWith(isLoading: true));
     final user = HiveService.getUserModel();
-    final name = user?.name.isNotEmpty == true ? user!.name : 'User';
+    final name = user?.name.isNotEmpty == true
+        ? user!.name
+        : currentAppLocalizations().settingsUserDefault;
     final imagePath = user?.imagePath;
     final currency = user?.defaultCurrency ?? 'EGP';
 
@@ -72,7 +75,7 @@ class ProfileCubit extends Cubit<ProfileState> {
     } catch (_) {
       emit(
         state.copyWith(
-          errorMessage: 'Failed to pick image. Please check permissions.',
+          errorMessage: currentAppLocalizations().profilePickImageError,
         ),
       );
     }
@@ -89,7 +92,11 @@ class ProfileCubit extends Cubit<ProfileState> {
   Future<bool> saveProfile() async {
     final trimmedName = state.name.trim();
     if (trimmedName.isEmpty) {
-      emit(state.copyWith(errorMessage: 'Please enter your name'));
+      emit(
+        state.copyWith(
+          errorMessage: currentAppLocalizations().profileEnterNameError,
+        ),
+      );
       return false;
     }
 
@@ -127,7 +134,7 @@ class ProfileCubit extends Cubit<ProfileState> {
       emit(
         state.copyWith(
           isSaving: false,
-          errorMessage: 'Failed to save profile. Please try again.',
+          errorMessage: currentAppLocalizations().profileSaveError,
         ),
       );
       return false;

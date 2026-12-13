@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -17,6 +18,7 @@ class CreateEnvironmentNameField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -24,7 +26,7 @@ class CreateEnvironmentNameField extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             CustomText(
-              'Environment Name',
+              l10n.envNameLabel,
               style: TextStyle(
                 fontSize: 14,
                 color: palette.textSecondary,
@@ -32,7 +34,7 @@ class CreateEnvironmentNameField extends StatelessWidget {
               ),
             ),
             CustomText(
-              'Max $maxLength chars',
+              l10n.envMaxChars(maxLength),
               style: TextStyle(
                 fontSize: 12,
                 color: palette.textSubtle,
@@ -44,7 +46,7 @@ class CreateEnvironmentNameField extends StatelessWidget {
         CustomTextFormFiled(
           controller: controller,
           textInputAction: .done,
-          hintText: 'e.g. Home Shopping, Vacation',
+          hintText: l10n.envNameHint,
           padding: const EdgeInsets.symmetric(
             horizontal: 16,
             vertical: 18,
@@ -60,10 +62,10 @@ class CreateEnvironmentNameField extends StatelessWidget {
           ],
           validator: (val) {
             if (val == null || val.trim().isEmpty) {
-              return 'Please enter a name';
+              return l10n.envEnterNameError;
             }
             if (val.trim().length > maxLength) {
-              return 'Name cannot exceed $maxLength characters';
+              return l10n.envMaxCharsError(maxLength);
             }
             return null;
           },

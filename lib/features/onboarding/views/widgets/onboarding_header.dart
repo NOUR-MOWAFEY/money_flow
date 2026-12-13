@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class OnboardingHeader extends StatelessWidget {
@@ -15,12 +16,13 @@ class OnboardingHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
       child: Row(
         children: [
           CustomText(
-            'MoneyFlow',
+            l10n.onboardingBrandName,
             color: palette.primary,
             style: const TextStyle(
               fontSize: 18,
@@ -36,7 +38,7 @@ class OnboardingHeader extends StatelessWidget {
                 fixedSize: const Size.fromHeight(50),
               ),
               child: CustomText(
-                'Skip',
+                l10n.onboardingSkip,
                 style: TextStyle(
                   fontSize: 14,
                   color: palette.textMuted,

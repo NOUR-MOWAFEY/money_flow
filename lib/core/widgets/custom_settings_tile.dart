@@ -38,6 +38,7 @@ class CustomSettingsTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final row = Row(
       children: [
         CircleAvatar(
@@ -70,7 +71,9 @@ class CustomSettingsTile extends StatelessWidget {
         ] else if (showChevronWhenNoTrailing) ...[
           const SizedBox(width: 4),
           FaIcon(
-            FontAwesomeIcons.chevronRight,
+            isRtl
+                ? FontAwesomeIcons.chevronLeft
+                : FontAwesomeIcons.chevronRight,
             size: 16,
             color: palette.iconMuted,
           ),

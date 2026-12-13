@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -9,6 +10,7 @@ class ProfileOverviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final transactionsCount = HiveService.instance.transactionCount;
     final budgetsCount = HiveService.instance.budgetCount;
 
@@ -27,7 +29,7 @@ class ProfileOverviewCard extends StatelessWidget {
               Icon(Icons.shield_outlined, size: 18, color: palette.primary),
               const SizedBox(width: 8),
               CustomText(
-                'Account & Storage',
+                l10n.profileAccountStorage,
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -43,20 +45,20 @@ class ProfileOverviewCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceAround,
             children: [
               _InfoMetric(
-                label: 'Transactions',
+                label: l10n.profileTransactions,
                 value: transactionsCount.toString(),
                 icon: Icons.receipt_long_rounded,
               ),
               Container(width: 1, height: 36, color: palette.divider),
               _InfoMetric(
-                label: 'Budgets',
+                label: l10n.profileBudgets,
                 value: budgetsCount.toString(),
                 icon: Icons.pie_chart_outline_rounded,
               ),
               Container(width: 1, height: 36, color: palette.divider),
-              const _InfoMetric(
-                label: 'Storage',
-                value: 'Local / Hive',
+              _InfoMetric(
+                label: l10n.profileStorage,
+                value: l10n.profileStorageLocalHive,
                 icon: Icons.storage_rounded,
               ),
             ],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/get_category.dart';
 import 'package:money_flow/core/widgets/custom_switch.dart';
@@ -27,7 +28,9 @@ class RecurringTransactionTile extends StatelessWidget {
       isExpense,
       HiveService.instance,
     );
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

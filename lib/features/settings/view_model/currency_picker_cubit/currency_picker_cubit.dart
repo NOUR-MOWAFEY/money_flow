@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_currencies.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/settings/data/models/currency_model.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
@@ -16,17 +17,11 @@ class CurrencyPickerCubit extends Cubit<CurrencyPickerState> {
 
   static CurrencyModel? _getInitialCurrency() {
     final currentCode = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
-    try {
-      return AppCurrencies.currencies.firstWhere(
-        (c) => c.code.toUpperCase() == currentCode.toUpperCase(),
-      );
-    } catch (_) {
-      return AppCurrencies.currencies.first;
-    }
+    return AppCurrencies.findByCode(currentCode);
   }
 
   void searchCurrencies(String query) {
-    final search = query.trim().toLowerCase();
+    final search = normalizeSearchQuery(query);
 
     if (search.isEmpty) {
       emit(
@@ -39,8 +34,11 @@ class CurrencyPickerCubit extends Cubit<CurrencyPickerState> {
     }
 
     final filteredCurrencies = AppCurrencies.currencies.where((currency) {
-      return currency.name.toLowerCase().contains(search) ||
-          currency.code.toLowerCase().contains(search);
+      return normalizeSearchQuery(currency.name).contains(search) ||
+          normalizeSearchQuery(currency.nameAr).contains(search) ||
+          currency.code.toLowerCase().contains(search) ||
+          currency.symbol.toLowerCase().contains(search) ||
+          normalizeSearchQuery(currency.symbolAr).contains(search);
     }).toList();
 
     emit(
@@ -65,7 +63,7 @@ class CurrencyPickerCubit extends Cubit<CurrencyPickerState> {
     } else {
       await HiveService.saveUserModel(
         UserModel(
-          name: 'User',
+          name: currentAppLocalizations().settingsUserDefault,
           defaultCurrency: currency.code,
           isFirstTime: false,
         ),

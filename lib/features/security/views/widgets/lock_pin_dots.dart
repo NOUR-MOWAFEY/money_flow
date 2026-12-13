@@ -30,14 +30,17 @@ class LockPinDots extends StatelessWidget {
             child: child,
           );
         },
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(pinLength, (index) {
-            return LockPinDotItem(
-              isFilled: index < filledCount,
-              isError: isError,
-            );
-          }),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(pinLength, (index) {
+              return LockPinDotItem(
+                isFilled: index < filledCount,
+                isError: isError,
+              );
+            }),
+          ),
         ),
       ),
     );

@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/security/data/services/app_lock_settings_service.dart';
 import 'package:money_flow/features/security/data/services/biometric_service.dart';
 import 'package:money_flow/features/security/data/services/pin_service.dart';
@@ -51,7 +52,7 @@ class AppLockCubit extends Cubit<AppLockState> {
     if (isCorrect) {
       emit(AppLockUnlocked());
     } else {
-      emit(AppLockError('Incorrect PIN'));
+      emit(AppLockError(currentAppLocalizations().secIncorrectPinError));
       emit(AppLockLocked());
     }
   }

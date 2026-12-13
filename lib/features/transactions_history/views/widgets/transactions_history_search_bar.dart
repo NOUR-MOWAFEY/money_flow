@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_search_bar.dart';
 import 'package:money_flow/features/transactions_history/view_model/transactions_history_cubit/transactions_history_cubit.dart';
 
@@ -63,10 +64,10 @@ class _TransactionsHistorySearchBarState
         valueListenable: _controller,
         builder: (context, value, _) {
           return CustomSearchBar(
-            hint: 'Search by title or amount...',
+            hint: context.l10n.historySearchHint,
             controller: _controller,
             onChanged: _onSearchChanged,
-            prefixIconPadding: const EdgeInsets.only(left: 12),
+            prefixIconPadding: const EdgeInsetsDirectional.only(start: 12),
             suffixIcon: value.text.isNotEmpty
                 ? IconButton(
                     icon: const Icon(Icons.clear, size: 18),

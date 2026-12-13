@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/home/views/widgets/greeting_header_actions.dart';
 import 'package:money_flow/features/home/views/widgets/greeting_user_info.dart';
@@ -31,7 +32,7 @@ class _UserGreetingSectionState extends State<UserGreetingSection> {
         final user = HiveService.getUserModel();
         final name = (user != null && user.name.trim().isNotEmpty)
             ? user.name.trim()
-            : 'User';
+            : context.l10n.settingsUserDefault;
 
         return Padding(
           padding: const EdgeInsets.fromLTRB(

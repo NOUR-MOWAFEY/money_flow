@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_cubit.dart';
@@ -22,7 +23,7 @@ class NewCategoryColorButton extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText('Color: '),
+        CustomText(context.l10n.catColorLabel),
         const SizedBox(height: 8),
         InkWell(
           borderRadius: BorderRadius.circular(20),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 import 'package:money_flow/features/budget/views/widgets/history/budget_history_progress_bar.dart';
@@ -45,14 +46,18 @@ class CategoryHistoryRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        item.title,
+                        context.localizedCategoryTitle(item.title),
                         style: const TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       CustomText(
-                        '$currency ${item.spent.toStringAsFixed(0)} / ${item.limit.toStringAsFixed(0)}',
+                        context.formatCurrencyRatio(
+                          currency,
+                          item.spent.toStringAsFixed(0),
+                          item.limit.toStringAsFixed(0),
+                        ),
                         color: palette.textMuted,
                         style: const TextStyle(fontSize: 11),
                       ),

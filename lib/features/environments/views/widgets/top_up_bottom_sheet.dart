@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/environments/views/widgets/top_up_amount_field.dart';
 import 'package:money_flow/features/environments/views/widgets/top_up_button.dart';
@@ -28,7 +29,9 @@ class _TopUpBottomSheetState extends State<TopUpBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+    final currency = context.localizedCurrency(
+      HiveService.getUserModel()?.defaultCurrency ?? 'EGP',
+    );
 
     return Container(
       padding: EdgeInsets.only(

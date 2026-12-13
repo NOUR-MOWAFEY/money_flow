@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 /// Supported visual appearance modes for the application theme.
 enum AppThemeStyle {
@@ -43,6 +44,24 @@ enum AppThemeStyle {
   final bool isDefault;
 
   bool get isDark => brightness == Brightness.dark;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      AppThemeStyle.light => l10n.themeStyleLight,
+      AppThemeStyle.dark => l10n.themeStyleDark,
+      AppThemeStyle.pureDark => l10n.themeStylePureDark,
+      AppThemeStyle.tinted => l10n.themeStyleTinted,
+    };
+  }
+
+  String localizedSubtitle(AppLocalizations l10n) {
+    return switch (this) {
+      AppThemeStyle.light => l10n.themeStyleLightSubtitle,
+      AppThemeStyle.dark => l10n.themeStyleDarkSubtitle,
+      AppThemeStyle.pureDark => l10n.themeStylePureDarkSubtitle,
+      AppThemeStyle.tinted => l10n.themeStyleTintedSubtitle,
+    };
+  }
 
   static AppThemeStyle fromStorage(String? value) {
     if (value == null) return AppThemeStyle.dark;

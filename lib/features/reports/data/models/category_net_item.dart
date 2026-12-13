@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 enum CategoryNetFilter {
   all('All'),
@@ -7,6 +8,14 @@ enum CategoryNetFilter {
 
   const CategoryNetFilter(this.label);
   final String label;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      CategoryNetFilter.all => l10n.historyAll,
+      CategoryNetFilter.income => l10n.historyIncome,
+      CategoryNetFilter.expense => l10n.historyExpenses,
+    };
+  }
 }
 
 class CategoryNetItem {

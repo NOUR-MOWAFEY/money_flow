@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
@@ -27,17 +28,18 @@ class NewBudgetCubit extends Cubit<NewBudgetState> {
   }
 
   String? validate() {
+    final l10n = currentAppLocalizations();
     if (selectedCategory == null) {
-      return 'Please select a category';
+      return l10n.budgetSelectCategoryError;
     }
 
     final amount = double.tryParse(amountController.text.trim());
     if (amount == null || amount <= 0) {
-      return 'Please enter a valid limit amount';
+      return l10n.budgetInvalidLimitError;
     }
 
     if (hiveService.hasBudgetForCategory(selectedCategory!.title)) {
-      return 'A budget already exists for this category';
+      return l10n.budgetDuplicateError;
     }
 
     return null;
@@ -63,7 +65,7 @@ class NewBudgetCubit extends Cubit<NewBudgetState> {
       await hiveService.addBudget(budget);
       emit(NewBudgetSuccess());
     } catch (_) {
-      emit(NewBudgetFailure('Failed to save budget, Please try again'));
+      emit(NewBudgetFailure(currentAppLocalizations().budgetSaveError));
       emit(NewBudgetInitial());
     }
   }

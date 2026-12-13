@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_loading.dart';
@@ -20,7 +21,7 @@ class AddBudgetViewBody extends StatelessWidget {
       child: BlocConsumer<NewBudgetCubit, NewBudgetState>(
         listener: (context, state) {
           if (state is NewBudgetSuccess) {
-            ShowToastification.success(context, 'Budget added successfully');
+            ShowToastification.success(context, context.l10n.budgetAddedToast);
             Navigator.pop(context);
           } else if (state is NewBudgetFailure) {
             ShowToastification.failure(context, state.message);
@@ -65,7 +66,7 @@ class AddBudgetPeriodSwitch extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         CustomText(
-          'Period',
+          context.l10n.budgetPeriodLabel,
           style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 
@@ -94,7 +95,7 @@ class AddBudgetAmountField extends StatelessWidget {
 
       children: [
         CustomText(
-          'Limit Amount',
+          context.l10n.budgetLimitAmountLabel,
           style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 
@@ -118,7 +119,7 @@ class AddBudgetCategoryField extends StatelessWidget {
 
       children: [
         CustomText(
-          'Category',
+          context.l10n.budgetCategoryLabel,
           style: TextStyle(fontSize: 14, color: context.palette.textSecondary),
         ),
 

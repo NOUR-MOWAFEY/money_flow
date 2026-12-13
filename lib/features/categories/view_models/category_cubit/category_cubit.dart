@@ -3,6 +3,7 @@ import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
 import 'package:money_flow/features/categories/view_models/category_cubit/category_state.dart';
@@ -81,7 +82,7 @@ class CategoriesCubit extends Cubit<CategoriesState> {
     } catch (e) {
       log('Failed to load categories by type: $e');
 
-      emit(CategoriesError('Failed to load categories'));
+      emit(CategoriesError(currentAppLocalizations().catLoadError));
     }
   }
 

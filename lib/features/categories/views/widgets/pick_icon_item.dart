@@ -1,6 +1,7 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/categories/data/models/category_icon.dart';
 import 'package:money_flow/features/categories/views/widgets/icon_picker_layout.dart';
 
@@ -46,7 +47,10 @@ class PickIconItem extends StatelessWidget {
           children: [
             Icon(item.icon, size: metrics.iconSize),
             SizedBox(height: metrics.spacing),
-            _PickIconLabel(name: item.name, fontSize: metrics.fontSize),
+            _PickIconLabel(
+              name: item.localizedName(context.l10n),
+              fontSize: metrics.fontSize,
+            ),
           ],
         ),
       ),

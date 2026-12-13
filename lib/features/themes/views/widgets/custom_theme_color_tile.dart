@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/animations/dialog_open_animation.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_cubit.dart';
@@ -15,6 +16,7 @@ class CustomThemeColorTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final isCustom = state.isCustom;
 
     return InkWell(
@@ -62,22 +64,28 @@ class CustomThemeColorTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const CustomText(
-                    'Custom Color',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                  CustomText(
+                    l10n.themeCustomColor,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   CustomText(
                     isCustom
-                        ? 'Custom color active'
-                        : 'Pick any primary color from the wheel',
+                        ? l10n.themeCustomColorActive
+                        : l10n.themeCustomColorPick,
                     color: palette.textMuted,
                     style: const TextStyle(fontSize: 12),
                   ),
                 ],
               ),
             ),
-            Icon(Icons.chevron_right_rounded, color: palette.textMuted),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: palette.textMuted,
+            ),
           ],
         ),
       ),

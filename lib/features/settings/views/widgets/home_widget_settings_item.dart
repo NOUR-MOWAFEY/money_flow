@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_cubit.dart';
 import 'package:money_flow/features/settings/view_model/home_widget_settings_cubit/home_widget_settings_state.dart';
@@ -22,8 +23,11 @@ class HomeWidgetSettingsItem extends StatelessWidget {
 
           return SettingsSectionItem(
             icon: FontAwesomeIcons.tableCellsLarge,
-            title: 'Quick Add Widget',
-            subtitle: 'Amounts: $amounts ${state.currency}',
+            title: context.l10n.settingsQuickAddWidget,
+            subtitle: context.l10n.settingsQuickAddWidgetSubtitle(
+              amounts,
+              context.localizedCurrency(state.currency),
+            ),
             onTap: () => Navigator.of(context, rootNavigator: true).push(
               MaterialPageRoute(builder: (_) => const HomeWidgetSettingsView()),
             ),

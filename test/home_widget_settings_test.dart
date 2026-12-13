@@ -9,6 +9,7 @@ import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/home_widget_service.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/pinned_categories_mode.dart';
 import 'package:money_flow/features/settings/data/models/pinned_category_ref.dart';
@@ -20,6 +21,7 @@ import 'package:money_flow/features/settings/views/widgets/home_widgets/home_wid
 import 'package:money_flow/features/settings/views/widgets/home_widgets/widget_quick_amounts_section.dart';
 import 'package:money_flow/features/transactions/view_models/transactions_cubit/transactions_cubit.dart';
 import 'package:money_flow/features/transactions/views/add_transaction_view.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 void main() {
   late Directory tempDir;
@@ -140,6 +142,31 @@ void main() {
       expect(payloads[AppThemeStyle.light]!['isDark'], isFalse);
       expect(payloads[AppThemeStyle.pureDark]!['surfaceColor'], 0xFF0E0E0E);
     });
+
+    test('buildSyncPayload includes Arabic labels, currency symbol, and displayTitle while keeping raw title', () async {
+      final hive = HiveService.instance;
+      await HiveService.saveUserModel(
+        UserModel(name: 'Nour', defaultCurrency: 'EGP', isFirstTime: false),
+      );
+      await hive.userStorage.setAppLanguage(AppLanguage.arabic);
+
+      final payload = HomeWidgetService.instance.buildSyncPayload(hive);
+      expect(payload['localeCode'], 'ar');
+      expect(payload['currency'], 'EGP');
+      expect(payload['currencyLabel'], 'ج.م');
+      expect(payload['openAppLabel'], 'فتح ماني فلو');
+      expect(payload['addLabelTemplate'], 'إضافة {category}');
+      expect(payload['addedToastTemplate'], 'تمت إضافة {category} {amount} ✓');
+      expect(payload['pinCategoriesToast'], 'ثبّت الفئات من إعدادات ماني فلو أولاً.');
+      expect(payload['selectAmountToast'], 'اختر مبلغاً أولاً.');
+      expect(payload['resetSelectionDesc'], 'إعادة تعيين التحديد');
+
+      final categories = payload['categories'] as List<dynamic>;
+      expect(categories.isNotEmpty, isTrue);
+      final first = categories.first as Map;
+      expect(first['title'], AppCategories.expenseCategories.first.title);
+      expect(first['displayTitle'], 'طعام');
+    });
   });
 
   testWidgets('AddTransactionView preselects initial category and amount', (
@@ -202,6 +229,52 @@ void main() {
     await tester.tap(find.byIcon(Icons.replay_rounded));
     await tester.pumpAndSettle();
     expect(find.text('Open Money Flow'), findsOneWidget);
+  });
+
+  testWidgets('HomeWidgetPreviewSection in Arabic places label on right and amount on left', (
+    tester,
+  ) async {
+    final previewState = HomeWidgetSettingsState(
+      settings: const HomeWidgetSettings(quickAmounts: [5, 12.5, 20, 50]),
+      quickCategories: AppCategories.expenseCategories.take(4).toList(),
+      pinnedMode: PinnedCategoriesMode.pinned,
+      currency: 'EGP',
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: HomeWidgetPreviewSection(state: previewState),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('فتح ماني فلو'), findsOneWidget);
+    expect(find.text('١٢,٥ +'), findsOneWidget);
+
+    await tester.tap(find.text('١٢,٥ +'));
+    await tester.pumpAndSettle();
+
+    final labelFinder = find.text('إضافة طعام');
+    final amountFinder = find.text('١٢,٥ -');
+    final currencyFinder = find.text('ج.م');
+    expect(labelFinder, findsOneWidget);
+    expect(amountFinder, findsOneWidget);
+    expect(currencyFinder, findsOneWidget);
+    expect(
+      tester.getCenter(labelFinder).dx,
+      greaterThan(tester.getCenter(amountFinder).dx),
+    );
+    expect(
+      tester.getCenter(amountFinder).dx,
+      greaterThan(tester.getCenter(currencyFinder).dx),
+    );
   });
 
   testWidgets('WidgetQuickAmountsSection edits quick amount without controller disposal error', (

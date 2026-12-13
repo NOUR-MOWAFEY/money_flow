@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/core/services/storage/user_storage_service.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
@@ -33,8 +34,7 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
         emit(
           state.copyWith(
             settings: state.settings.copyWith(isEnabled: false),
-            infoMessage:
-                'Enable notification permissions in system settings to receive reminders.',
+            infoMessage: currentAppLocalizations().reminderPermissionWarning,
           ),
         );
         return;
@@ -75,7 +75,11 @@ class NotificationSettingsCubit extends Cubit<NotificationSettingsState> {
       newTime,
     );
     if (updated == null) {
-      emit(state.copyWith(infoMessage: 'This reminder time is already set.'));
+      emit(
+        state.copyWith(
+          infoMessage: currentAppLocalizations().reminderDuplicateTimeInfo,
+        ),
+      );
       return;
     }
 

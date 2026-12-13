@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class MainBalanceHistoryFooter extends StatelessWidget {
@@ -34,7 +35,7 @@ class MainBalanceHistoryFooter extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   CustomText(
-                    '$transactionCount ${transactionCount == 1 ? 'transaction' : 'transactions'} recorded',
+                    context.l10n.totalBalanceRecorded(transactionCount),
                     style: TextStyle(
                       fontSize: 12,
                       color: palette.textMuted,
@@ -45,7 +46,7 @@ class MainBalanceHistoryFooter extends StatelessWidget {
               Row(
                 children: [
                   CustomText(
-                    'View History',
+                    context.l10n.totalBalanceViewHistory,
                     color: palette.primary,
                     style: const TextStyle(
                       fontSize: 12,

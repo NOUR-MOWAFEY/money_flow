@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/notice_card.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -13,16 +14,16 @@ class MostUsedCategoriesPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (categories.isEmpty) {
-      return const NoticeCard(
-        title: 'No Most Used Categories Yet',
-        description:
-            'Add transactions first and your top 4 most used categories will appear here automatically.',
+      return NoticeCard(
+        title: l10n.pinnedNoMostUsedTitle,
+        description: l10n.pinnedNoMostUsedDesc,
       );
     }
 
     return SettingsSection(
-      title: 'Top ${categories.length} Most Used',
+      title: l10n.pinnedTopMostUsedTitle(categories.length),
       child: Column(
         children: [
           for (int i = 0; i < categories.length; i++) ...[
@@ -68,13 +69,15 @@ class _MostUsedTile extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: CustomText(
-              category.title,
+              context.localizedCategoryTitle(category.title),
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               maxLines: 1,
             ),
           ),
           CustomText(
-            isExpense ? 'Expense' : 'Income',
+            isExpense
+                ? context.l10n.catTypeExpenseSingle
+                : context.l10n.catTypeIncomeSingle,
             color: isExpense ? Colors.redAccent : Colors.green,
             style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
           ),

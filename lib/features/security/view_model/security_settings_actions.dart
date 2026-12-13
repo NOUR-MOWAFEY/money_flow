@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/features/security/data/models/pin_screen_mode.dart';
 import 'package:money_flow/features/security/view_model/security_settings_cubit/security_settings_cubit.dart';
@@ -23,7 +24,10 @@ abstract final class SecuritySettingsActions {
       if (pin != null && pin.length == pinLength) {
         await cubit.enableAppLock(pin, pinLength: pinLength);
         if (context.mounted) {
-          ShowToastification.success(context, 'App Lock enabled successfully');
+          ShowToastification.success(
+            context,
+            context.l10n.secAppLockEnabledToast,
+          );
         }
       }
       return;
@@ -33,12 +37,15 @@ abstract final class SecuritySettingsActions {
       context,
       mode: PinScreenMode.verifyPin,
       pinLength: pinLength,
-      title: 'Confirm PIN to Disable',
+      title: context.l10n.secConfirmPinToDisable,
     );
     if (verifiedPin != null) {
       await cubit.disableAppLock();
       if (context.mounted) {
-        ShowToastification.success(context, 'App Lock disabled');
+        ShowToastification.success(
+          context,
+          context.l10n.secAppLockDisabledToast,
+        );
       }
     }
   }
@@ -54,12 +61,14 @@ abstract final class SecuritySettingsActions {
     if (success) {
       ShowToastification.success(
         context,
-        enable ? 'Biometric unlock enabled' : 'Biometric unlock disabled',
+        enable
+            ? context.l10n.secBiometricEnabledToast
+            : context.l10n.secBiometricDisabledToast,
       );
     } else {
       ShowToastification.failure(
         context,
-        'Biometric authentication cancelled or unavailable',
+        context.l10n.secBiometricFailedToast,
       );
     }
   }
@@ -76,7 +85,7 @@ abstract final class SecuritySettingsActions {
     if (newPin != null && newPin.length == pinLength) {
       await cubit.updatePin(newPin, pinLength: pinLength);
       if (context.mounted) {
-        ShowToastification.success(context, 'PIN changed successfully');
+        ShowToastification.success(context, context.l10n.secPinChangedToast);
       }
     }
   }
@@ -99,7 +108,7 @@ abstract final class SecuritySettingsActions {
       mode: PinScreenMode.changePin,
       pinLength: currentLength,
       targetPinLength: newLength,
-      title: 'Switch to $newLength-Digit PIN',
+      title: context.l10n.secSwitchPinTitle(newLength),
     );
 
     if (newPin != null && newPin.length == newLength) {
@@ -107,7 +116,7 @@ abstract final class SecuritySettingsActions {
       if (context.mounted) {
         ShowToastification.success(
           context,
-          'PIN updated to $newLength digits',
+          context.l10n.secPinUpdatedToast(newLength),
         );
       }
     } else {

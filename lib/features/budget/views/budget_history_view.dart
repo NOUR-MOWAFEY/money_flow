@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
@@ -24,9 +25,9 @@ class BudgetHistoryView extends StatelessWidget {
         initialPeriod: initialPeriod,
         initialCategoryTitle: initialCategoryTitle,
       ),
-      child: const Scaffold(
-        appBar: CustomAppBar(title: 'Budget History'),
-        body: SafeArea(child: BudgetHistoryViewBody()),
+      child: Scaffold(
+        appBar: CustomAppBar(title: context.l10n.budgetHistoryTitle),
+        body: const SafeArea(child: BudgetHistoryViewBody()),
       ),
     );
   }

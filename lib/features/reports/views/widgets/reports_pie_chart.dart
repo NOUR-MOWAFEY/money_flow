@@ -1,6 +1,7 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_card.dart';
@@ -28,7 +29,7 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomText(
-            'Spending Breakdown',
+            context.l10n.reportsSpendingBreakdown,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -41,7 +42,7 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
               height: 180,
               child: Center(
                 child: CustomText(
-                  'No expenses for this period',
+                  context.l10n.reportsNoExpensesPeriod,
                   style: TextStyle(
                     color: context.palette.textMuted,
                     fontSize: 14,
@@ -94,7 +95,7 @@ class _ReportsPieChartState extends State<ReportsPieChart> {
       return PieChartSectionData(
         color: item.color,
         value: item.value,
-        title: '${item.value.toInt()}%',
+        title: context.localizeDigits('${item.value.toInt()}%'),
         radius: isTouched ? 58.0 : 50.0,
         titleStyle: TextStyle(
           fontSize: isTouched ? 16.0 : 12.0,

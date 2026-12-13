@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/services/reminder_schedule_helper.dart';
@@ -32,16 +33,19 @@ class ReminderScheduleSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final times = settings.activeTimes;
     final isManual = settings.mode == ReminderMode.manual;
 
     return SettingsSection(
-      title: isManual ? 'Custom Schedule' : 'Auto Schedule',
+      title: isManual
+          ? l10n.reminderCustomSchedule
+          : l10n.reminderAutoSchedule,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomText(
-            'Reminders per day',
+            l10n.reminderPerDay,
             color: context.palette.textMuted,
             style: TextStyle(fontSize: 13, color: context.palette.textMuted),
           ),
@@ -57,6 +61,7 @@ class ReminderScheduleSection extends StatelessWidget {
             final message = ReminderScheduleHelper.messageForSlot(
               slotIndex: index,
               time: time,
+              l10n: l10n,
             );
 
             return Padding(
@@ -129,7 +134,7 @@ class _ReminderSlotTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomText(
-                      time.formatted12h,
+                      time.localizedFormatted12h(context.l10n.localeName),
                       style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 15,

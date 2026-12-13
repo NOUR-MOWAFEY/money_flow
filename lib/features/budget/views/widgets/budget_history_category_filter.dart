@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/utils/category_resolver.dart';
 import 'package:money_flow/features/budget/data/models/budget_model.dart';
@@ -38,7 +39,7 @@ class BudgetHistoryCategoryFilter extends StatelessWidget {
       child: Row(
         children: [
           BudgetHistoryCategoryChip(
-            label: 'All',
+            label: context.l10n.historyAll,
             icon: Icons.apps_rounded,
             accentColor: context.palette.primary,
             isSelected: selectedCategoryTitle == null,
@@ -51,9 +52,9 @@ class BudgetHistoryCategoryFilter extends StatelessWidget {
               allCategories: allCategories,
             );
             return Padding(
-              padding: const EdgeInsets.only(left: 8),
+              padding: const EdgeInsetsDirectional.only(start: 8),
               child: BudgetHistoryCategoryChip(
-                label: budget.categoryTitle,
+                label: context.localizedCategoryTitle(budget.categoryTitle),
                 icon: category.icon,
                 accentColor: category.color,
                 isSelected: selectedCategoryTitle == budget.categoryTitle,

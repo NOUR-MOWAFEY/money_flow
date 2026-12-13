@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -19,7 +20,7 @@ class OnboardingNameField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          'Your Name',
+          context.l10n.onboardingYourName,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -31,7 +32,7 @@ class OnboardingNameField extends StatelessWidget {
           maxLines: 1,
           textInputAction: .done,
           controller: controller,
-          hintText: 'e.g. Nour Mowafey',
+          hintText: context.l10n.onboardingNameHint,
           icon: Icons.person_outline_rounded,
           isNormalTextField: true,
           showPrefixIcon: true,

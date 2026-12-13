@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/validator.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/features/categories/data/models/category_model.dart';
@@ -14,7 +15,7 @@ class AddTransactionButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomButton(
-      title: 'Add',
+      title: context.l10n.txAddButton,
 
       onTap: () {
         Validator.checkAddTransactionFields(

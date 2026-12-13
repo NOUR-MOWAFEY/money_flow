@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_limit_item.dart';
 
@@ -36,7 +37,7 @@ class TransactionsSheetHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomText(
-                item.title,
+                context.localizedCategoryTitle(item.title),
                 style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.bold,
@@ -44,7 +45,7 @@ class TransactionsSheetHeader extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               CustomText(
-                '$periodLabel • $currency ${item.spent.toStringAsFixed(0)} / ${item.limit.toStringAsFixed(0)}',
+                '$periodLabel • ${context.formatCurrencyRatio(currency, item.spent.toStringAsFixed(0), item.limit.toStringAsFixed(0))}',
                 color: palette.textMuted,
                 style: const TextStyle(fontSize: 12),
               ),

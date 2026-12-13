@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/environments/data/models/environment_model.dart';
 import 'package:money_flow/features/home/views/widgets/environment_balance_item_card.dart';
@@ -62,7 +63,9 @@ class _ClosedEnvironmentsCollapsibleListState
                         ),
                         const SizedBox(width: 8),
                         CustomText(
-                          'Closed Environments (${widget.closedEnvironments.length})',
+                          context.l10n.homeClosedEnvironments(
+                            widget.closedEnvironments.length,
+                          ),
                           style: TextStyle(
                             fontSize: 13,
                             color: palette.textMuted,

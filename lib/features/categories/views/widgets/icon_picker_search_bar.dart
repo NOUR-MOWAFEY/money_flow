@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_search_bar.dart';
 import 'package:money_flow/features/categories/view_models/new_category_cubit/new_category_cubit.dart';
 
@@ -10,7 +11,7 @@ class IconPickerSearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomSearchBar(
-      hint: 'Search for icons',
+      hint: context.l10n.catSearchIconsHint,
       onChanged: context.read<NewCategoryCubit>().searchIcons,
     );
   }

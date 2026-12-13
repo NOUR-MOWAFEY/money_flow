@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/date_formatter.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/data/models/transaction_date_filter.dart';
@@ -59,9 +60,9 @@ class TransactionsHistoryDateSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            const CustomText(
-              'Select Date Range',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            CustomText(
+              context.l10n.historySelectDateRange,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             ...TransactionDateFilter.values.map((filter) {
@@ -76,7 +77,7 @@ class TransactionsHistoryDateSheet extends StatelessWidget {
               return ListTile(
                 contentPadding: EdgeInsets.zero,
                 title: CustomText(
-                  filter.label,
+                  filter.localizedLabel(context.l10n),
                   style: TextStyle(
                     fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                     color: isSelected ? palette.primary : palette.text,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_data_model.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
 import 'package:money_flow/features/settings/views/widgets/recurring/recurring_amount_field.dart';
@@ -48,7 +49,7 @@ class RecurringTransactionFields extends StatelessWidget {
           valueListenable: dataModel.startDate,
           builder: (context, startDate, _) {
             return RecurringDateField(
-              label: 'Start Date: ',
+              label: context.l10n.recurringStartDateLabel,
               selectedDate: startDate,
               onDateSelected: (newDate) {
                 if (newDate != null) {
@@ -65,7 +66,7 @@ class RecurringTransactionFields extends StatelessWidget {
           valueListenable: dataModel.endDate,
           builder: (context, endDate, _) {
             return RecurringDateField(
-              label: 'End Date (Optional): ',
+              label: context.l10n.recurringEndDateLabel,
               selectedDate: endDate,
               isOptional: true,
               onDateSelected: (newDate) {

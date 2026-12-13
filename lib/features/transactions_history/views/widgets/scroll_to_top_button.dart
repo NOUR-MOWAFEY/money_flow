@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 
 /// Small floating button shown above the primary FAB to jump back to the top.
 class ScrollToTopButton extends StatelessWidget {
@@ -32,7 +33,7 @@ class ScrollToTopButton extends StatelessWidget {
               key: const ValueKey('scroll-to-top-visible'),
               padding: const EdgeInsets.only(bottom: 10),
               child: Tooltip(
-                message: 'Scroll to top',
+                message: context.l10n.historyScrollToTop,
                 child: Material(
                   color: palette.surfaceElevated,
                   shape: CircleBorder(

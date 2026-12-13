@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/pie_chart_item.dart';
 
@@ -44,7 +45,7 @@ class ReportsPieChartLegend extends StatelessWidget {
                   const SizedBox(width: 6),
                   Flexible(
                     child: CustomText(
-                      item.title,
+                      context.localizedCategoryTitle(item.title),
                       maxLines: 1,
                       color: isSelected ? palette.primary : palette.text,
                       style: TextStyle(

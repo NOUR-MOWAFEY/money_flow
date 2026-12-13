@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
@@ -18,19 +19,20 @@ class ReminderModeSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final description = mode == ReminderMode.auto
-        ? 'Automatically spaces your chosen number of reminders across the day.'
-        : 'Pick the exact reminder count (1–5) and custom times.';
+        ? l10n.reminderModeAutoDesc
+        : l10n.reminderModeManualDesc;
 
     return SettingsSection(
-      title: 'Reminder Mode',
+      title: l10n.reminderModeSectionTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomToggleSwitch<ReminderMode>(
             current: mode,
             values: ReminderMode.values,
-            itemLabelBuilder: (item) => item.label,
+            itemLabelBuilder: (item) => item.localizedLabel(l10n),
             backgroundColor: palette.surfaceElevated,
             onChanged: context.read<NotificationSettingsCubit>().setMode,
           ),

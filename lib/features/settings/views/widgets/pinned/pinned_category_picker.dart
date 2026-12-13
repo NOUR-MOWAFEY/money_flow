@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
@@ -20,9 +21,9 @@ class PinnedCategoryPicker extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const CustomText(
-          'Choose Categories',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+        CustomText(
+          context.l10n.pinnedChooseCategories,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
 
         const SizedBox(height: 12),
@@ -72,7 +73,7 @@ class PinnedCategoryPicker extends StatelessWidget {
     if (!updated && context.mounted) {
       ShowToastification.warning(
         context,
-        'You can pin at most 4 categories',
+        context.l10n.pinnedMaxFourToast,
       );
     }
   }

@@ -1,3 +1,5 @@
+import 'package:money_flow/l10n/app_localizations.dart';
+
 enum PinnedCategoriesMode {
   pinned,
   mostUsed;
@@ -9,5 +11,12 @@ enum PinnedCategoriesMode {
       case PinnedCategoriesMode.mostUsed:
         return 'Most Used';
     }
+  }
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      PinnedCategoriesMode.pinned => l10n.pinnedModeLabel,
+      PinnedCategoriesMode.mostUsed => l10n.mostUsedModeLabel,
+    };
   }
 }

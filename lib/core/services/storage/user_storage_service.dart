@@ -1,4 +1,5 @@
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:money_flow/features/settings/data/models/app_language.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
 import 'package:money_flow/features/settings/data/models/reminder_settings.dart';
 import 'package:money_flow/features/settings/data/models/user_model.dart';
@@ -299,4 +300,25 @@ class UserStorageService {
       _lastTransactionLoggedAtKey,
     ]);
   }
+
+  static const String _appLanguageKey = 'appLanguage';
+
+  /// Returns the persisted language preference, defaulting to [AppLanguage.system].
+  AppLanguage get appLanguage {
+    if (!Hive.isBoxOpen(boxName)) return AppLanguage.system;
+    return AppLanguage.fromStorage(_box.get(_appLanguageKey) as String?);
+  }
+
+  /// Persists the selected application language preference.
+  Future<void> setAppLanguage(AppLanguage language) async {
+    await _box.put(_appLanguageKey, language.storageCode);
+  }
+
+  /// Clears the persisted language preference back to system default.
+  Future<void> resetAppLanguage() async {
+    await _box.delete(_appLanguageKey);
+  }
+
+  /// Real-time stream of language preference changes.
+  Stream<BoxEvent> watchAppLanguage() => _box.watch(key: _appLanguageKey);
 }

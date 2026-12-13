@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/utils/show_toastification.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -59,7 +60,7 @@ class RestoreContentView extends StatelessWidget {
     if (selectedTypes.isEmpty) {
       ShowToastification.warning(
         context,
-        'Please select at least one item to restore.',
+        context.l10n.dmSelectAtLeastOneRestore,
       );
       return;
     }
@@ -81,6 +82,7 @@ class RestoreContentView extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<RestoreCubit>();
     final data = _resolveStateData(context.watch<RestoreCubit>().state);
+    final l10n = context.l10n;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.symmetric(
@@ -96,9 +98,9 @@ class RestoreContentView extends StatelessWidget {
             isBusy: data.isBusy,
           ),
           const SizedBox(height: 24),
-          const CustomText(
-            'What do you want to restore?',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          CustomText(
+            l10n.dmWhatToRestore,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           RestoreChecklist(
@@ -115,7 +117,7 @@ class RestoreContentView extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           CustomButton(
-            title: 'Restore Selected Data',
+            title: l10n.dmRestoreSelectedData,
             color: data.mode == RestoreMode.replace
                 ? AppColors.error
                 : context.palette.primary,

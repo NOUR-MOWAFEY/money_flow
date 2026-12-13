@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ReportsBarChartLegend extends StatelessWidget {
@@ -16,9 +17,9 @@ class ReportsBarChartLegend extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _LegendItem(color: incomeColor, label: 'Income'),
+        _LegendItem(color: incomeColor, label: context.l10n.historyIncome),
         const SizedBox(width: 12),
-        _LegendItem(color: expenseColor, label: 'Expense'),
+        _LegendItem(color: expenseColor, label: context.l10n.historyExpenses),
       ],
     );
   }

@@ -244,6 +244,7 @@ class HomeWidgetService {
       hive.userStorage.watchThemePrimaryColor().listen(scheduleSync),
       hive.userStorage.watchThemeStyle().listen(scheduleSync),
       hive.userStorage.watchHomeWidgetSettings().listen(scheduleSync),
+      hive.userStorage.watchAppLanguage().listen(scheduleSync),
     ]);
   }
 }

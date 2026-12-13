@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class NoEnvironmentsCard extends StatelessWidget {
@@ -39,7 +40,7 @@ class NoEnvironmentsCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           CustomText(
-            'No Active Environments',
+            context.l10n.homeNoActiveEnvironments,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w600,
@@ -48,7 +49,7 @@ class NoEnvironmentsCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           CustomText(
-            'Set aside and isolate money for trips, events, or specific budgets.',
+            context.l10n.homeNoActiveEnvironmentsSubtitle,
             style: TextStyle(
               fontSize: 12,
               color: palette.textSubtle,
@@ -59,7 +60,7 @@ class NoEnvironmentsCard extends StatelessWidget {
           ElevatedButton.icon(
             onPressed: onCreateEnvironment,
             icon: const Icon(Icons.add_rounded, size: 18),
-            label: const Text('Create Environment'),
+            label: Text(context.l10n.homeCreateEnvironment),
             style: ElevatedButton.styleFrom(
               backgroundColor: palette.primary,
               foregroundColor: palette.onPrimary,

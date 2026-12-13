@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_currencies.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/settings/views/currency_view.dart';
 
@@ -27,16 +28,13 @@ class OnboardingCurrencySelector extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final currency = AppCurrencies.currencies.firstWhere(
-      (c) => c.code.toUpperCase() == currencyCode.toUpperCase(),
-      orElse: () => AppCurrencies.currencies.first,
-    );
+    final currency = AppCurrencies.findByCode(currencyCode);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          'Default Currency',
+          context.l10n.settingsDefaultCurrency,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -63,14 +61,14 @@ class OnboardingCurrencySelector extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        currency.code,
+                        currency.localizedSymbol(context.l10n),
                         style: const TextStyle(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       CustomText(
-                        currency.name,
+                        currency.localizedName(context.l10n),
                         style: TextStyle(
                           fontSize: 12,
                           color: palette.textMuted,
@@ -80,7 +78,7 @@ class OnboardingCurrencySelector extends StatelessWidget {
                   ),
                 ),
                 CustomText(
-                  currency.code,
+                  currency.localizedSymbol(context.l10n),
                   color: palette.primary,
                   style: const TextStyle(
                     fontSize: 14,

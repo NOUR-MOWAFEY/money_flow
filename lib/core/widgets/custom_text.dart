@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 
 class CustomText extends StatelessWidget {
   const CustomText(
@@ -24,18 +25,19 @@ class CustomText extends StatelessWidget {
     final effectiveStyle =
         style?.copyWith(color: effectiveColor) ??
         TextStyle(color: effectiveColor);
+    final localizedText = context.localizeDigits(text);
 
     return isFlexible
         ? Flexible(
             child: Text(
-              text,
+              localizedText,
               maxLines: maxLines,
               style: effectiveStyle,
               textAlign: textAlign,
             ),
           )
         : Text(
-            text,
+            localizedText,
             maxLines: maxLines,
             style: effectiveStyle,
             textAlign: textAlign,

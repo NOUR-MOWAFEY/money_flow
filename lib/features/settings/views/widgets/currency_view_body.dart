@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_search_bar.dart';
 import 'package:money_flow/features/settings/view_model/currency_picker_cubit/currency_picker_cubit.dart';
 import 'package:money_flow/features/settings/view_model/currency_picker_cubit/currency_picker_state.dart';
@@ -44,7 +45,7 @@ class _CurrencySearchBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomSearchBar(
-      hint: 'Search for currency',
+      hint: context.l10n.currencySearchHint,
       onChanged: context.read<CurrencyPickerCubit>().searchCurrencies,
     );
   }

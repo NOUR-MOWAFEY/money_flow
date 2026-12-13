@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/profile/views/widgets/profile_image_picker_sheet.dart';
@@ -50,7 +51,7 @@ class OnboardingAvatarPicker extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         CustomText(
-          'Photo (Optional)',
+          context.l10n.onboardingPhotoOptional,
           style: TextStyle(fontSize: 11, color: context.palette.textSubtle),
         ),
       ],

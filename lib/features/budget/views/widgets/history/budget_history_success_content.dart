@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/budget/data/models/budget_period.dart';
@@ -23,22 +24,23 @@ class BudgetHistorySuccessContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     if (!state.hasAnyBudgets) {
-      return const SliverToBoxAdapter(
+      return SliverToBoxAdapter(
         child: BudgetHistoryEmptyState(
           icon: Icons.account_balance_wallet_outlined,
-          message: 'No budgets yet.\nCreate a budget first to track your spending history.',
+          message: l10n.budgetHistoryEmptyAll,
         ),
       );
     }
 
     if (!state.hasBudgetsForPeriod || state.periods.isEmpty) {
-      final periodName = state.selectedPeriod.title.toLowerCase();
       return SliverToBoxAdapter(
         child: BudgetHistoryEmptyState(
           icon: Icons.history_toggle_off_rounded,
-          message:
-              'No $periodName budgets found.\nSwitch period or add a $periodName budget.',
+          message: state.selectedPeriod == BudgetPeriod.monthly
+              ? l10n.budgetHistoryEmptyMonthly
+              : l10n.budgetHistoryEmptyWeekly,
         ),
       );
     }
@@ -47,15 +49,15 @@ class BudgetHistorySuccessContent extends StatelessWidget {
         state.selectedCategoryTitle != null ||
         state.budgetsForPeriod.length == 1;
     final sectionTitle = state.selectedCategoryTitle != null
-        ? '${state.selectedCategoryTitle} Budget'
-        : 'All Budgets';
-    final periodUnit = state.selectedPeriod == BudgetPeriod.monthly
-        ? 'Month'
-        : 'Week';
-    final periodLabel = state.periods.length == 1
-        ? periodUnit
-        : '${periodUnit}s';
+        ? l10n.budgetHistoryCategoryTitle(
+            context.localizedCategoryTitle(state.selectedCategoryTitle!),
+          )
+        : l10n.budgetHistoryAllBudgets;
+    final periodLabel = state.selectedPeriod == BudgetPeriod.monthly
+        ? l10n.budgetHistoryMonthUnit(state.periods.length)
+        : l10n.budgetHistoryWeekUnit(state.periods.length);
 
+    final displayCurrency = context.localizedCurrency(state.currency);
     return MultiSliver(
       children: [
         SliverToBoxAdapter(
@@ -73,13 +75,13 @@ class BudgetHistorySuccessContent extends StatelessWidget {
               ],
               BudgetHistorySummaryCard(
                 summary: state.summary,
-                currency: state.currency,
+                currency: displayCurrency,
                 periodType: state.selectedPeriod,
               ),
               const SizedBox(height: 16),
               BudgetHistoryChart(
                 periods: state.periods,
-                currency: state.currency,
+                currency: displayCurrency,
               ),
               const SizedBox(height: 22),
               Row(
@@ -106,7 +108,7 @@ class BudgetHistorySuccessContent extends StatelessWidget {
         ),
         BudgetHistoryPeriodList(
           periods: state.periods,
-          currency: state.currency,
+          currency: displayCurrency,
           allTransactions: state.transactions,
           isSingleCategory: isSingleCategory,
           selectedCategoryTitle: state.selectedCategoryTitle,

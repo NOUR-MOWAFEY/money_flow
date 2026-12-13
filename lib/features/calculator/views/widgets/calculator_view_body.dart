@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_simple_calculator/flutter_simple_calculator.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_button.dart';
 
 class CalculatorViewBody extends StatelessWidget {
@@ -16,20 +17,23 @@ class CalculatorViewBody extends StatelessWidget {
         const SizedBox(height: 250),
 
         Expanded(
-          child: SimpleCalculator(
-            onChanged: (key, value, expression) {
-              amountController.text =
-                  value?.toStringAsFixed(2).toString() ?? '0';
-            },
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: SimpleCalculator(
+              onChanged: (key, value, expression) {
+                amountController.text =
+                    value?.toStringAsFixed(2).toString() ?? '0';
+              },
 
-            maximumDigits: 8,
-            hideSurroundingBorder: true,
+              maximumDigits: 8,
+              hideSurroundingBorder: true,
 
-            theme: CalculatorThemeData(
-              borderColor: AppColors.greyTrasparent,
-              operatorColor: palette.primary,
-              equalColor: palette.primary,
-              borderWidth: 0,
+              theme: CalculatorThemeData(
+                borderColor: AppColors.greyTrasparent,
+                operatorColor: palette.primary,
+                equalColor: palette.primary,
+                borderWidth: 0,
+              ),
             ),
           ),
         ),
@@ -42,7 +46,7 @@ class CalculatorViewBody extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: CustomButton(
-            title: 'Done',
+            title: context.l10n.commonDone,
             onTap: () => Navigator.pop(context),
           ),
         ),

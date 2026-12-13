@@ -4,6 +4,8 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
+import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/reports/data/models/income_expense_bar_data.dart';
 import 'package:money_flow/features/reports/views/widgets/reports_bar_chart_legend.dart';
@@ -39,7 +41,7 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CustomText(
-            'Income & Expenses',
+            context.l10n.reportsIncomeAndExpenses,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -94,14 +96,20 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
         getTooltipItem: (group, _, rod, rodIndex) {
           final item = chartData[group.x];
           final isIncome = rodIndex == 0;
-          final title = isIncome ? 'Income' : 'Expense';
+          final title = isIncome
+              ? context.l10n.historyIncome
+              : context.l10n.txExpenses;
           final value = isIncome ? item.income : item.expense;
           final color = isIncome
               ? ReportsBarChart.incomeColor
               : ReportsBarChart.expenseColor;
+          String currency = 'EGP';
+          try {
+            currency = HiveService.getUserModel()?.defaultCurrency ?? 'EGP';
+          } catch (_) {}
 
           return BarTooltipItem(
-            '${item.label}\n',
+            context.localizeDigits('${item.label}\n'),
             TextStyle(
               color: context.palette.textSecondary,
               fontSize: 12,
@@ -109,7 +117,8 @@ class _ReportsBarChartState extends State<ReportsBarChart> {
             ),
             children: [
               TextSpan(
-                text: '$title: \$${value.toStringAsFixed(0)}',
+                text:
+                    '$title: ${context.formatCurrency(currency, value.toStringAsFixed(0))}',
                 style: TextStyle(
                   color: color,
                   fontSize: 13,

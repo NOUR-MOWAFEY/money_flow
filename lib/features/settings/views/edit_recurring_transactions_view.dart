@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_app_bar.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
@@ -23,9 +24,9 @@ class EditRecurringTransactionsView extends StatelessWidget {
           recurringTransaction,
           HiveService(),
         ),
-        child: const Scaffold(
-          appBar: CustomAppBar(title: 'Edit Recurring Transaction'),
-          body: EditRecurringTransactionsViewBody(),
+        child: Scaffold(
+          appBar: CustomAppBar(title: context.l10n.recurringEditTitle),
+          body: const EditRecurringTransactionsViewBody(),
         ),
       ),
     );

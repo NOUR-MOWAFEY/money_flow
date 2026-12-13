@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_text_form_field.dart';
 
@@ -15,11 +16,12 @@ class ProfileNameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          'Display Name',
+          l10n.profileDisplayName,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -30,7 +32,7 @@ class ProfileNameField extends StatelessWidget {
         CustomTextFormFiled(
           controller: controller,
           onChanged: onChanged,
-          hintText: 'Enter your name',
+          hintText: l10n.profileNameHint,
           icon: Icons.person_outline_rounded,
           isNormalTextField: true,
           showPrefixIcon: true,
@@ -38,7 +40,7 @@ class ProfileNameField extends StatelessWidget {
           showCursor: true,
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'Name cannot be empty';
+              return l10n.profileNameEmptyError;
             }
             return null;
           },

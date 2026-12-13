@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/custom_toggle_switch.dart';
 import 'package:money_flow/features/settings/data/models/home_widget_settings.dart';
@@ -22,12 +23,13 @@ class WidgetQuickAmountsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     final amounts = settings.normalizedAmounts;
     final primary = palette.primary;
     final isAdditive = settings.amountMode == HomeWidgetAmountMode.additive;
 
     return SettingsSection(
-      title: 'Quick Amount Chips',
+      title: l10n.widgetQuickAmountChips,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -35,7 +37,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
             children: [
               Expanded(
                 child: CustomText(
-                  'Tap any chip below to customize its amount',
+                  l10n.widgetCustomizeAmountHint,
                   color: palette.textMuted,
                   style: const TextStyle(fontSize: 12),
                 ),
@@ -45,7 +47,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
                   context.read<HomeWidgetSettingsCubit>().resetQuickAmounts();
                 },
                 child: CustomText(
-                  'Reset',
+                  l10n.commonReset,
                   color: primary,
                   style: const TextStyle(
                     fontSize: 12,
@@ -66,7 +68,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
               final label = isAdditive ? '+$formatted' : formatted;
               return Expanded(
                 child: Padding(
-                  padding: EdgeInsets.only(right: index < 3 ? 8 : 0),
+                  padding: EdgeInsetsDirectional.only(end: index < 3 ? 8 : 0),
                   child: QuickAmountChipTile(
                     label: label,
                     currency: currency,
@@ -82,15 +84,15 @@ class WidgetQuickAmountsSection extends StatelessWidget {
             }),
           ),
           const SizedBox(height: 18),
-          const CustomText(
-            'Amount Tap Behavior',
-            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
+          CustomText(
+            l10n.widgetAmountTapBehavior,
+            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 10),
           CustomToggleSwitch<HomeWidgetAmountMode>(
             current: settings.amountMode,
             values: HomeWidgetAmountMode.values,
-            itemLabelBuilder: (mode) => mode.label,
+            itemLabelBuilder: (mode) => mode.localizedLabel(l10n),
             backgroundColor: palette.surfaceElevated,
             onChanged: (mode) {
               context.read<HomeWidgetSettingsCubit>().setAmountMode(mode);
@@ -98,9 +100,7 @@ class WidgetQuickAmountsSection extends StatelessWidget {
           ),
           const SizedBox(height: 10),
           CustomText(
-            isAdditive
-                ? 'Tapping a chip adds to the current widget amount (e.g. +100 then +50 = 150).'
-                : 'Tapping a chip sets the widget amount directly to that value.',
+            isAdditive ? l10n.widgetAdditiveDesc : l10n.widgetExactDesc,
             color: palette.textMuted,
             style: const TextStyle(fontSize: 12, height: 1.4),
           ),

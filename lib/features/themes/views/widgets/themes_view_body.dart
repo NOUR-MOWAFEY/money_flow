@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_cubit.dart';
 import 'package:money_flow/features/themes/view_models/theme_cubit/theme_state.dart';
@@ -31,10 +32,13 @@ class ThemesViewBody extends StatelessWidget {
               const SliverToBoxAdapter(
                 child: SizedBox(height: AppDimensions.sectionsSpacing),
               ),
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: CustomText(
-                  'Appearance',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  context.l10n.themeAppearance,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: 12)),
@@ -46,10 +50,13 @@ class ThemesViewBody extends StatelessWidget {
               const SliverToBoxAdapter(
                 child: SizedBox(height: AppDimensions.sectionsSpacing),
               ),
-              const SliverToBoxAdapter(
+              SliverToBoxAdapter(
                 child: CustomText(
-                  'Primary Color',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  context.l10n.themePrimaryColor,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               const SliverToBoxAdapter(child: SizedBox(height: 12)),

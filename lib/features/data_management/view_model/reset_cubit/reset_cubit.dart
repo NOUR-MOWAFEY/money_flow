@@ -1,5 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/data_management/data/models/backup_type.dart';
 import 'package:money_flow/features/data_management/data/services/reset_service.dart';
 
@@ -51,7 +52,7 @@ class ResetCubit extends Cubit<ResetState> {
     if (state.selectedTypes.isEmpty) {
       emit(ResetFailure(
         selectedTypes: state.selectedTypes,
-        errorMessage: 'Please select at least one item to reset.',
+        errorMessage: currentAppLocalizations().dmSelectAtLeastOneReset,
       ));
       return;
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/view_header.dart';
 
 class TransactionsHistoryHeader extends StatelessWidget {
@@ -10,9 +11,9 @@ class TransactionsHistoryHeader extends StatelessWidget {
 
     return canPop
         ? const SizedBox()
-        : const ViewHeader(
-            title: 'Transactions History',
-            subtitle: 'Search, filter, and review all your transactions',
+        : ViewHeader(
+            title: context.l10n.historyTitle,
+            subtitle: context.l10n.historySubtitle,
           );
   }
 }

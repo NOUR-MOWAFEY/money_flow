@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/active_count_badge.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
@@ -22,7 +23,7 @@ class EnvironmentsSectionHeader extends StatelessWidget {
         Row(
           children: [
             CustomText(
-              'Environments',
+              context.l10n.homeEnvironments,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
@@ -46,9 +47,9 @@ class EnvironmentsSectionHeader extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           icon: const Icon(Icons.tune_rounded, size: 16),
-          label: const Text(
-            'Manage',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+          label: Text(
+            context.l10n.homeManage,
+            style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
           ),
         ),
       ],

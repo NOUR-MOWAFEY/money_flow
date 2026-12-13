@@ -1,4 +1,5 @@
 import 'package:hive/hive.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 part 'budget_period.g.dart';
 
@@ -11,4 +12,11 @@ enum BudgetPeriod {
 
   const BudgetPeriod(this.title);
   final String title;
+
+  String localizedTitle(AppLocalizations l10n) {
+    return switch (this) {
+      BudgetPeriod.weekly => l10n.budgetPeriodWeekly,
+      BudgetPeriod.monthly => l10n.budgetPeriodMonthly,
+    };
+  }
 }

@@ -4,6 +4,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:money_flow/core/constants/app_categories.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/notification_service.dart';
 import 'package:money_flow/core/services/recurring_processor_service.dart';
@@ -51,7 +52,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       );
     } catch (e) {
       emit(
-        TransactionsFailure('Failed to load transactions, Please try again'),
+        TransactionsFailure(currentAppLocalizations().txLoadError),
       );
     }
   }
@@ -84,7 +85,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     } catch (e) {
       if (!isClosed) {
         emit(
-          TransactionsFailure('Failed to load transactions, Please try again'),
+          TransactionsFailure(currentAppLocalizations().txLoadError),
         );
       }
     }
@@ -100,7 +101,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     } catch (e) {
       if (!isClosed) {
         emit(
-          TransactionsFailure('Failed to add transaction, Please try again'),
+          TransactionsFailure(currentAppLocalizations().txAddError),
         );
       }
     }
@@ -124,7 +125,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     if (hiveService.isTransactionEnvironmentActive(transaction)) {
       emit(
         TransactionsFailure(
-          'Environment transactions cannot be deleted directly. Settle or manage the environment instead.',
+          currentAppLocalizations().txDeleteEnvError,
         ),
       );
       return;
@@ -137,7 +138,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       if (!isClosed) {
         emit(
           TransactionsFailure(
-            'Failed to delete transaction, Please try again',
+            currentAppLocalizations().txDeleteError,
           ),
         );
       }
@@ -155,7 +156,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
     if (hiveService.isTransactionEnvironmentActive(transaction)) {
       emit(
         TransactionsFailure(
-          'Environment transactions cannot be modified directly. Manage the environment instead.',
+          currentAppLocalizations().txEditEnvError,
         ),
       );
       return;
@@ -174,7 +175,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       log(e.toString());
       if (!isClosed) {
         emit(
-          TransactionsFailure('Failed to edit transaction, Please try again'),
+          TransactionsFailure(currentAppLocalizations().txEditError),
         );
       }
     }
@@ -190,7 +191,7 @@ class TransactionsCubit extends Cubit<TransactionsState> {
       if (!isClosed) {
         emit(
           TransactionsFailure(
-            'Failed to delete all transactions, Please try again',
+            currentAppLocalizations().txDeleteAllError,
           ),
         );
       }

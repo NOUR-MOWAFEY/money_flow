@@ -47,7 +47,8 @@ object QuickAddWidgetRenderer {
         val textColor = WidgetPrefsRepository.getTextColor(context)
         val onPrimaryColor = WidgetPrefsRepository.getOnPrimaryColor(context)
         val isDark = WidgetPrefsRepository.isDarkTheme(context)
-        val currency = WidgetPrefsRepository.getCurrency(context)
+        val isArabic = WidgetPrefsRepository.isArabic(context)
+        val currencyLabel = WidgetPrefsRepository.getCurrencyLabel(context)
         val categories = WidgetPrefsRepository.getCategories(context)
         val amounts = WidgetPrefsRepository.getQuickAmounts(context)
         val isAdditive = WidgetPrefsRepository.isAdditiveMode(context)
@@ -73,6 +74,7 @@ object QuickAddWidgetRenderer {
             views,
             amounts,
             isAdditive,
+            isArabic,
             selectedAmtIndex,
             surfaceElevatedColor,
             primaryColor,
@@ -83,7 +85,8 @@ object QuickAddWidgetRenderer {
             views,
             categories.getOrNull(selectedCatIndex),
             pendingAmount,
-            currency,
+            currencyLabel,
+            isArabic,
             primaryColor,
             surfaceColor,
             textColor,
@@ -137,7 +140,7 @@ object QuickAddWidgetRenderer {
                 )
             }
 
-            views.setContentDescription(CATEGORY_CONTAINER_IDS[i], cat.title)
+            views.setContentDescription(CATEGORY_CONTAINER_IDS[i], cat.displayTitle)
             views.setOnClickPendingIntent(
                 CATEGORY_CONTAINER_IDS[i],
                 buildBroadcastIntent(
@@ -155,6 +158,7 @@ object QuickAddWidgetRenderer {
         views: RemoteViews,
         amounts: List<Double>,
         isAdditive: Boolean,
+        isArabic: Boolean,
         selectedAmtIndex: Int,
         unselectedTileFill: Int,
         primaryColor: Int,
@@ -163,10 +167,26 @@ object QuickAddWidgetRenderer {
         val selectedAmtFill = WidgetFormatters.blendColors(unselectedTileFill, primaryColor, 0.28f)
         for (i in 0 until 4) {
             val value = amounts.getOrElse(i) { 50.0 }
-            val text = WidgetFormatters.formatCompactAmount(value)
+            val text = WidgetFormatters.formatCompactAmount(value, useArabicDigits = isArabic)
             val isSelected = i == selectedAmtIndex
-            views.setTextViewText(AMOUNT_LABEL_IDS[i], if (isAdditive) "+$text" else text)
-            views.setTextColor(AMOUNT_LABEL_IDS[i], textColor)
+            val chipText = when {
+                !isAdditive -> text
+                isArabic -> "$text +"
+                else -> "+$text"
+            }
+            views.setImageViewBitmap(
+                AMOUNT_LABEL_IDS[i],
+                WidgetTextBitmapRenderer.render(
+                    context = context,
+                    text = chipText,
+                    textSizeSp = 17.5f,
+                    minTextSizeSp = 13f,
+                    maxWidthDp = 72f,
+                    color = textColor,
+                    forceLtr = true
+                )
+            )
+            views.setContentDescription(AMOUNT_CONTAINER_IDS[i], chipText)
             views.setInt(
                 AMOUNT_BG_IDS[i],
                 "setColorFilter",
@@ -196,7 +216,8 @@ object QuickAddWidgetRenderer {
         views: RemoteViews,
         selectedCategory: WidgetCategoryItem?,
         pendingAmount: Double,
-        currency: String,
+        currencyLabel: String,
+        isArabic: Boolean,
         primaryColor: Int,
         surfaceColor: Int,
         textColor: Int,
@@ -205,9 +226,6 @@ object QuickAddWidgetRenderer {
     ) {
         val errorRed = Color.parseColor("#DD3C31")
         views.setInt(R.id.quick_add_submit_bg, "setColorFilter", primaryColor)
-        views.setTextColor(R.id.quick_add_submit_label_centered, onPrimaryColor)
-        views.setTextColor(R.id.quick_add_submit_label, onPrimaryColor)
-        views.setTextColor(R.id.quick_add_submit_amount, onPrimaryColor)
         views.setInt(
             R.id.quick_add_reset_bg,
             "setColorFilter",
@@ -222,6 +240,10 @@ object QuickAddWidgetRenderer {
             "setColorFilter",
             if (isDark) textColor else errorRed
         )
+        views.setContentDescription(
+            R.id.quick_add_reset_container,
+            WidgetPrefsRepository.getResetSelectionDesc(context)
+        )
         views.setOnClickPendingIntent(
             R.id.quick_add_reset_container,
             buildBroadcastIntent(context, QuickAddWidgetProvider.ACTION_RESET_SELECTION, 205, null)
@@ -229,11 +251,91 @@ object QuickAddWidgetRenderer {
 
         if (pendingAmount > 0.0 && selectedCategory != null) {
             val sign = if (selectedCategory.isExpense) "-" else "+"
-            val formatted = WidgetFormatters.formatCompactAmount(pendingAmount)
+            val formatted = WidgetFormatters.formatCompactAmount(
+                pendingAmount,
+                useArabicDigits = isArabic
+            )
+            val addLabel = WidgetPrefsRepository.getAddLabelTemplate(context)
+                .replace("{category}", selectedCategory.displayTitle)
+
             views.setViewVisibility(R.id.quick_add_submit_label_centered, View.GONE)
             views.setViewVisibility(R.id.quick_add_submit_split_row, View.VISIBLE)
-            views.setTextViewText(R.id.quick_add_submit_label, "Add ${selectedCategory.title}")
-            views.setTextViewText(R.id.quick_add_submit_amount, "$sign$formatted $currency")
+
+            if (isArabic) {
+                val signedText = "$formatted $sign"
+                views.setViewVisibility(R.id.quick_add_submit_currency_left, View.VISIBLE)
+                views.setViewVisibility(R.id.quick_add_submit_amount_left, View.VISIBLE)
+                views.setViewVisibility(R.id.quick_add_submit_label_rtl, View.VISIBLE)
+                views.setViewVisibility(R.id.quick_add_submit_label_ltr, View.GONE)
+                views.setViewVisibility(R.id.quick_add_submit_amount_right, View.GONE)
+                views.setImageViewBitmap(
+                    R.id.quick_add_submit_currency_left,
+                    WidgetTextBitmapRenderer.render(
+                        context = context,
+                        text = currencyLabel,
+                        textSizeSp = 13f,
+                        color = onPrimaryColor
+                    )
+                )
+                views.setImageViewBitmap(
+                    R.id.quick_add_submit_amount_left,
+                    WidgetTextBitmapRenderer.render(
+                        context = context,
+                        text = signedText,
+                        textSizeSp = 13f,
+                        color = onPrimaryColor,
+                        forceLtr = true
+                    )
+                )
+                views.setImageViewBitmap(
+                    R.id.quick_add_submit_label_rtl,
+                    WidgetTextBitmapRenderer.render(
+                        context = context,
+                        text = addLabel,
+                        textSizeSp = 13f,
+                        minTextSizeSp = 10f,
+                        maxWidthDp = 155f,
+                        color = onPrimaryColor
+                    )
+                )
+                views.setContentDescription(
+                    R.id.quick_add_submit_container,
+                    "$addLabel $currencyLabel $signedText"
+                )
+            } else {
+                val signedText = "$sign$formatted $currencyLabel"
+                views.setViewVisibility(R.id.quick_add_submit_currency_left, View.GONE)
+                views.setViewVisibility(R.id.quick_add_submit_amount_left, View.GONE)
+                views.setViewVisibility(R.id.quick_add_submit_label_rtl, View.GONE)
+                views.setViewVisibility(R.id.quick_add_submit_label_ltr, View.VISIBLE)
+                views.setViewVisibility(R.id.quick_add_submit_amount_right, View.VISIBLE)
+                views.setImageViewBitmap(
+                    R.id.quick_add_submit_label_ltr,
+                    WidgetTextBitmapRenderer.render(
+                        context = context,
+                        text = addLabel,
+                        textSizeSp = 13f,
+                        minTextSizeSp = 10f,
+                        maxWidthDp = 155f,
+                        color = onPrimaryColor,
+                        forceLtr = true
+                    )
+                )
+                views.setImageViewBitmap(
+                    R.id.quick_add_submit_amount_right,
+                    WidgetTextBitmapRenderer.render(
+                        context = context,
+                        text = signedText,
+                        textSizeSp = 13f,
+                        color = onPrimaryColor,
+                        forceLtr = true
+                    )
+                )
+                views.setContentDescription(
+                    R.id.quick_add_submit_container,
+                    "$addLabel $signedText"
+                )
+            }
             views.setOnClickPendingIntent(
                 R.id.quick_add_submit_container,
                 buildBroadcastIntent(
@@ -244,9 +346,21 @@ object QuickAddWidgetRenderer {
                 )
             )
         } else {
+            val openLabel = WidgetPrefsRepository.getOpenAppLabel(context)
             views.setViewVisibility(R.id.quick_add_submit_label_centered, View.VISIBLE)
             views.setViewVisibility(R.id.quick_add_submit_split_row, View.GONE)
-            views.setTextViewText(R.id.quick_add_submit_label_centered, "Open Money Flow")
+            views.setImageViewBitmap(
+                R.id.quick_add_submit_label_centered,
+                WidgetTextBitmapRenderer.render(
+                    context = context,
+                    text = openLabel,
+                    textSizeSp = 14f,
+                    minTextSizeSp = 11f,
+                    maxWidthDp = 220f,
+                    color = onPrimaryColor
+                )
+            )
+            views.setContentDescription(R.id.quick_add_submit_container, openLabel)
 
             val openAppIntent = Intent(context, MainActivity::class.java).apply {
                 flags = Intent.FLAG_ACTIVITY_NEW_TASK or

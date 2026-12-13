@@ -1,12 +1,11 @@
 import 'package:intl/intl.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/features/reports/data/models/report_period.dart';
 import 'package:money_flow/features/reports/data/models/reports_statistics.dart';
 import 'package:money_flow/features/reports/data/reports_data_helper.dart';
 import 'package:money_flow/features/transactions/data/models/transaction_model.dart';
 
 class ReportsStatisticsHelper {
-  static final DateFormat _peakDayFormat = DateFormat('EEE, d MMM');
-
   static ReportsStatistics build(
     List<TransactionModel> transactions,
     ReportPeriod period, {
@@ -65,7 +64,9 @@ class ReportsStatisticsHelper {
           : null,
       topCategoryName: topCategory?.key,
       topCategoryAmount: topCategory?.value ?? 0,
-      peakDayLabel: peakDay == null ? null : _peakDayFormat.format(peakDay.key),
+      peakDayLabel: peakDay == null
+          ? null
+          : DateFormat('EEE, d MMM', currentIntlLocale()).format(peakDay.key),
       peakDayAmount: peakDay?.value ?? 0,
       largestExpenseTitle: largestExpense?.title,
       largestExpenseAmount: largestExpense?.amount ?? 0,

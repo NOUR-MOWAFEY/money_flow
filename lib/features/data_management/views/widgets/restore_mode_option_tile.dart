@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class RestoreModeOptionTile extends StatelessWidget {
@@ -140,10 +141,10 @@ class _CautionBadge extends StatelessWidget {
         color: AppColors.error.withAlpha(30),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: const CustomText(
-        'Caution',
+      child: CustomText(
+        context.l10n.dmCautionBadge,
         color: AppColors.error,
-        style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+        style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
       ),
     );
   }

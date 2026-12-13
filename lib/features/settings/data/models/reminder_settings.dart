@@ -1,3 +1,6 @@
+import 'package:intl/intl.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
+
 enum ReminderMode {
   auto('Auto'),
   manual('Manual');
@@ -5,6 +8,13 @@ enum ReminderMode {
   const ReminderMode(this.label);
 
   final String label;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      ReminderMode.auto => l10n.reminderModeAuto,
+      ReminderMode.manual => l10n.reminderModeManual,
+    };
+  }
 }
 
 enum ReminderPauseMode {
@@ -15,6 +25,14 @@ enum ReminderPauseMode {
   const ReminderPauseMode(this.label);
 
   final String label;
+
+  String localizedLabel(AppLocalizations l10n) {
+    return switch (this) {
+      ReminderPauseMode.off => l10n.reminderPauseModeOff,
+      ReminderPauseMode.cooldown => l10n.reminderPauseModeCooldown,
+      ReminderPauseMode.restOfDay => l10n.reminderPauseModeAllDay,
+    };
+  }
 }
 
 class ReminderTime implements Comparable<ReminderTime> {
@@ -30,6 +48,21 @@ class ReminderTime implements Comparable<ReminderTime> {
     final displayHour = hour % 12 == 0 ? 12 : hour % 12;
     final displayMinute = minute.toString().padLeft(2, '0');
     return '$displayHour:$displayMinute $period';
+  }
+
+  /// Formats the time using the locale's 12-hour convention.
+  String localizedFormatted12h([String? localeName]) {
+    final targetLocale = localeName ?? Intl.defaultLocale;
+    try {
+      final safeLocale = targetLocale != null && DateFormat.localeExists(targetLocale)
+          ? targetLocale
+          : null;
+      return DateFormat.jm(safeLocale).format(
+        DateTime(2000, 1, 1, hour, minute),
+      );
+    } catch (_) {
+      return formatted12h;
+    }
   }
 
   String toStorageString() {
@@ -118,6 +151,12 @@ class ReminderSettings {
     final count = activeCount;
     final unit = count == 1 ? 'reminder' : 'reminders';
     return '${mode.label} · $count $unit daily';
+  }
+
+  /// Returns a localized summary describing reminder status, mode, and count.
+  String localizedSummaryText(AppLocalizations l10n) {
+    if (!isEnabled) return l10n.reminderSummaryOff;
+    return l10n.reminderSummaryActive(mode.localizedLabel(l10n), activeCount);
   }
 
   ReminderSettings copyWith({

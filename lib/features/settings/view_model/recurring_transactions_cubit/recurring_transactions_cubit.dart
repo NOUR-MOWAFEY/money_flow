@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/services/recurring_processor_service.dart';
 import 'package:money_flow/features/settings/data/models/recurring_transaction_model.dart';
@@ -32,7 +33,7 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
       if (!isClosed) {
         emit(
           RecurringTransactionsFailure(
-            'Failed to load recurring transactions, Please try again',
+            currentAppLocalizations().recurringLoadError,
           ),
         );
       }
@@ -50,7 +51,7 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
       if (!isClosed) {
         emit(
           RecurringTransactionsFailure(
-            'Failed to update status, Please try again',
+            currentAppLocalizations().recurringStatusUpdateError,
           ),
         );
       }
@@ -64,7 +65,7 @@ class RecurringTransactionsCubit extends Cubit<RecurringTransactionsState> {
       if (!isClosed) {
         emit(
           RecurringTransactionsFailure(
-            'Failed to delete recurring transaction, Please try again',
+            currentAppLocalizations().recurringDeleteError,
           ),
         );
       }

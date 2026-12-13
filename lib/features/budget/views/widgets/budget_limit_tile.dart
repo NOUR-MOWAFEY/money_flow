@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_progress_bar.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
@@ -95,13 +96,14 @@ class _CategoryInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final effectiveCurrency =
-        currency ?? (HiveService.getUserModel()?.defaultCurrency ?? 'EGP');
+    final effectiveCurrency = context.localizedCurrency(
+      currency ?? (HiveService.getUserModel()?.defaultCurrency ?? 'EGP'),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         CustomText(
-          title,
+          context.localizedCategoryTitle(title),
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -110,7 +112,7 @@ class _CategoryInfo extends StatelessWidget {
         ),
         const SizedBox(height: 2),
         CustomText(
-          '$effectiveCurrency ${spent.toStringAsFixed(0)} / ${limit.toStringAsFixed(0)} • ${period.title}',
+          '${context.formatCurrencyRatio(effectiveCurrency, spent.toStringAsFixed(0), limit.toStringAsFixed(0))} • ${period.localizedTitle(context.l10n)}',
           style: TextStyle(
             fontSize: 12,
             color: palette.textMuted,

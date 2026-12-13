@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_colors.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 class OnboardingSlideModel {
   const OnboardingSlideModel({
@@ -40,6 +41,28 @@ class OnboardingSlideModel {
       icon: Icons.pie_chart_rounded,
       accentColor: Color(0xFFFF9800),
       badge: 'Analytics',
+    ),
+  ];
+
+  /// Returns onboarding slides localized with [l10n].
+  static List<OnboardingSlideModel> localizedSlides(AppLocalizations l10n) => [
+    OnboardingSlideModel(
+      title: l10n.onboardingSlide1Title,
+      description: l10n.onboardingSlide1Desc,
+      icon: Icons.account_balance_wallet_rounded,
+      accentColor: AppColors.defaultPrimary,
+    ),
+    OnboardingSlideModel(
+      title: l10n.onboardingSlide2Title,
+      description: l10n.onboardingSlide2Desc,
+      icon: Icons.track_changes_rounded,
+      accentColor: const Color(0xFF4CAF50),
+    ),
+    OnboardingSlideModel(
+      title: l10n.onboardingSlide3Title,
+      description: l10n.onboardingSlide3Desc,
+      icon: Icons.pie_chart_rounded,
+      accentColor: const Color(0xFFFF9800),
     ),
   ];
 }

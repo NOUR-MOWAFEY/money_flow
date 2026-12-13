@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/services/hive_service.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/core/widgets/user_avatar.dart';
 import 'package:money_flow/features/profile/views/profile_view.dart';
 
 class UserMainInfo extends StatefulWidget {
-  const UserMainInfo({super.key, this.image, this.name = 'User'});
+  const UserMainInfo({super.key, this.image, this.name});
   final String? image;
-  final String name;
+  final String? name;
 
   @override
   State<UserMainInfo> createState() => _UserMainInfoState();
@@ -31,9 +32,11 @@ class _UserMainInfoState extends State<UserMainInfo> {
       stream: _userStream,
       builder: (context, snapshot) {
         final user = HiveService.getUserModel();
+        final l10n = context.l10n;
+        final isRtl = Directionality.of(context) == TextDirection.rtl;
         final displayName = (user != null && user.name.trim().isNotEmpty)
             ? user.name.trim()
-            : widget.name;
+            : (widget.name ?? l10n.settingsUserDefault);
         final imagePath = user?.imagePath ?? widget.image;
 
         return InkWell(
@@ -73,7 +76,7 @@ class _UserMainInfoState extends State<UserMainInfo> {
                       ),
                       const SizedBox(height: 2),
                       CustomText(
-                        'Tap to edit profile',
+                        l10n.settingsTapToEditProfile,
                         style: TextStyle(
                           fontSize: 12,
                           color: context.palette.textMuted,
@@ -85,7 +88,9 @@ class _UserMainInfoState extends State<UserMainInfo> {
                 const SizedBox(width: 4),
 
                 FaIcon(
-                  FontAwesomeIcons.chevronRight,
+                  isRtl
+                      ? FontAwesomeIcons.chevronLeft
+                      : FontAwesomeIcons.chevronRight,
                   size: 16,
                   color: context.palette.iconMuted,
                 ),

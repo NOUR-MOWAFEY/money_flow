@@ -4,6 +4,13 @@ import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/features/themes/data/models/app_theme_style.dart';
 
 class AppTheme {
+  static const List<String> _fontFamilyFallback = [
+    'Cairo',
+    'Noto Sans Arabic',
+    'Roboto',
+    'sans-serif',
+  ];
+
   /// Builds a [ThemeData] configured for the given [style] and [primaryColor].
   static ThemeData buildTheme({
     required AppThemeStyle style,
@@ -15,6 +22,7 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Poppins',
+      fontFamilyFallback: _fontFamilyFallback,
       brightness: palette.brightness,
       iconTheme: IconThemeData(color: palette.icon),
       colorScheme: ColorScheme.fromSeed(
@@ -61,6 +69,7 @@ class AppTheme {
         centerTitle: true,
         titleTextStyle: TextStyle(
           fontFamily: 'Poppins',
+          fontFamilyFallback: _fontFamilyFallback,
           fontWeight: FontWeight.bold,
           fontSize: 18,
           color: palette.text,

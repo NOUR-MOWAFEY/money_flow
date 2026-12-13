@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_dimensions.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 import 'package:money_flow/features/transactions_history/views/transactions_history_view.dart';
 
@@ -9,7 +10,7 @@ class TransactionsListHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(
+      padding: const EdgeInsetsDirectional.fromSTEB(
         AppDimensions.viewPadding,
         20,
         AppDimensions.viewPadding + 6,
@@ -18,9 +19,9 @@ class TransactionsListHeader extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          const CustomText(
-            'Latest transactions',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          CustomText(
+            context.l10n.homeLatestTransactions,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           TextButton(
             onPressed: () {
@@ -36,7 +37,7 @@ class TransactionsListHeader extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: CustomText(
-              'See all',
+              context.l10n.homeSeeAll,
               style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
             ),
           ),

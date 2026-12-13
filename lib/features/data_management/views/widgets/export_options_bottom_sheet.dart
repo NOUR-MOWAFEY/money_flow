@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 import 'package:money_flow/core/widgets/custom_text.dart';
 
 class ExportOptionsBottomSheet extends StatelessWidget {
@@ -41,6 +42,7 @@ class ExportOptionsBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
+    final l10n = context.l10n;
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -59,13 +61,13 @@ class ExportOptionsBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const CustomText(
-              'Export Backup',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            CustomText(
+              l10n.dmExportBackup,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             CustomText(
-              'Choose how you want to export your backup JSON file',
+              l10n.dmExportChooseHow,
               color: palette.text.withAlpha(150),
               style: TextStyle(
                 fontSize: 13,
@@ -75,15 +77,15 @@ class ExportOptionsBottomSheet extends StatelessWidget {
             const SizedBox(height: 20),
             _ExportOptionTile(
               icon: Icons.save_alt_rounded,
-              title: 'Save to Device',
-              subtitle: 'Select a folder on your device to save the file',
+              title: l10n.dmSaveToDevice,
+              subtitle: l10n.dmSaveToDeviceDesc,
               onTap: onSaveToDevice,
             ),
             const Divider(height: 20),
             _ExportOptionTile(
               icon: Icons.share_rounded,
-              title: 'Share Backup',
-              subtitle: 'Send via WhatsApp, Google Drive, Email, etc.',
+              title: l10n.dmShareBackup,
+              subtitle: l10n.dmShareBackupDesc,
               onTap: onShare,
             ),
             const SizedBox(height: 8),

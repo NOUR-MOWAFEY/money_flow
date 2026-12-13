@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/core/constants/app_palette.dart';
 import 'package:money_flow/core/extensions/color_extension.dart';
+import 'package:money_flow/core/localization/l10n_extension.dart';
 
 class ChecklistTile extends StatelessWidget {
   const ChecklistTile({
@@ -30,7 +31,12 @@ class ChecklistTile extends StatelessWidget {
       value: value,
       tristate: tristate,
       onChanged: onChanged,
-      title: Text(title, style: titleStyle?.copyWith(color: context.palette.text) ?? TextStyle(color: context.palette.text)),
+      title: Text(
+        context.localizeDigits(title),
+        style:
+            titleStyle?.copyWith(color: context.palette.text) ??
+            TextStyle(color: context.palette.text),
+      ),
       secondary: trailing,
       controlAffinity: ListTileControlAffinity.leading,
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),

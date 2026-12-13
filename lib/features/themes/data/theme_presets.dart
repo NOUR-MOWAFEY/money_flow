@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:money_flow/features/themes/data/models/theme_color_option.dart';
+import 'package:money_flow/l10n/app_localizations.dart';
 
 /// Curated primary color presets, starting with the app's default blue.
 class ThemePresets {
@@ -78,5 +79,33 @@ class ThemePresets {
       return preset.isDefault ? '${preset.name} (Default)' : preset.name;
     }
     return 'Custom';
+  }
+
+  static String localizedPresetName(
+    ThemeColorOption option,
+    AppLocalizations l10n,
+  ) {
+    return switch (option.id) {
+      'ocean_blue' => l10n.themeColorOceanBlue,
+      'royal_indigo' => l10n.themeColorRoyalIndigo,
+      'violet' => l10n.themeColorViolet,
+      'fuchsia' => l10n.themeColorFuchsia,
+      'rose' => l10n.themeColorRose,
+      'crimson' => l10n.themeColorCrimson,
+      'sunset_orange' => l10n.themeColorSunsetOrange,
+      'amber' => l10n.themeColorAmber,
+      'emerald' => l10n.themeColorEmerald,
+      'teal' => l10n.themeColorTeal,
+      _ => option.name,
+    };
+  }
+
+  static String localizedLabelForColor(Color color, AppLocalizations l10n) {
+    final preset = findMatchingPreset(color);
+    if (preset != null) {
+      final name = localizedPresetName(preset, l10n);
+      return preset.isDefault ? l10n.themeColorWithDefault(name) : name;
+    }
+    return l10n.themeColorCustom;
   }
 }
